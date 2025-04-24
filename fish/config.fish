@@ -45,6 +45,9 @@ if test "$TERM" = xterm-ghostty
     end
 end
 
+# Zoxide
+zoxide init fish | source
+
 set NODE_COMPILE_CACHE "$HOME/.cache/nodejs-compile-cache"
 
 # Set workspace dir
