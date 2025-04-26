@@ -35,6 +35,9 @@ set EDITOR hx
 # Homebrew
 fish_add_path /opt/homebrew/bin
 
+# Cargo
+fish_add_path "$HOME/.cargo/bin"
+
 # Pyenv
 pyenv init - fish | source
 
