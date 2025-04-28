@@ -4,3 +4,4 @@
 ~/.dotfiles/thunderbird/proton_filters.dat ~/Library/Thunderbird/Profiles/4zdnlht0.default-default/ImapMail/127.0.0.1/msgFilterRules.dat
 ~/.dotfiles/ghostty/config ~/Library/Application\ Support/com.mitchellh.ghostty/config
 ~/.dotfiles/helix/config.toml ~/.config/helix/config.toml
+~/.dotfiles/zed/settings.json ~/.config/zed/settings.json
