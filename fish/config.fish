@@ -49,7 +49,7 @@ if test "$TERM" = xterm-ghostty
 end
 
 # Zoxide
-zoxide init fish | source
+zoxide init fish --cmd cd | source
 
 set NODE_COMPILE_CACHE "$HOME/.cache/nodejs-compile-cache"
 
