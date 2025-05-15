@@ -8,18 +8,13 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
 	"show_edit_predictions": true,
-	"languages": {
-		"Python": {
-			"show_edit_predictions": true
-		}
-	},
 	"edit_predictions": {
 		"mode": "eager",
 		"copilot": {
 			"proxy": null,
 			"proxy_no_verify": null
 		},
-		"enabled_in_assistant": false
+		"enabled_in_text_threads": false
 	},
 	"auto_update_extensions": {
 		"cargo-appraiser": false
@@ -32,7 +27,7 @@
 	"features": {
 		"edit_prediction_provider": "zed"
 	},
-	"assistant": {
+	"agent": {
 		"default_model": {
 			"provider": "anthropic",
 			"model": "claude-3-7-sonnet-latest"
@@ -83,13 +78,30 @@
 				"outputPath": "$root/$name"
 			}
 		},
-		"tailwindCSS": {
-			"experimental": {
-				"classRegex": ["class: \"(.*)\""]
-			},
-			"includeLanguages": {
-				"rust": "html"
+		"tailwindcss-language-server": {
+			"settings": {
+				"experimental": {
+					"classRegex": ["class: \"(.*)\""]
+				},
+				"includeLanguages": {
+					"rust": "html"
+				}
 			}
+		},
+		"pyright": {
+			"settings": {
+				"python": {
+					"pythonPath": "~/.pyenv/shims/python"
+				}
+			}
+		}
+	},
+	"languages": {
+		"Python": {
+			"show_edit_predictions": true
+		},
+		"Rust": {
+			"language_servers": ["rust-analyzer", "tailwindcss-language-server"]
 		}
 	}
 }
