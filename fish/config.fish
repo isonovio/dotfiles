@@ -32,6 +32,9 @@ end
 
 set EDITOR hx
 
+# Local
+fish_add_path "$HOME/.local/bin"
+
 # Homebrew
 fish_add_path /opt/homebrew/bin
 
