@@ -1,0 +1,8 @@
+cargo-audit v0.21.2:
+    cargo-audit
+dioxus-cli v0.6.3:
+    dx
+pest-language-server v0.3.11:
+    pest-language-server
+snipt v0.1.0:
+    snipt
