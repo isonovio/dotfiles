@@ -94,11 +94,33 @@
 					"pythonPath": "~/.pyenv/shims/python"
 				}
 			}
+		},
+		"ruff": {
+			"initialization_options": {
+				"settings": {
+					"lineLength": 80
+				}
+			}
+		},
+		"ty": {
+			"binary": {
+				"path": "~/.local/bin/ty",
+				"arguments": ["server"]
+			}
 		}
 	},
 	"languages": {
 		"Python": {
-			"show_edit_predictions": true
+			"show_edit_predictions": true,
+			"language_servers": ["pyright", "ruff", "ty"],
+			"format_on_save": "on",
+			"formatter": [
+				{
+					"language_server": {
+						"name": "ruff"
+					}
+				}
+			]
 		},
 		"Rust": {
 			"language_servers": ["rust-analyzer", "tailwindcss-language-server"]
