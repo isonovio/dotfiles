@@ -1,5 +1,6 @@
 # Fish config file (~/.config/fish/config.fish)
 
+######## Fish Shell ########
 # Prompt
 function fish_prompt
     set_color green
@@ -32,6 +33,15 @@ end
 
 set EDITOR hx
 
+######## Ghostty Terminal ########
+# Terminfo
+if test "$TERM" = xterm-ghostty
+    function ssh
+        env TERM=xterm-256color command ssh $argv
+    end
+end
+
+######## Applications ########
 # Local
 fish_add_path "$HOME/.local/bin"
 
@@ -44,18 +54,30 @@ fish_add_path "$HOME/.cargo/bin"
 # Pyenv
 pyenv init - fish | source
 
-# Ghostty Terminfo
-if test "$TERM" = xterm-ghostty
-    function ssh
-        env TERM=xterm-256color command ssh $argv
-    end
-end
+# Starship
+starship init fish | source
+
+# Ripgrep
+alias grep='rg'
+
+# Fd
+alias find='fd'
+
+# Bat
+alias cat='bat'
+
+# Eza
+alias ls='eza'
+
+# Dust
+alias du='dust'
 
 # Zoxide
 zoxide init fish --cmd cd | source
 
 set NODE_COMPILE_CACHE "$HOME/.cache/nodejs-compile-cache"
 
+######## Workspace ########
 # Set workspace dir
 set WORKSPACE "$HOME/Library/CloudStorage/FilenSync/Workspace"
 function ws
@@ -65,8 +87,4 @@ end
 # Initial directory
 if test (pwd) = $HOME
     cd ~/Downloads
-end
-
-# Commands to run in interactive sessions
-if status is-interactive
 end
