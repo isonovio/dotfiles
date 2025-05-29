@@ -51,7 +51,8 @@
 				"args": ["--login"]
 			}
 		},
-		"working_directory": "current_project_directory"
+		"working_directory": "current_project_directory",
+		"font_family": "CaskaydiaCove Nerd Font Propo"
 	},
 	"diagnostics": {
 		"inline": {
