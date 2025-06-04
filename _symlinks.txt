@@ -7,3 +7,5 @@
 ~/.dotfiles/helix/languages.toml ~/.config/helix/languages.toml
 ~/.dotfiles/zed/settings.json ~/.config/zed/settings.json
 ~/.dotfiles/starship/starship.toml ~/.config/starship.toml
+~/.dotfiles/git/.gitconfig ~/.gitconfig
+~/.dotfiles/git/.gitignore_global ~/.gitignore_global

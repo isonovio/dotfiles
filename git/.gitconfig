@@ -1,0 +1,19 @@
+[user]
+	name = Yinong Wang
+	email = 49606461+IsoNovio@users.noreply.github.com
+	signingkey = ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDpq/TLkHObSr8AUsTbE2jkVvWDfapt7Js+VdcZo6huqG0sGJMx1weojJPhk9Ao8drQgdgJ/IUc9ecBiPqWbYcsVFwLjZUMi71xhtOc85pKsu9o/8DDnfO3xNGenF/CMev+Awu9vkM/8nI7Yxk6OxvGl1IuqmlNjdiGEu6BKN2v8Vg/u+xsV1YizJSdJeqGIzh67fCs2bEO8E21hr+onXsvjKKGbYNWPJbsV4tUX1cGDICU/xBIMUIxeb91FKcHAye+Sr3snOac83P3pdNwl1KXFyDDas1DsVv9tiQv6x0k7Tp4bt1mnWDwoDKtahZn6G5ePVXWfMf719EzTzgTFdpxLi+KG+H8EDpc1GSetG84h4igGIpkqSE0tgTR0KuvffzwkvK+Cr0RCHhkynzC3u/t5ENxydkPnIc8bGHdDWOLzPah7Gcfv4SCjlTwOhRkza8xne4VpeUEiBbsHbwlVdcDBN95Yr2IpnazpiB66WCuSE4XfdYuFKmwH7cK6C6crp8=
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[commit]
+	gpgsign = true
+[core]
+	excludesfile = /Users/wangyinong/.gitignore_global
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[init]
+	defaultBranch = main
