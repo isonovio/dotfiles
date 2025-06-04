@@ -9,3 +9,4 @@
 ~/.dotfiles/starship/starship.toml ~/.config/starship.toml
 ~/.dotfiles/git/.gitconfig ~/.gitconfig
 ~/.dotfiles/git/.gitignore_global ~/.gitignore_global
+~/.dotfiles/jujutsu/jj ~/.config/jj
