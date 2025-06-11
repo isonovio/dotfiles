@@ -2,3 +2,7 @@
 
 [ui]
 paginate = "never"
+
+[user]
+name = "Yinong Wang"
+email = "49606461+IsoNovio@users.noreply.github.com"
