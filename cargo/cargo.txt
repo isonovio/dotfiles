@@ -1,5 +1,8 @@
 cargo-audit v0.21.2:
     cargo-audit
+cargo-update v16.3.0:
+    cargo-install-update
+    cargo-install-update-config
 dioxus-cli v0.6.3:
     dx
 pest-language-server v0.3.11:
