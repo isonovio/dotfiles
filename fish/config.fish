@@ -79,7 +79,7 @@ set NODE_COMPILE_CACHE "$HOME/.cache/nodejs-compile-cache"
 
 ######## Workspace ########
 # Set workspace dir
-set WORKSPACE "$HOME/Library/CloudStorage/FilenSync/Workspace"
+set WORKSPACE "$HOME/Files/workspace"
 function ws
     cd $WORKSPACE
 end
