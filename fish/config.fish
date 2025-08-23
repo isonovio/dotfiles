@@ -78,6 +78,9 @@ alias du='dust'
 # Zoxide
 zoxide init fish --cmd cd | source
 
+# fnm
+fnm env --use-on-cd --shell fish | source
+
 set NODE_COMPILE_CACHE "$HOME/.cache/nodejs-compile-cache"
 
 ######## Workspace ########
