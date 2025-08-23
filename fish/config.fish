@@ -57,6 +57,9 @@ pyenv init - fish | source
 # Starship
 starship init fish | source
 
+# trash
+alias rm='trash'
+
 # Ripgrep
 alias grep='rg'
 
