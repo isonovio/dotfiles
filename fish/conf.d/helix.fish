@@ -1,1 +1,1 @@
-set EDITOR hx
+set -Ux EDITOR hx
