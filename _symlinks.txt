@@ -1,12 +1,11 @@
 ~/.dotfiles/bash/.bash_profile ~/.bash_profile
 ~/.dotfiles/ghostty/config ~/Library/Application\ Support/com.mitchellh.ghostty/config
-~/.dotfiles/helix/config.toml ~/.config/helix/config.toml
-~/.dotfiles/helix/languages.toml ~/.config/helix/languages.toml
 ~/.dotfiles/git/.gitconfig ~/.gitconfig
 ~/.dotfiles/git/.gitignore_global ~/.gitignore_global
 ~/.dotfiles/starship/starship.toml ~/.config/starship.toml
 ~/.dotfiles/thunderbird/proton/msgFilterRules.dat ~/Library/Thunderbird/Profiles/4zdnlht0.default-default/ImapMail/127.0.0.1/msgFilterRules.dat
 ~/.dotfiles/jujutsu/jj ~/.config/jj
-~/.dotfiles/ssh/.ssh ~/.ssh
+~/.dotfiles/helix ~/.config/helix
 ~/.dotfiles/zed ~/.config/zed
 ~/.dotfiles/fish ~/.config/fish
+~/.dotfiles/ssh/.ssh ~/.ssh
