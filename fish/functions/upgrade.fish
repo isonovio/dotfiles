@@ -20,6 +20,9 @@ function upgrade
     upgrade_header npm
     npm update -g
 
+    upgrade_header rustup
+    rustup update
+
     upgrade_header cargo
     cargo install-update -a
 
