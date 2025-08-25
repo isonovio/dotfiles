@@ -1,1 +1,1 @@
-alias dotfile='zed ~/.dotfiles/'
+alias dotfile='zed ~/Files/apps/dotfiles'
