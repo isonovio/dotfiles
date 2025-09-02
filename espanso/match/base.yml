@@ -1,0 +1,12 @@
+# espanso match file
+# For a complete introduction, visit the official docs at: https://espanso.org/docs/
+
+matches:
+  # Print the current date
+  - trigger: ":today"
+    replace: "{{date_today}}"
+    vars:
+      - name: date_today
+        type: date
+        params:
+          format: "%Y-%m-%d"

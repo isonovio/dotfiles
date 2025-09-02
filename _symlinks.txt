@@ -12,3 +12,4 @@ helix ~/.config/helix
 zed ~/.config/zed
 fish ~/.config/fish
 ssh/.ssh ~/.ssh
+espanso ~/Library/Application\ Support/espanso
