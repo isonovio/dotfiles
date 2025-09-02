@@ -31,4 +31,7 @@ function upgrade
 
     upgrade_header uv
     uv tool upgrade --all
+
+    upgrade_header espanso
+    espanso package update all
 end
