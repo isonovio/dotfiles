@@ -7,9 +7,9 @@ starship/starship.toml ~/.config/starship.toml
 thunderbird/proton/msgFilterRules.dat ~/Library/Thunderbird/Profiles/4zdnlht0.default-default/ImapMail/127.0.0.1/msgFilterRules.dat
 
 # Directories:
-jujutsu/jj ~/.config/jj
-helix ~/.config/helix
-zed ~/.config/zed
-fish ~/.config/fish
-ssh/.ssh ~/.ssh
 espanso ~/Library/Application\ Support/espanso
+fish ~/.config/fish
+helix ~/.config/helix
+jujutsu/jj ~/.config/jj
+ssh/.ssh ~/.ssh
+zed ~/.config/zed
