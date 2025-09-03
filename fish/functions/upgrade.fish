@@ -9,16 +9,9 @@ function upgrade_header -a name
 end
 
 function upgrade
-    set -l BLUE (set_color blue)
-    set -l RESET (set_color normal)
-    set -l SEPARATOR (string repeat -n $COLUMNS _)
-
     upgrade_header homebrew
     brew update
     brew upgrade
-
-    upgrade_header npm
-    npm update -g
 
     upgrade_header rustup
     rustup update
