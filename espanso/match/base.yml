@@ -10,3 +10,12 @@ matches:
         type: date
         params:
           format: "%Y-%m-%d"
+
+  # Print the current time
+  - trigger: ":now"
+    replace: "{{date_time}}"
+    vars:
+      - name: date_time
+        type: date
+        params:
+          format: "%Y-%m-%d %H:%M:%S"
