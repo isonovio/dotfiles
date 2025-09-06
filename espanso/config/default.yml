@@ -5,7 +5,7 @@
 show_icon: false
 
 search_shortcut: off
-search_trigger: ":s"
+search_trigger: ":\\s"
 
 # You can use this file to define the global configuration options for espanso.
 # These are the parameters that will be used by default on every application,
