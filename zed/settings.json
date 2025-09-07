@@ -108,7 +108,16 @@
 				"path": "~/.local/bin/ty",
 				"arguments": ["server"]
 			}
-		}
+		},
+		"vscode-html-language-server": {
+      "settings": {
+        "html": {
+          "format": {
+            "indentInnerHtml": true
+          }
+        }
+      }
+    }
 	},
 	"languages": {
 		"Python": {
@@ -125,6 +134,9 @@
 		},
 		"Rust": {
 			"language_servers": ["rust-analyzer", "tailwindcss-language-server"]
-		}
+		},
+		"HTML": {
+      "formatter": "language_server"
+    }
 	}
 }
