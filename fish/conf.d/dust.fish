@@ -1,3 +1,1 @@
-if status is-interactive
-    alias du='dust'
-end
+abbr --add du dust

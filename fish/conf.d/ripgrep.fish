@@ -1,3 +1,1 @@
-if status is-interactive
-    alias grep='rg'
-end
+abbr --add grep 'rg'

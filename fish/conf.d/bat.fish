@@ -1,3 +1,1 @@
-if status is-interactive
-    alias cat='bat'
-end
+abbr --add cat 'bat'

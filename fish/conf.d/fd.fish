@@ -1,3 +1,1 @@
-if status is-interactive
-    alias find='fd'
-end
+abbr --add find 'fd'

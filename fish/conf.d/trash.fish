@@ -1,4 +1,2 @@
-if status is-interactive
-    alias rm='trash'
-    alias ls-trash='ls ~/.Trash'
-end
+abbr --add rm trash
+abbr --add lstrash eza ~/.Trash

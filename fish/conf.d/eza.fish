@@ -1,3 +1,1 @@
-if status is-interactive
-    alias ls='eza'
-end
+abbr --add ls 'eza'
