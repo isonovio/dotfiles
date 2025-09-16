@@ -6,6 +6,7 @@ git/.gitignore_global ~/.gitignore_global
 rustup/settings.toml ~/.rustup/settings.toml
 starship/starship.toml ~/.config/starship.toml
 thunderbird/proton/msgFilterRules.dat ~/Library/Thunderbird/Profiles/4zdnlht0.default-default/ImapMail/127.0.0.1/msgFilterRules.dat
+thunderbird/uchicago/msgFilterRules.dat ~/Library/Thunderbird/Profiles/4zdnlht0.default-default/ImapMail/imap.mailbox.org/msgFilterRules.dat
 
 # Directories:
 espanso ~/Library/Application\ Support/espanso
