@@ -1,1 +1,2 @@
-fish_add_path /opt/homebrew/bin
+fish_add_path -p /opt/homebrew/bin
+abbr --add gcc gcc-15
