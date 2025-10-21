@@ -7,131 +7,156 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-	"show_edit_predictions": false,
-	"edit_predictions": {
-		"mode": "eager",
-		"copilot": {
-			"proxy": null,
-			"proxy_no_verify": null
-		},
-		"enabled_in_text_threads": false
-	},
-	"auto_update_extensions": {
-		"cargo-appraiser": false
-	},
-	"icon_theme": {
-		"mode": "system",
-		"light": "Colored Zed Icons Theme Light",
-		"dark": "Colored Zed Icons Theme Dark"
-	},
-	"features": {
-		"edit_prediction_provider": "zed"
-	},
-	"agent": {
-		"default_profile": "ask",
-  "default_model": {
-			"provider": "anthropic",
-			"model": "claude-sonnet-4-5-latest"
-		}
-	},
-	"ui_font_size": 16,
-	"buffer_font_size": 12,
-	"buffer_font_family": "Maple Mono NF CN",
-	"theme": {
-		"mode": "system",
-		"light": "One Light",
-		"dark": "One Dark"
-	},
-	"inlay_hints": {
-		"enabled": true
-	},
-	"terminal": {
-		"shell": {
-			"with_arguments": {
-				"program": "/opt/homebrew/bin/fish",
-				"args": ["--login"]
-			}
-		},
-		"working_directory": "current_project_directory",
-		"font_family": "Maple Mono NF CN"
-	},
-	"diagnostics": {
-		"inline": {
-			"enabled": true
-		}
-	},
-	"formatter": {
-		"language_server": {
-			"name": "biome"
-		}
-	},
-	"lsp": {
-		"rust-analyzer": {
-			"initialization_options": {
-				"checkOnSave": true,
-				"cargo": {
-					"features": "all"
-				}
-			}
-		},
-		"tinymist": {
-			"initialization_options": {
-				"exportPdf": "onSave",
-				"outputPath": "$root/$name"
-			}
-		},
-		"tailwindcss-language-server": {
-			"settings": {
-				"experimental": {
-					"classRegex": ["class: \"(.*)\""]
-				},
-				"includeLanguages": {
-					"rust": "html"
-				}
-			}
-		},
-		"pyright": {
-			"settings": {
-				"python": {
-					"pythonPath": "~/.pyenv/shims/python"
-				}
-			}
-		},
-		"ruff": {
-			"initialization_options": {
-				"settings": {
-					"lineLength": 80
-				}
-			}
-		},
-		"vscode-html-language-server": {
-      "settings": {
-        "html": {
-          "format": {
-            "indentInnerHtml": true
-          }
+    "tab_size": 4,
+    "tabs": {
+        "close_position": "right",
+        "file_icons": true,
+        "git_status": true
+    },
+    "tab_bar": {
+        "show": true
+    },
+    "show_edit_predictions": true,
+    "edit_predictions": {
+        "mode": "eager",
+        "copilot": {
+            "proxy": null,
+            "proxy_no_verify": null
+        },
+        "enabled_in_text_threads": false
+    },
+    "auto_update_extensions": {
+        "cargo-appraiser": false
+    },
+    "icon_theme": {
+        "mode": "system",
+        "light": "Colored Zed Icons Theme Light",
+        "dark": "Colored Zed Icons Theme Dark"
+    },
+    "features": {
+        "edit_prediction_provider": "zed"
+    },
+    "agent": {
+        "default_profile": "ask",
+        "default_model": {
+            "provider": "anthropic",
+            "model": "claude-sonnet-4-5-latest"
         }
-      }
+    },
+    "ui_font_size": 16,
+    "buffer_font_size": 12,
+    "buffer_font_family": "Maple Mono NF CN",
+    "theme": {
+        "mode": "system",
+        "light": "One Light",
+        "dark": "One Dark"
+    },
+    "inlay_hints": {
+        "show_background": true,
+        "enabled": true
+    },
+    "terminal": {
+        "shell": {
+            "with_arguments": {
+                "program": "/opt/homebrew/bin/fish",
+                "args": [
+                    "--login"
+                ]
+            }
+        },
+        "working_directory": "current_project_directory",
+        "font_family": "Maple Mono NF CN"
+    },
+    "diagnostics": {
+        "inline": {
+            "enabled": true
+        }
+    },
+    "lsp": {
+        "rust-analyzer": {
+            "initialization_options": {
+                "checkOnSave": true,
+                "cargo": {
+                    "features": "all"
+                }
+            }
+        },
+        "tinymist": {
+            "initialization_options": {
+                "exportPdf": "onSave",
+                "outputPath": "$root/$name"
+            }
+        },
+        "tailwindcss-language-server": {
+            "settings": {
+                "experimental": {
+                    "classRegex": [
+                        "class=\"(.*)\""
+                    ]
+                },
+                "includeLanguages": {
+                    "rust": "html"
+                }
+            }
+        },
+        "pyright": {
+            "settings": {
+                "python": {
+                    "pythonPath": "~/.pyenv/shims/python"
+                }
+            }
+        },
+        "ruff": {
+            "initialization_options": {
+                "settings": {
+                    "lineLength": 80
+                }
+            }
+        }
+    },
+    "languages": {
+        "C": {
+            "show_edit_predictions": true
+        },
+        "Python": {
+            "show_edit_predictions": true,
+            "language_servers": [
+                "pyright",
+                "ruff"
+            ],
+            "format_on_save": "on",
+            "formatter": {
+                "language_server": {
+                    "name": "ruff"
+                }
+            }
+        },
+        "Rust": {
+            "format_on_save": "on",
+            "formatter": "language_server",
+            "inlay_hints": {
+                "show_background": true
+            },
+            "language_servers": [
+                "rust-analyzer",
+                "tailwindcss-language-server"
+            ]
+        },
+        "HTML": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "JSON": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "JSONC": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "JavaScript": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        }
     }
-	},
-	"languages": {
-		"Python": {
-			"show_edit_predictions": true,
-			"language_servers": ["pyright", "ruff"],
-			"format_on_save": "on",
-			"formatter": [
-				{
-					"language_server": {
-						"name": "ruff"
-					}
-				}
-			]
-		},
-		"Rust": {
-			"language_servers": ["rust-analyzer", "tailwindcss-language-server"]
-		},
-		"HTML": {
-      "formatter": "language_server"
-    }
-	}
 }
