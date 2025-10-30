@@ -7,6 +7,7 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    "helix_mode": false,
     "tab_size": 4,
     "tabs": {
         "close_position": "right",
@@ -18,7 +19,7 @@
     },
     "show_edit_predictions": true,
     "edit_predictions": {
-        "mode": "eager",
+        "mode": "subtle",
         "copilot": {
             "proxy": null,
             "proxy_no_verify": null
@@ -52,7 +53,6 @@
         "dark": "One Dark"
     },
     "inlay_hints": {
-        "show_background": true,
         "enabled": true
     },
     "terminal": {
@@ -72,19 +72,80 @@
             "enabled": true
         }
     },
+    "file_types": {
+        "C": [
+            "c",
+            "h"
+        ]
+    },
+    "languages": {
+        "C": {
+            "show_edit_predictions": true,
+            "format_on_save": "on"
+        },
+        "Python": {
+            "show_edit_predictions": true,
+            "language_servers": [
+                "pyright",
+                "ruff"
+            ],
+            "format_on_save": "on",
+            "formatter": {
+                "language_server": {
+                    "name": "ruff"
+                }
+            }
+        },
+        "Rust": {
+            "format_on_save": "on",
+            "formatter": "language_server",
+            "language_servers": [
+                "rust-analyzer",
+                "tailwindcss-language-server"
+            ]
+        },
+        "HTML": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "JSON": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "JSONC": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "JavaScript": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        },
+        "Typst": {
+            "format_on_save": "on",
+            "formatter": "language_server"
+        }
+    },
     "lsp": {
         "rust-analyzer": {
             "initialization_options": {
-                "checkOnSave": true,
                 "cargo": {
                     "features": "all"
                 }
             }
         },
         "tinymist": {
-            "initialization_options": {
-                "exportPdf": "onSave",
-                "outputPath": "$root/$name"
+            "settings": {
+                "preview": {
+                    "background": {
+                        "enabled": true
+                    }
+                },
+                "formatterIndentSize": 4,
+                "formatterMode": "typstyle",
+                "lint": {
+                    "enabled": true,
+                    "when": "onType"
+                }
             }
         },
         "tailwindcss-language-server": {
@@ -112,51 +173,6 @@
                     "lineLength": 80
                 }
             }
-        }
-    },
-    "languages": {
-        "C": {
-            "show_edit_predictions": true
-        },
-        "Python": {
-            "show_edit_predictions": true,
-            "language_servers": [
-                "pyright",
-                "ruff"
-            ],
-            "format_on_save": "on",
-            "formatter": {
-                "language_server": {
-                    "name": "ruff"
-                }
-            }
-        },
-        "Rust": {
-            "format_on_save": "on",
-            "formatter": "language_server",
-            "inlay_hints": {
-                "show_background": true
-            },
-            "language_servers": [
-                "rust-analyzer",
-                "tailwindcss-language-server"
-            ]
-        },
-        "HTML": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "JSON": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "JSONC": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "JavaScript": {
-            "format_on_save": "on",
-            "formatter": "language_server"
         }
     }
 }
