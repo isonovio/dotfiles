@@ -2,5 +2,6 @@
     "editor.fontFamily": "Maple Mono NF CN",
     "editor.formatOnSave": true,
     "terminal.integrated.defaultProfile.osx": "fish",
-    "window.autoDetectColorScheme": true
+    "window.autoDetectColorScheme": true,
+    "tinymist.formatterIndentSize": 4
 }
