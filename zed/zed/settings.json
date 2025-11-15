@@ -41,7 +41,7 @@
         "default_profile": "ask",
         "default_model": {
             "provider": "anthropic",
-            "model": "claude-sonnet-4-5-latest"
+            "model": "claude-sonnet-4-5-thinking-latest"
         }
     },
     "ui_font_size": 16,
@@ -123,6 +123,14 @@
         "Typst": {
             "format_on_save": "on",
             "formatter": "language_server"
+        },
+        "Fish": {
+            "format_on_save": "on",
+            "formatter": {
+                "external": {
+                    "command": "fish_indent"
+                }
+            }
         }
     },
     "lsp": {
