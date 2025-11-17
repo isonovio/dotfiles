@@ -1,1 +1,1 @@
-abbr --add dotfile 'zed ~/Files/apps/dotfiles'
+abbr --add dotfile '$VISUAL ~/Files/apps/dotfiles'
