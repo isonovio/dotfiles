@@ -41,7 +41,7 @@
         "default_profile": "ask",
         "default_model": {
             "provider": "anthropic",
-            "model": "claude-sonnet-4-5-thinking-latest"
+            "model": "claude-sonnet-4-5-latest"
         }
     },
     "ui_font_size": 16,
@@ -80,7 +80,7 @@
     },
     "languages": {
         "C": {
-            "show_edit_predictions": true,
+            "show_edit_predictions": false,
             "format_on_save": "on"
         },
         "Python": {
