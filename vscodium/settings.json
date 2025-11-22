@@ -3,5 +3,6 @@
     "editor.formatOnSave": true,
     "terminal.integrated.defaultProfile.osx": "fish",
     "window.autoDetectColorScheme": true,
-    "tinymist.formatterIndentSize": 4
+    "tinymist.formatterIndentSize": 4,
+    "notebook.formatOnSave.enabled": true
 }
