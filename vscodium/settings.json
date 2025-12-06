@@ -4,5 +4,14 @@
     "terminal.integrated.defaultProfile.osx": "fish",
     "window.autoDetectColorScheme": true,
     "tinymist.formatterIndentSize": 4,
-    "notebook.formatOnSave.enabled": true
+    "notebook.formatOnSave.enabled": true,
+    "yaml.schemas": {
+        "file:///Users/wangyinong/.vscode-oss/extensions/continue.continue-1.2.11-darwin-arm64/config-yaml-schema.json": [
+            ".continue/**/*.yaml"
+        ]
+    },
+    "wordcount_cjk.activateLanguages": [
+        "markdown",
+        "plaintext"
+    ]
 }
