@@ -48,7 +48,7 @@ function update_media_date --description "Update EXIF creation date for media fi
 
     # File extensions
     set -l photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF
-    set -l video_extensions mp4 MP4 mov MOV m4v M4V
+    set -l video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM
 
     echo "Processing media files in: $folder"
     if test "$execute_mode" = false
