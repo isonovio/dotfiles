@@ -1,4 +1,4 @@
-function find_all_electron_apps
+function find_electron_apps
     # Check if running on macOS
     if not test (uname) = Darwin
         echo "Error: This function only works on macOS" >&2
