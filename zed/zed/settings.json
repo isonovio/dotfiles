@@ -7,32 +7,13 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+    // editor
     "helix_mode": false,
-    "tab_size": 4,
-    "tabs": {
-        "close_position": "right",
-        "file_icons": true,
-        "git_status": true
-    },
-    "tab_bar": {
-        "show": true
-    },
+
+    // LLM
     "show_edit_predictions": true,
     "edit_predictions": {
-        "mode": "subtle",
-        "copilot": {
-            "proxy": null,
-            "proxy_no_verify": null
-        },
-        "enabled_in_text_threads": false
-    },
-    "auto_update_extensions": {
-        "cargo-appraiser": false
-    },
-    "icon_theme": {
-        "mode": "system",
-        "light": "Colored Zed Icons Theme Light",
-        "dark": "Colored Zed Icons Theme Dark"
+        "mode": "subtle"
     },
     "features": {
         "edit_prediction_provider": "zed"
@@ -44,91 +25,100 @@
             "model": "claude-sonnet-4-5-latest"
         }
     },
-    "ui_font_size": 16,
-    "buffer_font_size": 12,
-    "buffer_font_family": "Maple Mono NF CN",
-    "theme": {
-        "mode": "system",
-        "light": "One Light",
-        "dark": "One Dark"
-    },
-    "inlay_hints": {
-        "enabled": true
-    },
+
+    // terminal
     "terminal": {
         "shell": {
             "with_arguments": {
                 "program": "/opt/homebrew/bin/fish",
-                "args": [
-                    "--login"
-                ]
+                "args": ["--login"]
             }
         },
         "working_directory": "current_project_directory",
         "font_family": "Maple Mono NF CN"
     },
+
+    // style: inlay hints
+    "inlay_hints": {
+        "enabled": true
+    },
     "diagnostics": {
         "inline": {
-            "enabled": true
+            "enabled": true,
+            "max_severity": "all"
         }
     },
+    // style: window
+    "bottom_dock_layout": "left_aligned",
+    "title_bar": {
+        "show_menus": true
+    },
+    "tabs": {
+        "file_icons": true,
+        "git_status": true,
+        "show_diagnostics": "all"
+    },
+    "minimap": {
+        "show": "auto"
+    },
+    "toolbar": {
+        "code_actions": true
+    },
+    "git": {
+        "branch_picker": {
+            "show_author_name": true
+        }
+    },
+    "use_system_window_tabs": true,
+    "journal": {
+        "hour_format": "hour24"
+    },
+    // style: font
+    "ui_font_size": 16,
+    "ui_font_family": "Andika",
+    "buffer_font_size": 12,
+    "buffer_font_family": "Maple Mono NF CN",
+    // style: theme
+    "icon_theme": {
+        "mode": "system",
+        "light": "Colored Zed Icons Theme Light",
+        "dark": "Colored Zed Icons Theme Dark"
+    },
+    "theme": {
+        "mode": "system",
+        "light": "One Light",
+        "dark": "One Dark"
+    },
+
+    // languages: all
+    "file_scan_exclusions": [".DS_Store"],
+    "tab_size": 4,
+    // languages: each
     "file_types": {
-        "C": [
-            "c",
-            "h"
-        ]
+        "C": ["c", "h"]
     },
     "languages": {
         "C": {
-            "show_edit_predictions": true,
-            "format_on_save": "on"
+            "show_edit_predictions": true
         },
         "Python": {
             "show_edit_predictions": true,
-            "language_servers": [
-                "pyright",
-                "ruff"
-            ],
-            "format_on_save": "on",
-            "formatter": {
-                "language_server": {
-                    "name": "ruff"
-                }
-            }
+            "language_servers": ["pyright", "ruff"]
         },
         "Rust": {
-            "format_on_save": "on",
-            "formatter": "language_server",
-            "language_servers": [
-                "rust-analyzer",
-                "tailwindcss-language-server"
-            ]
-        },
-        "HTML": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "JSON": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "JSONC": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "JavaScript": {
-            "format_on_save": "on",
-            "formatter": "language_server"
-        },
-        "Typst": {
-            "format_on_save": "on",
-            "formatter": "language_server"
+            "language_servers": ["rust-analyzer", "tailwindcss-language-server"]
         },
         "Fish": {
-            "format_on_save": "on",
             "formatter": {
                 "external": {
                     "command": "fish_indent"
+                }
+            }
+        },
+        "Typst": {
+            "formatter": {
+                "language_server": {
+                    "name": "tinymist"
                 }
             }
         }
@@ -159,19 +149,10 @@
         "tailwindcss-language-server": {
             "settings": {
                 "experimental": {
-                    "classRegex": [
-                        "class=\"(.*)\""
-                    ]
+                    "classRegex": ["class=\"(.*)\""]
                 },
                 "includeLanguages": {
                     "rust": "html"
-                }
-            }
-        },
-        "pyright": {
-            "settings": {
-                "python": {
-                    "pythonPath": "~/.pyenv/shims/python"
                 }
             }
         },
