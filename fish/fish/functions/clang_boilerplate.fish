@@ -4,10 +4,12 @@ function clang_boilerplate
     echo "Creating .clangd..."
     echo "CompileFlags:
     Add:
+        - -xc
         - -std=c11
-        - -pedantic
         - -Wall
-        - -Wextra" >.clangd
+        - -Wextra
+        - -Werror
+        - -pedantic" >.clangd
     echo "✓ Created .clangd"
 
     # Create .clang-format file
@@ -20,7 +22,7 @@ ColumnLimit: 80" >.clang-format
     # Create Makefile
     echo "Creating Makefile..."
     echo "CC = gcc
-CFLAGS = -std=c11 -pedantic -Wall -Wextra
+CFLAGS = -std=c11 -Wall -Wextra -Werror -pedantic
 
 TARGET = main
 MODULES = string_list

@@ -1,4 +1,4 @@
-function update_media_date --description "Update EXIF creation date for media files based on filename (yyyy-mm-dd)"
+function fix_media_date --description "Update EXIF creation date for media files based on filename (yyyy-mm-dd)"
     # Check if exiftool is installed
     if not command -v exiftool >/dev/null 2>&1
         echo "Error: exiftool is not installed. Install it with: brew install exiftool"
@@ -47,7 +47,7 @@ function update_media_date --description "Update EXIF creation date for media fi
     set -l skipped_other 0
 
     # File extensions
-    set -l photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF
+    set -l photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF webp WEBP
     set -l video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM
 
     echo "Processing media files in: $folder"
