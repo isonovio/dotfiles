@@ -1,4 +1,4 @@
-function fix_media_date --description "Update EXIF creation date for media files based on filename (yyyy-mm-dd)"
+function media_fix_date --description "Update EXIF creation date for media files based on filename (yyyy-mm-dd)"
     # Check if exiftool is installed
     if not command -v exiftool >/dev/null 2>&1
         echo "Error: exiftool is not installed. Install it with: brew install exiftool"

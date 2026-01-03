@@ -19,7 +19,7 @@
         "edit_prediction_provider": "zed"
     },
     "agent": {
-        "default_profile": "ask",
+        "default_profile": "write",
         "default_model": {
             "provider": "anthropic",
             "model": "claude-sonnet-4-5-latest"
