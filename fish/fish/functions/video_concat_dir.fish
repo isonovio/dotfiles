@@ -45,6 +45,7 @@ function video_concat_dir
         set -l inputs
         set -l filter_parts
         set -l idx 0
+        set -l GOP 120
 
         for file in $files
             # Regenerate timestamps only if missing/broken
@@ -80,6 +81,7 @@ function video_concat_dir
             -map "[outv]" -map "[outa]" \
             -c:v libx264 \
             -pix_fmt yuv420p \
+            -g $GOP \
             -movflags +faststart \
             -c:a aac \
             "$folder_name.mp4"
