@@ -1,4 +1,4 @@
-function video_probe_concat_diff
+function video-concat-probe-diff
     if test (count $argv) -ne 1
         echo "Usage: video_probe_concat_diff <folder>"
         return 1

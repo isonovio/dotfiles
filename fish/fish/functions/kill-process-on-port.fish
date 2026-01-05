@@ -1,4 +1,4 @@
-function kill_process_on_port  --description "Find and kill processes listening on a TCP port"
+function kill-process-on-port --description "Find and kill processes listening on a TCP port"
     if test (count $argv) -ne 1
         echo "Usage: kill_process_on_port <port>"
         return 1

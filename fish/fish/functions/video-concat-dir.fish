@@ -1,4 +1,4 @@
-function video_concat_dir
+function video-concat-dir
     # Parse arguments
     set -l reenc false
     set -l dir ""

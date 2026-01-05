@@ -1,4 +1,4 @@
-function diff_dir --description "Compare two directory trees side-by-side, showing only differences"
+function diff-dir --description "Compare two directory trees side-by-side, showing only differences"
     if test (count $argv) -ne 2
         echo "Usage: diff_dir DIR1 DIR2"
         return 1

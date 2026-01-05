@@ -1,3 +1,3 @@
 abbr --add rm trash
-abbr --add lstrash eza ~/.Trash
-abbr --add otrash open ~/.Trash
+abbr --add trl eza ~/.Trash
+abbr --add tro open ~/.Trash

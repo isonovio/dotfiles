@@ -1,4 +1,4 @@
-function pip_uninstall_all
+function pip-uninstall-all
     set exclude_list pip-review packaging
     set pattern "^("(string join "|" $exclude_list)")=="
 

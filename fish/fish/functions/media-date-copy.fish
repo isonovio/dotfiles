@@ -1,4 +1,4 @@
-function media_copy_date
+function media-date-copy
     if test (count $argv) -ne 2
         echo "Usage: media_copy_date SOURCE_FILE TARGET_FILE"
         return 1

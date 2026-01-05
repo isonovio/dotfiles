@@ -1,5 +1,5 @@
 #!/usr/bin/env fish
-function clang_boilerplate
+function clang-boilerplate
     # Create .clangd file
     echo "Creating .clangd..."
     echo "CompileFlags:

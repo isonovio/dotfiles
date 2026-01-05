@@ -1,4 +1,4 @@
-function video_framerate
+function video-framerate
     if test (count $argv) -ne 1
         echo "Usage: video_framerate <video_file>"
         return 1

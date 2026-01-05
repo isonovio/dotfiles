@@ -1,4 +1,4 @@
-function video_find_overlap --description "Find overlapping frames between two videos"
+function video-overlap --description "Find overlapping frames between two videos"
     # Usage: find_video_overlap VIDEO1 VIDEO2 N
     # Finds the best matching frame in the first N frames of VIDEO2 that matches the last frame of VIDEO1
 

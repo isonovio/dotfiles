@@ -1,4 +1,4 @@
-function media_date -d "Get the date of media files from EXIF/metadata or filesystem"
+function media-date -d "Get the date of media files from EXIF/metadata or filesystem"
     # Check if exiftool is available
     if not command -q exiftool
         set_color red

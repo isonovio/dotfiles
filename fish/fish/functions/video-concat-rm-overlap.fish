@@ -1,7 +1,7 @@
-function video_concat_rm_overlap -a video1 video2 overlap_frames output_file -d "Concatenate two videos, removing N overlapping frames from video2"
+function video-concat-rm-overlap -a video1 video2 overlap_frames output_file -d "Concatenate two videos, removing N overlapping frames from video2"
     # Check if all required arguments are provided
     if test (count $argv) -lt 4
-        echo "Usage: video_concat_rm_overlap VIDEO1 VIDEO2 OVERLAP_FRAMES OUTPUT_FILE"
+        echo "Usage: video-concat-rm-overlap VIDEO1 VIDEO2 OVERLAP_FRAMES OUTPUT_FILE"
         echo "  VIDEO1: Path to the first video file"
         echo "  VIDEO2: Path to the second video file"
         echo "  OVERLAP_FRAMES: Number of frames to remove from the start of VIDEO2"

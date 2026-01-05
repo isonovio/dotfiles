@@ -1,4 +1,4 @@
-function media_set_date
+function media-date-set
     if test (count $argv) -ne 2
         echo "Usage: media_copy_date FILE DATETIME"
         return 1
