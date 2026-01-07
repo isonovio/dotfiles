@@ -1,4 +1,4 @@
-# Terminfo
+# terminfo
 if test "$TERM" = xterm-ghostty
     abbr --add ssh 'env TERM=xterm-256color command ssh'
 end
