@@ -13,17 +13,17 @@
     // LLM
     "show_edit_predictions": true,
     "edit_predictions": {
-        "mode": "subtle"
+        "mode": "subtle",
     },
     "features": {
-        "edit_prediction_provider": "zed"
+        "edit_prediction_provider": "zed",
     },
     "agent": {
-        "default_profile": "write",
+        "default_profile": "minimal",
         "default_model": {
             "provider": "anthropic",
-            "model": "claude-sonnet-4-5-latest"
-        }
+            "model": "claude-sonnet-4-5-latest",
+        },
     },
 
     // terminal
@@ -31,47 +31,47 @@
         "shell": {
             "with_arguments": {
                 "program": "/opt/homebrew/bin/fish",
-                "args": ["--login"]
-            }
+                "args": ["--login"],
+            },
         },
         "working_directory": "current_project_directory",
-        "font_family": "Maple Mono NF CN"
+        "font_family": "Maple Mono NF CN",
     },
 
     // style: inlay hints
     "inlay_hints": {
-        "enabled": true
+        "enabled": true,
     },
     "diagnostics": {
         "inline": {
             "enabled": true,
-            "max_severity": "all"
-        }
+            "max_severity": "all",
+        },
     },
     // style: window
     "bottom_dock_layout": "left_aligned",
     "title_bar": {
-        "show_menus": true
+        "show_menus": true,
     },
     "tabs": {
         "file_icons": true,
         "git_status": true,
-        "show_diagnostics": "all"
+        "show_diagnostics": "all",
     },
     "minimap": {
-        "show": "auto"
+        "show": "auto",
     },
     "toolbar": {
-        "code_actions": true
+        "code_actions": true,
     },
     "git": {
         "branch_picker": {
-            "show_author_name": true
-        }
+            "show_author_name": true,
+        },
     },
     "use_system_window_tabs": true,
     "journal": {
-        "hour_format": "hour24"
+        "hour_format": "hour24",
     },
     // style: font
     "ui_font_size": 16,
@@ -82,12 +82,12 @@
     "icon_theme": {
         "mode": "system",
         "light": "Colored Zed Icons Theme Light",
-        "dark": "Colored Zed Icons Theme Dark"
+        "dark": "Colored Zed Icons Theme Dark",
     },
     "theme": {
         "mode": "system",
         "light": "One Light",
-        "dark": "One Dark"
+        "dark": "One Dark",
     },
 
     // languages: all
@@ -95,72 +95,78 @@
     "tab_size": 4,
     // languages: each
     "file_types": {
-        "C": ["c", "h"]
+        "C": ["c", "h"],
     },
     "languages": {
         "C": {
-            "format_on_save": "on"
+            "format_on_save": "on",
+        },
+        "C++": {
+            "format_on_save": "on",
         },
         "Python": {
-            "language_servers": ["pyright", "ruff"]
+            "language_servers": ["pyright", "ruff"],
         },
         "Rust": {
-            "language_servers": ["rust-analyzer", "tailwindcss-language-server"]
+            "language_servers": [
+                "rust-analyzer",
+                "tailwindcss-language-server",
+            ],
         },
         "Fish": {
             "formatter": {
                 "external": {
-                    "command": "fish_indent"
-                }
-            }
+                    "command": "fish_indent",
+                },
+            },
         },
         "Typst": {
             "formatter": {
                 "language_server": {
-                    "name": "tinymist"
-                }
-            }
-        }
+                    "name": "tinymist",
+                },
+            },
+        },
     },
     "lsp": {
         "rust-analyzer": {
             "initialization_options": {
                 "cargo": {
-                    "features": "all"
-                }
-            }
+                    "features": "all",
+                },
+            },
         },
         "tinymist": {
             "settings": {
                 "preview": {
                     "background": {
-                        "enabled": true
-                    }
+                        "enabled": true,
+                    },
                 },
                 "formatterIndentSize": 4,
                 "formatterMode": "typstyle",
                 "lint": {
                     "enabled": true,
-                    "when": "onType"
-                }
-            }
+                    "when": "onType",
+                },
+            },
         },
         "tailwindcss-language-server": {
             "settings": {
                 "experimental": {
-                    "classRegex": ["class=\"(.*)\""]
+                    "classRegex": ["class=\"(.*)\""],
                 },
                 "includeLanguages": {
-                    "rust": "html"
-                }
-            }
+                    "rust": "html",
+                },
+            },
         },
         "ruff": {
             "initialization_options": {
                 "settings": {
-                    "lineLength": 80
-                }
-            }
-        }
-    }
+                    "lineLength": 80,
+                },
+            },
+        },
+    },
 }
