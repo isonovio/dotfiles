@@ -120,6 +120,9 @@
                 },
             },
         },
+        "Just": {
+            "language_servers": ["just-lsp", "just-ls"],
+        },
         "Typst": {
             "formatter": {
                 "language_server": {
