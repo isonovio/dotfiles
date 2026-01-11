@@ -130,6 +130,9 @@
                 },
             },
         },
+        "Markdown": {
+            "language_servers": ["prettier"],
+        },
     },
     "lsp": {
         "rust-analyzer": {
