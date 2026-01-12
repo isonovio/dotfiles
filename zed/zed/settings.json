@@ -133,6 +133,12 @@
         "Markdown": {
             "language_servers": ["prettier"],
         },
+        "CSS": {
+            "language_servers": [
+                "tailwindcss-intellisense-css",
+                "!vscode-css-language-server",
+            ],
+        },
     },
     "lsp": {
         "rust-analyzer": {
