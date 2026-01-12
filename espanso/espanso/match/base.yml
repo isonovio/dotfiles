@@ -2,20 +2,29 @@
 # For a complete introduction, visit the official docs at: https://espanso.org/docs/
 
 matches:
-  # Print the current date
-  - trigger: ":today"
-    replace: "{{date_today}}"
-    vars:
-      - name: date_today
-        type: date
-        params:
-          format: "%Y-%m-%d"
+    # Print the current date
+    - trigger: ":today"
+      replace: "{{date_today}}"
+      vars:
+          - name: date_today
+            type: date
+            params:
+                format: "%Y-%m-%d"
 
-  # Print the current time
-  - trigger: ":now"
-    replace: "{{date_time}}"
-    vars:
-      - name: date_time
-        type: date
-        params:
-          format: "%Y-%m-%d %H:%M:%S"
+    # Print the current time
+    - trigger: ":now"
+      replace: "{{datetime_now}}"
+      vars:
+          - name: datetime_now
+            type: date
+            params:
+                format: "%Y-%m-%d %H:%M:%S"
+
+    # Print the current time in ISO format
+    - trigger: ":isonow"
+      replace: "{{datetime_now_iso}}"
+      vars:
+          - name: datetime_now_iso
+            type: shell
+            params:
+                cmd: 'date -u +"%Y-%m-%dT%H:%M:%SZ"'
