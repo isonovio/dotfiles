@@ -24,5 +24,5 @@ function zip-clean
 
     # 5. Create zip without AppleDouble / metadata
     # COPYFILE_DISABLE prevents __MACOSX and ._ files
-    env COPYFILE_DISABLE=1 zip -r "$zipname" "$folder" -x "*.DS_Store"
+    env COPYFILE_DISABLE=1 zip -r "$zipname" "$folder" -x "*.DS_Store" -x "*/.git/*"
 end
