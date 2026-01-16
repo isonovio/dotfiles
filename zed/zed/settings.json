@@ -135,8 +135,8 @@
         },
         "CSS": {
             "language_servers": [
-                "tailwindcss-intellisense-css",
-                "!vscode-css-language-server",
+                "vscode-css-language-server",
+                "tailwindcss-language-server",
             ],
         },
     },
@@ -166,10 +166,11 @@
         "tailwindcss-language-server": {
             "settings": {
                 "experimental": {
-                    "classRegex": ["class=\"(.*)\""],
+                    "classRegex": ["class=\"(.*)\"", "@apply\\s+([^;}]*)"],
                 },
                 "includeLanguages": {
                     "rust": "html",
+                    "css": "html",
                 },
             },
         },
@@ -177,6 +178,15 @@
             "initialization_options": {
                 "settings": {
                     "lineLength": 80,
+                },
+            },
+        },
+        "vscode-css-language-server": {
+            "settings": {
+                "css": {
+                    "lint": {
+                        "unknownAtRules": "ignore",
+                    },
                 },
             },
         },
