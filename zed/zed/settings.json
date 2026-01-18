@@ -139,6 +139,9 @@
                 "tailwindcss-language-server",
             ],
         },
+        "JSON": {
+            "preferred_line_length": 360,
+        },
     },
     "lsp": {
         "rust-analyzer": {
