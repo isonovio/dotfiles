@@ -8,6 +8,20 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
     // editor
+    "ssh_connections": [
+        {
+            "host": "REDACTED-a4.ucmpcs.org",
+            "username": "ubuntu",
+            "args": [],
+            "projects": [
+                {
+                    "paths": [
+                        "/home/ubuntu/annotations"
+                    ]
+                }
+            ]
+        }
+    ],
     "helix_mode": false,
 
     // LLM
