@@ -1,11 +1,12 @@
-#!/usr/bin/env fish
-function clang-boilerplate
+# PERFECTED
+
+function clang-setup-c
     # Create .clangd file
     echo "Creating .clangd..."
     echo "CompileFlags:
     Add:
         - -xc
-        - -std=c11
+        - -std=c23
         - -Wall
         - -Wextra
         - -Werror
@@ -22,10 +23,10 @@ ColumnLimit: 80" >.clang-format
     # Create Makefile
     echo "Creating Makefile..."
     echo "CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Werror -pedantic
+CFLAGS = -std=c23 -Wall -Wextra -Werror -pedantic
 
 TARGET = main
-MODULES = string_list
+MODULES = mod1
 
 OBJS = \$(TARGET).o \$(addsuffix .o,\$(MODULES))
 HEADERS = \$(addsuffix .h,\$(MODULES))
@@ -39,12 +40,4 @@ HEADERS = \$(addsuffix .h,\$(MODULES))
 clean:
 	rm -f *.o \$(TARGET)" >Makefile
     echo "✓ Created Makefile"
-
-    echo ""
-    echo "✓ All boilerplate files created successfully!"
-    echo ""
-    echo "Files created:"
-    echo "  - .clangd (clangd configuration)"
-    echo "  - .clang-format (code formatting rules)"
-    echo "  - Makefile (build configuration)"
 end
