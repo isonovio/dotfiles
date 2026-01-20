@@ -1,1 +1,1 @@
-fish_add_path -p /opt/homebrew/bin
+fish_add_path --prepend /opt/homebrew/bin

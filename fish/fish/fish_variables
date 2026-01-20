@@ -3,4 +3,4 @@
 SETUVAR --export EDITOR:hx
 SETUVAR --export VISUAL:zed
 SETUVAR __fish_initialized:4300
-SETUVAR fish_user_paths:/opt/homebrew/opt/llvm/bin\x1e/Users/wangyinong/\x2elocal/bin\x1e/opt/homebrew/bin\x1e/Users/wangyinong/\x2ecargo/bin\x1e/Applications/Ghostty\x2eapp/Contents/MacOS
+SETUVAR fish_user_paths:/opt/homebrew/opt/uutils\x2dcoreutils/libexec/uubin\x1e/opt/homebrew/opt/llvm/bin\x1e/Users/wangyinong/\x2elocal/bin\x1e/opt/homebrew/bin\x1e/Users/wangyinong/\x2ecargo/bin\x1e/Applications/Ghostty\x2eapp/Contents/MacOS
