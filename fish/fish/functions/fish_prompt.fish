@@ -1,12 +1,10 @@
+# PERFECTED
+
 function fish_prompt
-    set_color green
-    string repeat -n $COLUMNS _
-    set_color yellow
-    echo -n (whoami)
-    set_color normal
-    echo -n ": "
-    set_color blue
-    echo (basename (pwd))
-    set_color normal
+    set separator (string repeat -n $COLUMNS _)
+    echo (set_color green)$separator
+
+    echo (set_color yellow)(whoami)(set_color normal)": "(set_color blue)(basename (pwd))(set_color normal)
+
     echo -n "> "
 end

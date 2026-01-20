@@ -1,6 +1,6 @@
 # PERFECTED
 
-function clang-setup-cpp -a name
+function clang-setup-cpp --argument-names name
     if not test $name
         echo (set_color red)"project name is not provided; default to 'projname'"(set_color normal)
         set name projname

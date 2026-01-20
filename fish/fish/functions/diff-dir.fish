@@ -1,11 +1,10 @@
-function diff-dir --description "Compare two directory trees side-by-side, showing only differences"
-    if test (count $argv) -ne 2
-        echo "Usage: diff_dir DIR1 DIR2"
+# PERFECTED
+
+function diff-dir --argument-names dir1 dir2 --description "Compare two directory trees side-by-side, showing only differences"
+    if not test $dir1; or not test $dir2
+        echo "Usage: diff_dir <dir1> <dir2>"
         return 1
     end
-
-    set dir1 $argv[1]
-    set dir2 $argv[2]
 
     test -d $dir1; or begin
         echo "Error: '$dir1' is not a directory"
@@ -25,8 +24,9 @@ function diff-dir --description "Compare two directory trees side-by-side, showi
         return 127
     end
 
-    # --noreport omits the summary line so diff focuses on structure
-    diff -y --suppress-common-lines \
-        (tree --noreport -- $dir1 | psub) \
-        (tree --noreport -- $dir2 | psub)
+    # --noreport omits the summary line
+    # psub saves the output into a temporary file and feed the file
+    delta --side-by-side \
+        (tree --noreport --sort name $dir1 | psub) \
+        (tree --noreport --sort name $dir2 | psub)
 end

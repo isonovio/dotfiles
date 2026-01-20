@@ -1,6 +1,7 @@
-function extensions-dir
+# PERFECTED
+
+function extensions-dir --argument-names target_dir
     # use the provided argument or default to current directory
-    set target_dir $argv[1]
     if test -z "$target_dir"
         set target_dir .
     end
@@ -15,5 +16,5 @@ function extensions-dir
     # extract extensions
     # sort and remove duplicates
     # remove empty lines
-    find "$target_dir" -type f -name '*.*' | sed -n 's/.*\.//p' | sort -u | grep -v '^$'
+    fd --type file '\.' "$target_dir" | sd '.*\\.' '' | sort -u | rg --invert-match '^$'
 end

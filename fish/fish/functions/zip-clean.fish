@@ -1,28 +1,26 @@
-function zip-clean
-    # 1. Require exactly one argument
-    if test (count $argv) -ne 1
+# PERFECTED
+
+function zip-clean --argument-names folder
+    # guard: folder is provided
+    if test -z $folder
         echo "usage: zip-clean <folder>" >&2
         return 1
     end
 
-    set folder $argv[1]
-
-    # 2. Ensure system is macOS
-    if test (uname) != Darwin
-        echo "zip-clean: error: this command only works on macOS" >&2
-        return 1
-    end
-
-    # 3. Ensure folder exists and is a directory
+    # guard: folder exists
     if not test -d "$folder"
-        echo "zip-clean: error: '$folder' is not a directory" >&2
+        echo "Error: Directory '$folder' does not exist" >&2
         return 1
     end
 
-    # 4. Output zip name
+    # guard: system is macOS
+    if test (uname) != Darwin
+        echo "Error: system is not macOS" >&2
+        return 1
+    end
+
     set zipname (basename "$folder").zip
 
-    # 5. Create zip without AppleDouble / metadata
     # COPYFILE_DISABLE prevents __MACOSX and ._ files
     env COPYFILE_DISABLE=1 zip -r "$zipname" "$folder" -x "*.DS_Store" -x "*/.git/*"
 end
