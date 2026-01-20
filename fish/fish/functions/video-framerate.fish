@@ -4,7 +4,7 @@ function video-framerate
         return 1
     end
 
-    set -l file $argv[1]
+    set file $argv[1]
 
     if not test -f "$file"
         echo "Error: file not found: $file"
@@ -12,7 +12,7 @@ function video-framerate
     end
 
     # Duration (seconds)
-    set -l duration (ffprobe -v error \
+    set duration (ffprobe -v error \
         -show_entries format=duration \
         -of default=nw=1:nk=1 \
         "$file")
@@ -23,17 +23,17 @@ function video-framerate
     end
 
     # Average frame rate (fraction)
-    set -l fps_frac (ffprobe -v error \
+    set fps_frac (ffprobe -v error \
         -select_streams v:0 \
         -show_entries stream=avg_frame_rate \
         -of default=nw=1:nk=1 \
         "$file")
 
     # Convert FPS fraction to float
-    set -l fps (math "$fps_frac")
+    set fps (math "$fps_frac")
 
     # Count keyframes (quick scan)
-    set -l keyframes (ffprobe -v error \
+    set keyframes (ffprobe -v error \
         -select_streams v:0 \
         -skip_frame nokey \
         -show_frames \
@@ -41,10 +41,10 @@ function video-framerate
         "$file" | grep -c key_frame=1)
 
     # Keyframes per second
-    set -l kf_per_sec (math "$keyframes / $duration")
+    set kf_per_sec (math "$keyframes / $duration")
 
     # Estimated GOP size (frames)
-    set -l gop (math "$fps / $kf_per_sec")
+    set gop (math "$fps / $kf_per_sec")
 
     # Output
     echo "File:            $file"

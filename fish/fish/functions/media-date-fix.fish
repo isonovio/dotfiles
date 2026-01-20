@@ -6,8 +6,8 @@ function media-date-fix --description "Update EXIF creation date for media files
     end
 
     # Parse arguments
-    set -l execute_mode false
-    set -l folder ""
+    set execute_mode false
+    set folder ""
 
     for arg in $argv
         if test "$arg" = --execute
@@ -36,19 +36,19 @@ function media-date-fix --description "Update EXIF creation date for media files
     end
 
     # Counters
-    set -l photo_exif_correct 0
-    set -l photo_exif_wrong 0
-    set -l photo_filedate_correct 0
-    set -l photo_filedate_wrong 0
-    set -l video_exif_correct 0
-    set -l video_exif_wrong 0
-    set -l video_filedate_correct 0
-    set -l video_filedate_wrong 0
-    set -l skipped_other 0
+    set photo_exif_correct 0
+    set photo_exif_wrong 0
+    set photo_filedate_correct 0
+    set photo_filedate_wrong 0
+    set video_exif_correct 0
+    set video_exif_wrong 0
+    set video_filedate_correct 0
+    set video_filedate_wrong 0
+    set skipped_other 0
 
     # File extensions
-    set -l photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF webp WEBP
-    set -l video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM
+    set photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF webp WEBP
+    set video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM
 
     echo "Processing media files in: $folder"
     if test "$execute_mode" = false
@@ -65,7 +65,7 @@ function media-date-fix --description "Update EXIF creation date for media files
             continue
         end
 
-        set -l filename (basename $file)
+        set filename (basename $file)
 
         # Check if filename matches yyyy-mm-dd pattern
         if not string match -qr '^\d{4}-\d{2}-\d{2}' $filename
@@ -73,7 +73,7 @@ function media-date-fix --description "Update EXIF creation date for media files
         end
 
         # Extract and validate date from filename
-        set -l target_date (string sub -l 10 $filename)
+        set target_date (string sub -l 10 $filename)
         if not string match -qr '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' $target_date
             set_color purple
             echo "⚠️  $filename: invalid date in filename, skipped"
@@ -83,11 +83,11 @@ function media-date-fix --description "Update EXIF creation date for media files
         end
 
         # Get file extension
-        set -l extension (string match -r '\.[^.]+$' $filename | string sub -s 2)
+        set extension (string match -r '\.[^.]+$' $filename | string sub -s 2)
 
         # Determine file type
-        set -l is_photo false
-        set -l is_video false
+        set is_photo false
+        set is_video false
 
         for ext in $photo_extensions
             if test "$extension" = "$ext"
@@ -117,17 +117,17 @@ function media-date-fix --description "Update EXIF creation date for media files
         # Process based on file type
         if test "$is_photo" = true
             # Get EXIF date
-            set -l exif_datetime (exiftool -s -s -s -DateTimeOriginal -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            set exif_datetime (exiftool -s -s -s -DateTimeOriginal -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
             if test -z "$exif_datetime"
                 set exif_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
             end
 
             # Check if EXIF date is valid
-            set -l has_valid_exif false
+            set has_valid_exif false
             if test -n "$exif_datetime"; and test "$exif_datetime" != "0000:00:00 00:00:00"
                 set has_valid_exif true
-                set -l exif_date (string sub -l 10 $exif_datetime)
-                set -l exif_time (string sub -s 12 $exif_datetime)
+                set exif_date (string sub -l 10 $exif_datetime)
+                set exif_time (string sub -s 12 $exif_datetime)
 
                 # Check if EXIF date is correct
                 if test "$exif_date" = "$target_date"
@@ -137,7 +137,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                     set photo_exif_correct (math $photo_exif_correct + 1)
                 else
                     # Update EXIF with target date and existing time
-                    set -l new_datetime "$target_date $exif_time"
+                    set new_datetime "$target_date $exif_time"
                     if test "$execute_mode" = true
                         exiftool -overwrite_original \
                             -DateTimeOriginal="$new_datetime" \
@@ -158,10 +158,10 @@ function media-date-fix --description "Update EXIF creation date for media files
 
             # If no valid EXIF, check file system date
             if test "$has_valid_exif" = false
-                set -l fs_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+                set fs_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
                 if test -n "$fs_datetime"
-                    set -l fs_date (string sub -l 10 $fs_datetime)
-                    set -l fs_time (string sub -s 12 $fs_datetime)
+                    set fs_date (string sub -l 10 $fs_datetime)
+                    set fs_time (string sub -s 12 $fs_datetime)
 
                     # Check if file system date is correct
                     if test "$fs_date" = "$target_date"
@@ -171,7 +171,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                         set photo_filedate_correct (math $photo_filedate_correct + 1)
                     else
                         # Update file system metadata with target date and existing time
-                        set -l new_datetime "$target_date $fs_time"
+                        set new_datetime "$target_date $fs_time"
                         if test "$execute_mode" = true
                             exiftool -overwrite_original \
                                 -FileCreateDate="$new_datetime" \
@@ -197,14 +197,14 @@ function media-date-fix --description "Update EXIF creation date for media files
 
         else if test "$is_video" = true
             # Get QuickTime date
-            set -l qt_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            set qt_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
 
             # Check if QuickTime date is valid
-            set -l has_valid_qt false
+            set has_valid_qt false
             if test -n "$qt_datetime"; and test "$qt_datetime" != "0000:00:00 00:00:00"
                 set has_valid_qt true
-                set -l qt_date (string sub -l 10 $qt_datetime)
-                set -l qt_time (string sub -s 12 $qt_datetime)
+                set qt_date (string sub -l 10 $qt_datetime)
+                set qt_time (string sub -s 12 $qt_datetime)
 
                 # Check if QuickTime date is correct
                 if test "$qt_date" = "$target_date"
@@ -214,7 +214,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                     set video_exif_correct (math $video_exif_correct + 1)
                 else
                     # Update QuickTime with target date and existing time
-                    set -l new_datetime "$target_date $qt_time"
+                    set new_datetime "$target_date $qt_time"
                     if test "$execute_mode" = true
                         exiftool -overwrite_original \
                             -QuickTime:CreateDate="$new_datetime" \
@@ -238,10 +238,10 @@ function media-date-fix --description "Update EXIF creation date for media files
 
             # If no valid QuickTime, check file system date
             if test "$has_valid_qt" = false
-                set -l fs_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+                set fs_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
                 if test -n "$fs_datetime"
-                    set -l fs_date (string sub -l 10 $fs_datetime)
-                    set -l fs_time (string sub -s 12 $fs_datetime)
+                    set fs_date (string sub -l 10 $fs_datetime)
+                    set fs_time (string sub -s 12 $fs_datetime)
 
                     # Check if file system date is correct
                     if test "$fs_date" = "$target_date"
@@ -251,7 +251,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                         set video_filedate_correct (math $video_filedate_correct + 1)
                     else
                         # Update file system metadata with target date and existing time
-                        set -l new_datetime "$target_date $fs_time"
+                        set new_datetime "$target_date $fs_time"
                         if test "$execute_mode" = true
                             exiftool -overwrite_original \
                                 -FileCreateDate="$new_datetime" \
@@ -297,6 +297,6 @@ function media-date-fix --description "Update EXIF creation date for media files
     echo ""
     echo "Skipped (other):                $skipped_other"
     echo ""
-    set -l total_updated (math $photo_exif_wrong + $photo_filedate_wrong + $video_exif_wrong + $video_filedate_wrong)
+    set total_updated (math $photo_exif_wrong + $photo_filedate_wrong + $video_exif_wrong + $video_filedate_wrong)
     echo "Total files updated:            $total_updated"
 end

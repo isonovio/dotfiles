@@ -15,7 +15,7 @@ function media-date -d "Get the date of media files from EXIF/metadata or filesy
     end
 
     # Collect all files to process
-    set -l files_to_process
+    set files_to_process
 
     for item in $argv
         if test -f "$item"
@@ -43,12 +43,12 @@ function media-date -d "Get the date of media files from EXIF/metadata or filesy
 
     # Process each file
     for file in $files_to_process
-        set -l date_found ""
+        set date_found ""
 
         # Try EXIF/metadata first
-        set -l exif_tags DateTimeOriginal CreateDate CreationDate MediaCreateDate TrackCreateDate
+        set exif_tags DateTimeOriginal CreateDate CreationDate MediaCreateDate TrackCreateDate
         for tag in $exif_tags
-            set -l exif_date (exiftool -$tag -s -s -s "$file" 2>/dev/null)
+            set exif_date (exiftool -$tag -s -s -s "$file" 2>/dev/null)
 
             # Skip invalid dates like 0000:00:00
             if test -n "$exif_date"; and not string match -q "*0000:00:00*" "$exif_date"
@@ -62,7 +62,7 @@ function media-date -d "Get the date of media files from EXIF/metadata or filesy
 
         # Fall back to filesystem creation time
         if test -z "$date_found"
-            set -l birth_time (stat -f %B "$file" 2>/dev/null)
+            set birth_time (stat -f %B "$file" 2>/dev/null)
             if test -n "$birth_time"
                 set date_found (date -r "$birth_time" "+%Y:%m:%d %H:%M:%S")
                 set_color yellow

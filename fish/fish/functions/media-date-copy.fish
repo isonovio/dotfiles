@@ -7,7 +7,7 @@ function media-date-copy
     set src $argv[1]
     set dst $argv[2]
 
-    set -l src_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$src")
+    set src_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$src")
 
     exiftool -overwrite_original \
         -FileCreateDate="$src_datetime" \

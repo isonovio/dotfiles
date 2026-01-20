@@ -1,6 +1,6 @@
 function extensions-dir
     # use the provided argument or default to current directory
-    set -l target_dir $argv[1]
+    set target_dir $argv[1]
     if test -z "$target_dir"
         set target_dir .
     end

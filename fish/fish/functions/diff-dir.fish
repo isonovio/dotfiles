@@ -4,8 +4,8 @@ function diff-dir --description "Compare two directory trees side-by-side, showi
         return 1
     end
 
-    set -l dir1 $argv[1]
-    set -l dir2 $argv[2]
+    set dir1 $argv[1]
+    set dir2 $argv[2]
 
     test -d $dir1; or begin
         echo "Error: '$dir1' is not a directory"

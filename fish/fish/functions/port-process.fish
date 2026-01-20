@@ -1,7 +1,7 @@
 function port-process --description "Find and optionally kill processes listening on a TCP port"
     # Parse arguments
-    set -l kill_flag 0
-    set -l port ""
+    set kill_flag 0
+    set port ""
 
     for arg in $argv
         switch $arg

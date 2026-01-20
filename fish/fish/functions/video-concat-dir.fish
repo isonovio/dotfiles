@@ -1,7 +1,7 @@
 function video-concat-dir
     # Parse arguments
-    set -l reenc false
-    set -l dir ""
+    set reenc false
+    set dir ""
 
     for arg in $argv
         switch $arg
@@ -32,7 +32,7 @@ function video-concat-dir
     pushd $dir >/dev/null
 
     # Get sorted list of mp4 files
-    set -l files (ls *.mp4 ^/dev/null | sort)
+    set files (ls *.mp4 ^/dev/null | sort)
 
     if test (count $files) -eq 0
         echo "Error: No .mp4 files found in $dir"
@@ -42,10 +42,10 @@ function video-concat-dir
 
     if test $reenc = true
         # Re-encode: use concat filter for perfect sync
-        set -l inputs
-        set -l filter_parts
-        set -l idx 0
-        set -l GOP 120
+        set inputs
+        set filter_parts
+        set idx 0
+        set GOP 120
 
         for file in $files
             # Regenerate timestamps only if missing/broken
@@ -63,12 +63,12 @@ function video-concat-dir
         end
 
         # Build concat input list
-        set -l concat_inputs
+        set concat_inputs
         for i in (seq 0 (math $idx - 1))
             set concat_inputs $concat_inputs "[v$i][a$i]"
         end
 
-        set -l concat_filter \
+        set concat_filter \
             (string join '' $filter_parts) \
             (string join '' $concat_inputs) \
             "concat=n=$idx:v=1:a=1[outv][outa]"
