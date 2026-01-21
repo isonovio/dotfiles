@@ -1,34 +1,24 @@
 # PERFECTED
 
 function pkgs-backup
-    function backup-one -a name backup_fn
-        set BACKUP_PATH "$HOME/Files/apps/packages"
+    set BACKUP_PATH "$HOME/Files/apps/packages"
+
+    set pkgs \
+        homebrew "brew bundle dump --file=%s/Brewfile --force" \
+        cargo "cargo backup -o %s/backup.json" \
+        pip "pip freeze >%s/frozen.txt"
+
+    for i in (seq 1 2 (count $pkgs))
+        set name $pkgs[$i]
+        set cmd $pkgs[(math $i + 1)]
+        set backup_dir (path normalize "$BACKUP_PATH/$name")
 
         set_color blue
         string repeat -n $COLUMNS _
-        echo "BACKING UP $name PACKAGE LIST"
+        echo "BACKING UP $name PACKAGE LIST TO $backup_dir"
         string repeat -n $COLUMNS ‾
         set_color normal
 
-        set backup_dir (path normalize "$BACKUP_PATH/$name")
-        mkdir -p $backup_dir
-        echo "Backing up to $backup_dir"
-        $backup_fn $backup_dir
+        eval (printf $cmd $backup_dir)
     end
-
-    function backup-homebrew -a backup_dir
-        brew bundle dump --file=$backup_dir/Brewfile --force
-    end
-
-    function backup-cargo -a backup_dir
-        cargo backup -o $backup_dir/backup.json
-    end
-
-    function backup-pip -a backup_dir
-        pip freeze >$backup_dir/frozen.txt
-    end
-
-    backup-one homebrew backup-homebrew
-    backup-one cargo backup-cargo
-    backup-one pip backup-pip
 end

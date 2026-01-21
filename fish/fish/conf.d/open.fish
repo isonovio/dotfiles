@@ -12,6 +12,7 @@ abbr --add ipa 'open ~/Files/apps/quicklinks/ipa.png'
 
 # websites
 abbr --add bgg 'open https://boardgamegeek.com'
+abbr --add bilibili-web 'open https://www.bilibili.com'
 abbr --add drime 'open https://app.drime.cloud/drive'
 abbr --add edstem 'open https://edstem.org'
 abbr --add pirateship 'open https://ship.pirateship.com/ship'

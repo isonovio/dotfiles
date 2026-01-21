@@ -1,115 +1,96 @@
-function video-overlap --description "Find overlapping frames between two videos"
-    # Usage: find_video_overlap VIDEO1 VIDEO2 N
-    # Finds the best matching frame in the first N frames of VIDEO2 that matches the last frame of VIDEO1
+# PERFECTED
 
-    if test (count $argv) -lt 3
-        echo "Usage: find_video_overlap VIDEO1 VIDEO2 N"
-        echo "  VIDEO1: First video file"
-        echo "  VIDEO2: Second video file"
-        echo "  N: Number of frames to check in VIDEO2"
+function video-overlap --argument-names video1 video2 nframes --description "Find overlapping frames between two videos."
+    if test -z "$video1" -o -z "$video2" -o -z "$nframes"
+        echo "Usage: find_video_overlap <video1> <video2> <nframes>"
+        echo "    nframes: number of frames to check at the beginning of video2"
         return 1
     end
 
-    set video1 $argv[1]
-    set video2 $argv[2]
-    set n_frames $argv[3]
-
-    # Validate input files
+    # guard: video1 exists
     if not test -f $video1
         echo "Error: Video file '$video1' not found"
         return 1
     end
 
+    # guard: video2 exists
     if not test -f $video2
         echo "Error: Video file '$video2' not found"
         return 1
     end
 
-    # Check for required tools
+    # guard: nframes is an integer
+    if not string match -qr '^[0-9]+$' $nframes
+        echo "Error: nframes '$nframes' is not an integer"
+        return 1
+    end
+    set nframes_len (string length $nframes)
+
+    # guard: ffmpeg is installed
     if not command -q ffmpeg
         echo "Error: ffmpeg is required but not installed"
         return 1
     end
 
-    # Create temporary directory
-    set temp_dir (mktemp -d)
+    set temp_dir (mktemp -d) # needs cleanup after function exits
+    set v1_last $temp_dir/v1_last.png
+    set v2_prefix $temp_dir/v2_
 
-    # Ensure cleanup on exit
-    function cleanup_temp
-        rm -rf $temp_dir
-    end
-    trap cleanup_temp EXIT
-
-    echo "Extracting last frame from $video1..."
-    # Extract the last frame from video1
-    ffmpeg -sseof -1 -i $video1 -update 1 -q:v 1 $temp_dir/last_frame.png -y 2>/dev/null
-
-    if test $status -ne 0
+    echo "Extracting the last frame from $video1..."
+    ffmpeg -sseof -0.1 -i $video1 -update true $v1_last 2>/dev/null; or begin
         echo "Error: Failed to extract last frame from $video1"
-        cleanup_temp
+        rm -rf $temp_dir
         return 1
     end
 
-    echo "Extracting first $n_frames frames from $video2..."
-    # Extract first N frames from video2
-    ffmpeg -i $video2 -vf "select=lt(n\,$n_frames)" -vsync 0 -q:v 1 $temp_dir/frame_%04d.png -y 2>/dev/null
-
-    if test $status -ne 0
+    echo "Extracting the first $nframes frames from $video2..."
+    ffmpeg -i $video2 -frames:v $nframes $v2_prefix"%0"$nframes_len"d.png" 2>/dev/null; or begin
         echo "Error: Failed to extract frames from $video2"
-        cleanup_temp
+        rm -rf $temp_dir
         return 1
     end
 
     echo "Comparing frames using SSIM..."
     set best_match_index 0
     set best_match_score 0
-    set frame_index 1
-
-    # Compare each frame with the last frame of video1 using ffmpeg's SSIM filter
-    for frame in $temp_dir/frame_*.png
-        if not test -f $frame
-            continue
-        end
+    set frame_index 0
+    for frame in $v2_prefix*
+        set frame_index (math $frame_index + 1)
 
         # Use ffmpeg with SSIM filter to get similarity score (1.0 is perfect match)
-        set ssim_output (ffmpeg -i $temp_dir/last_frame.png -i $frame -lavfi ssim -f null - 2>&1 | grep "All:")
+        ffmpeg -i $v1_last -i $frame -lavfi ssim -f null - 2>&1 \
+            | rg --only-matching 'All:[0-9.]+' \
+            | sd 'All:' '' \
+            | read score
 
-        # Extract SSIM score (format: "All:0.XXXXX")
-        set score (echo $ssim_output | string match -r 'All:([0-9.]+)' | string replace 'All:' '')
+        if test -z "$score"
+            echo "Error: Failed to extract SSIM score from frame $frame_index."
+            continue
+        end
+        printf "    Frame %"$nframes_len"d: SSIM = %f\n" $frame_index $score
 
-        if test -n "$score"
-            echo "  Frame $frame_index: SSIM = $score"
-
-            # Check if this is the best match so far (higher is better for SSIM)
-            set is_better (awk -v s="$score" -v b="$best_match_score" 'BEGIN { print (s > b) ? 1 : 0 }')
-            if test "$is_better" -eq 1
-                set best_match_score $score
-                set best_match_index $frame_index
-            end
+        if test $score -gt $best_match_score
+            set best_match_score $score
+            set best_match_index $frame_index
         end
 
-        set frame_index (math $frame_index + 1)
     end
 
-    # Clean up
-    cleanup_temp
-
     if test $best_match_index -eq 0
-        echo "Error: No matching frames found"
+        echo "Error: No frames found"
+        rm -rf $temp_dir
         return 1
     end
 
+    set_color green
     echo ""
-    echo "============================================"
-    echo "Best match found at frame $best_match_index of $video2"
-    echo "SSIM score: $best_match_score (1.0 is perfect match)"
-    echo "============================================"
+    echo "====================BEST MATCH===================="
+    echo "Frame Index: $best_match_index (within the first $nframes frames)"
+    echo "SSIM Score:  $best_match_score (1.0 is perfect match)"
+    echo "=================================================="
     echo ""
-    echo "This suggests that frame $best_match_index of $video2 matches the end of $video1"
-    echo "You can trim $video2 starting from frame $best_match_index to remove the overlap"
+    set_color normal
 
-    # Return the frame number for scripting purposes
-    echo $best_match_index
-
+    rm -rf $temp_dir
     return 0
 end

@@ -20,11 +20,11 @@ function video-concat-probe-diff
     end
 
     # Function to probe a file (video + audio)
-    function _probe
+    function _probe -a media_file
         ffprobe -v error \
             -show_entries \
             stream=index,codec_type,codec_name,profile,level,width,height,pix_fmt,r_frame_rate,avg_frame_rate,time_base,sample_rate,channels,channel_layout \
-            -of json "$argv[1]"
+            -of json "$media_file"
     end
 
     # Baseline
@@ -41,4 +41,6 @@ function video-concat-probe-diff
                 (echo "$current"  | psub)
         end
     end
+
+    functions --erase _probe
 end
