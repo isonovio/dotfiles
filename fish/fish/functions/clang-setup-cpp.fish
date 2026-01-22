@@ -28,7 +28,7 @@ IndentWidth: 4
 ColumnLimit: 80" >.clang-format
     echo "✓ Created .clang-format"
 
-    # Create Makefile
+    # Create CMakeLists.txt
     echo "Creating CMakeLists.txt..."
     echo "cmake_minimum_required(VERSION 3.5)
     set(CMAKE_CXX_STANDARD 23)
@@ -36,4 +36,23 @@ ColumnLimit: 80" >.clang-format
 
     add_executable($name $name.cpp)" >CMakeLists.txt
     echo "✓ Created CMakeLists.txt"
+
+    # Create justfile
+    echo "Creating justfile..."
+    echo "BINARY := \"$name\"
+
+build:
+    cmake -DCMAKE_BUILD_TYPE=Release -S . -B ./build
+    cmake --build ./build
+
+run:
+    ./build/{{ BINARY }}
+
+br:
+    just build
+    just run
+
+clean:
+    rm -rf ./build" >justfile
+    echo "✓ Created justfile"
 end
