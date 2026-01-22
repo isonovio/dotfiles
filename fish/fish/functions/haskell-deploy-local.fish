@@ -1,40 +1,33 @@
-function haskell-deploy-local
-    # Check argument
-    if test (count $argv) -lt 1
+# Perfected
+
+function haskell-deploy-local --argument-names binary_name
+    if test -z "$binary_name"
         echo "Usage: haskell-deploy-local <binary-name>"
         return 1
     end
 
-    set binary_name $argv[1]
     set destination_dir /usr/local/bin
+    set destination_path (path normalize "$destination_dir/$binary_name")
+    set build_dir dist-newstyle/build
 
-    # Remove old builds
-    echo "Removing old builds..."
+    echo "Running 'cabal clean'..."
     cabal clean; or return 1
 
-    # Build the project
-    echo "Running cabal build..."
+    echo "Running 'cabal build'..."
     cabal build; or return 1
 
-    # Locate the binary
-    set binary (find dist-newstyle/build/ -type f -name $binary_name 2>/dev/null)
-
+    fd --type file $binary_name $build_dir | head -n 1 | read binary
     if test -z "$binary"
         echo "Error: Could not find the binary after building."
         return 1
     end
+    echo "Located binary at $binary"
 
-    echo "Binary found: $binary"
-
-    # Remove old binary if it exists
-    if test -f "$destination_dir/$binary_name"
-        echo "Removing old binary..."
-        sudo rm "$destination_dir/$binary_name"; or return 1
+    if test -f "$destination_path"
+        echo "Removing old binary at $destination_path..."
+        sudo rm "$destination_path"; or return 1
     end
 
-    # Copy the binary to destination
     echo "Moving binary to $destination_dir..."
-    sudo cp "$binary" "$destination_dir/$binary_name"; or return 1
-
-    echo "Binary moved successfully to $destination_dir."
+    sudo cp "$binary" "$destination_path"; or return 1
 end
