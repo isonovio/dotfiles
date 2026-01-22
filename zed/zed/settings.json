@@ -15,12 +15,10 @@
             "args": [],
             "projects": [
                 {
-                    "paths": [
-                        "/home/ubuntu/annotations"
-                    ]
-                }
-            ]
-        }
+                    "paths": ["/home/ubuntu/annotations"],
+                },
+            ],
+        },
     ],
     "helix_mode": false,
 
