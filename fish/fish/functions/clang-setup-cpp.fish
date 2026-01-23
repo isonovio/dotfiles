@@ -1,14 +1,14 @@
 # PERFECTED
 
-function clang-setup-cpp --argument-names name
-    if not test $name
-        echo (set_color red)"project name is not provided; default to 'projname'"(set_color normal)
-        set name projname
+function clang-setup-cpp --argument-names binary_name
+    if not test $binary_name
+        echo (set_color red)"project binary_name is not provided; default to 'projbinary_name'"(set_color normal)
+        set binary_name projbinary_name
     end
 
-    # Create .clangd file
-    echo "Creating .clangd..."
-    echo "CompileFlags:
+    set files \
+        .clangd \
+        "CompileFlags:
     Add:
         - -std=c++23
         - -Wall
@@ -16,30 +16,21 @@ function clang-setup-cpp --argument-names name
         - -Werror
         - -Wpedantic
 
-    Diagnostics:
-        UnusedIncludes: Strict
-        MissingIncludes: Strict" >.clangd
-    echo "✓ Created .clangd"
-
-    # Create .clang-format file
-    echo "Creating .clang-format..."
-    echo "BasedOnStyle: LLVM
+Diagnostics:
+    UnusedIncludes: Strict
+    MissingIncludes: Strict" \
+        .clang-format \
+        "BasedOnStyle: LLVM
 IndentWidth: 4
-ColumnLimit: 80" >.clang-format
-    echo "✓ Created .clang-format"
+ColumnLimit: 80" \
+        CMakeLists.txt \
+        "cmake_minimum_required(VERSION 3.5)
+set(CMAKE_CXX_STANDARD 23)
+project($binary_name)
 
-    # Create CMakeLists.txt
-    echo "Creating CMakeLists.txt..."
-    echo "cmake_minimum_required(VERSION 3.5)
-    set(CMAKE_CXX_STANDARD 23)
-    project($name)
-
-    add_executable($name $name.cpp)" >CMakeLists.txt
-    echo "✓ Created CMakeLists.txt"
-
-    # Create justfile
-    echo "Creating justfile..."
-    echo "BINARY := \"$name\"
+add_executable($binary_name $binary_name.cpp)" \
+        justfile \
+        "BINARY := \"$binary_name\"
 
 build:
     cmake -DCMAKE_BUILD_TYPE=Release -S . -B ./build
@@ -53,6 +44,16 @@ br:
     just run
 
 clean:
-    rm -rf ./build" >justfile
-    echo "✓ Created justfile"
+    rm -rf ./build" \
+        $binary_name.cpp \
+        "int main() { return 0; }"
+
+    for i in (seq 1 2 (count $files))
+        set file_name $files[$i]
+        set file_content $files[(math $i + 1)]
+
+        echo (set_color blue)"Creating $file_name..."(set_color normal)
+        echo $file_content >$file_name
+        echo (set_color green)"✓ Created $file_name"(set_color normal)
+    end
 end

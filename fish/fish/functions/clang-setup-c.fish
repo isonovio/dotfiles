@@ -1,28 +1,22 @@
 # PERFECTED
 
 function clang-setup-c
-    # Create .clangd file
-    echo "Creating .clangd..."
-    echo "CompileFlags:
+    set files \
+        .clangd \
+        "CompileFlags:
     Add:
         - -xc
         - -std=c23
         - -Wall
         - -Wextra
         - -Werror
-        - -pedantic" >.clangd
-    echo "✓ Created .clangd"
-
-    # Create .clang-format file
-    echo "Creating .clang-format..."
-    echo "BasedOnStyle: LLVM
+        - -pedantic" \
+        .clang-format \
+        "BasedOnStyle: LLVM
 IndentWidth: 4
-ColumnLimit: 80" >.clang-format
-    echo "✓ Created .clang-format"
-
-    # Create Makefile
-    echo "Creating Makefile..."
-    echo "CC = gcc
+ColumnLimit: 80" \
+        Makefile \
+        "CC = gcc
 CFLAGS = -std=c23 -Wall -Wextra -Werror -pedantic
 
 TARGET = main
@@ -38,6 +32,14 @@ HEADERS = \$(addsuffix .h,\$(MODULES))
 	\$(CC) \$(CFLAGS) -c \$<
 
 clean:
-	rm -f *.o \$(TARGET)" >Makefile
-    echo "✓ Created Makefile"
+	rm -f *.o \$(TARGET)"
+
+    for i in (seq 1 2 (count $files))
+        set file_name $files[$i]
+        set file_content $files[(math $i + 1)]
+
+        echo (set_color blue)"Creating $file_name..."(set_color normal)
+        echo $file_content >$file_name
+        echo (set_color green)"✓ Created $file_name"(set_color normal)
+    end
 end
