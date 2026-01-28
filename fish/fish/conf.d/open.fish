@@ -17,13 +17,17 @@ abbr --add ipa 'open ~/Files/apps/quicklinks/ipa.png'
 
 # websites
 abbr --add bgg 'open https://boardgamegeek.com'
-abbr --add bilibili-web 'open https://www.bilibili.com'
+abbr --add biliweb 'open https://www.bilibili.com'
 abbr --add drime 'open https://app.drime.cloud/drive'
 abbr --add edstem 'open https://edstem.org'
 abbr --add gradescope 'open https://www.gradescope.com'
 abbr --add pirateship 'open https://ship.pirateship.com/ship'
 abbr --add ynab 'open https://app.ynab.com'
 abbr --add youtube 'open https://www.youtube.com'
+
+# apps
+abbr --add bilidesk "open -a 哔哩哔哩"
+abbr --add term "open -a Ghostty"
 
 # search
 abbr --add sweb --set-cursor 'open https://www.startpage.com/do/search?q="%"'
