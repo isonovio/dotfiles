@@ -31,7 +31,7 @@
         "edit_prediction_provider": "zed",
     },
     "agent": {
-        "default_profile": "minimal",
+        "default_profile": "ask",
         "default_model": {
             "provider": "anthropic",
             "model": "claude-sonnet-4-5-latest",
@@ -153,12 +153,15 @@
             ],
         },
         "JSON": {
-            "preferred_line_length": 360,
+            "preferred_line_length": 240,
         },
         "TypeScript": {
             "language_servers": ["typescript-language-server", "!vtsls"],
         },
         "Svelte": {
+            "preferred_line_length": 180,
+        },
+        "HTML": {
             "preferred_line_length": 180,
         },
     },
