@@ -3,16 +3,17 @@ abbr --add o open
 abbr --add e '$VISUAL'
 
 # directories
-abbr --add dl 'open ~/Downloads'
-abbr --add dt 'open ~/Desktop'
-abbr --add tts-files 'open ~/Library/Tabletop\ Simulator'
 abbr --add apps 'open /Applications'
+abbr --add dlo 'open ~/Downloads'
+abbr --add dlc 'cd ~/Downloads'
+abbr --add dotfiles '$VISUAL ~/Files/apps/dotfiles'
+abbr --add dt 'open ~/Desktop'
+abbr --add tro open ~/.Trash
+abbr --add trl eza ~/.Trash
+abbr --add tts-files 'open ~/Library/Tabletop\ Simulator'
 
 # files
 abbr --add ipa 'open ~/Files/apps/quicklinks/ipa.png'
-
-# open in editor
-abbr --add dotfiles '$VISUAL ~/Files/apps/dotfiles'
 
 # websites
 abbr --add bgg 'open https://boardgamegeek.com'
