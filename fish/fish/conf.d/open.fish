@@ -27,7 +27,7 @@ abbr --add youtube 'open https://www.youtube.com'
 
 # apps
 abbr --add bilidesk "open -a 哔哩哔哩"
-abbr --add term "open -a Ghostty"
+abbr --add term "osascript -e 'tell application \"Ghostty\" to activate'"
 
 # search
 abbr --add sweb --set-cursor 'open https://www.startpage.com/do/search?q="%"'
