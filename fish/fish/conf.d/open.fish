@@ -8,6 +8,7 @@ abbr --add dlo 'open ~/Downloads'
 abbr --add dlc 'cd ~/Downloads'
 abbr --add dotfiles '$VISUAL ~/Files/apps/dotfiles'
 abbr --add desk 'open ~/Desktop'
+abbr --add files 'cd ~/Files'
 abbr --add tro open ~/.Trash
 abbr --add trl eza ~/.Trash
 abbr --add tts-files 'open ~/Library/Tabletop\ Simulator'

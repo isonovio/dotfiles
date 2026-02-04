@@ -11,7 +11,11 @@ function nav --description "Fuzzy navigate to a subdirectory"
 
     # use fuzzy find to find a subdirectory to cd to
     cd $base_dir
-    fd --type d | sk --prompt="nav> " | read --local target_dir
+    fd --type directory \
+        | sk \
+        --prompt "nav> " \
+        --preview "eza {} --long --time-style long-iso --no-permissions --no-user" \
+        | read --local target_dir
 
     # if nothing is chosen, return to original directory
     test -n "$target_dir"; and cd $target_dir; or cd $orig_dir
