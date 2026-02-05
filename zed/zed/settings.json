@@ -46,29 +46,36 @@
         },
     },
     // style: window
-    "bottom_dock_layout": "left_aligned",
+    // style: window: top
     "title_bar": {
         "show_menus": true,
     },
+    "use_system_window_tabs": true,
     "tabs": {
         "file_icons": true,
         "git_status": true,
         "show_diagnostics": "all",
     },
-    "minimap": {
-        "show": "auto",
-    },
-    "toolbar": {
-        "code_actions": true,
+    // style: window: left
+    "project_panel": {
+        "sort_mode": "mixed",
     },
     "git": {
         "branch_picker": {
             "show_author_name": true,
         },
     },
-    "use_system_window_tabs": true,
     "journal": {
         "hour_format": "hour24",
+    },
+    // style: window: bottom
+    "bottom_dock_layout": "left_aligned",
+    "toolbar": {
+        "code_actions": true,
+    },
+    // style: window: center
+    "minimap": {
+        "show": "auto",
     },
     // style: font
     "ui_font_size": 16,
