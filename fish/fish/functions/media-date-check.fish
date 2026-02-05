@@ -1,17 +1,11 @@
-function media-date-fix --description "Update EXIF creation date for media files based on filename (yyyy-mm-dd)"
-    # Check if exiftool is installed
-    if not command -v exiftool >/dev/null 2>&1
-        echo "Error: exiftool is not installed. Install it with: brew install exiftool"
-        return 1
-    end
-
+function media-date-check
     # Parse arguments
-    set execute_mode false
+    set fix_mode false
     set folder ""
 
     for arg in $argv
-        if test "$arg" = --execute
-            set execute_mode true
+        if test "$arg" = --fix
+            set fix_mode true
         else if test -z "$folder"
             set folder $arg
         end
@@ -19,19 +13,24 @@ function media-date-fix --description "Update EXIF creation date for media files
 
     # Check if folder argument is provided
     if test -z "$folder"
-        echo "Usage: update_media_date [--execute] <folder>"
+        echo "usage: media-date-check [--fix] <folder>"
         echo ""
-        echo "Updates EXIF creation dates for media files that start with yyyy-mm-dd"
-        echo "The date in the filename will be used while preserving the existing time."
+        echo "check if date of media file matches filename."
         echo ""
-        echo "Options:"
-        echo "  --execute    Execute changes (default is dry-run mode)"
+        echo "options:"
+        echo "  --fix    update date to match filename"
         return 1
     end
 
     # Check if folder exists
     if not test -d $folder
         echo "Error: Folder '$folder' does not exist"
+        return 1
+    end
+
+    # Check if exiftool is installed
+    if not command -v exiftool >/dev/null 2>&1
+        echo "Error: exiftool is not installed. Install it with: brew install exiftool"
         return 1
     end
 
@@ -51,7 +50,7 @@ function media-date-fix --description "Update EXIF creation date for media files
     set video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM
 
     echo "Processing media files in: $folder"
-    if test "$execute_mode" = false
+    if test "$fix_mode" = false
         echo "(DRY RUN MODE - no changes will be made. Use --execute to apply changes)"
     else
         echo "(EXECUTE MODE - changes will be applied)"
@@ -138,7 +137,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                 else
                     # Update EXIF with target date and existing time
                     set new_datetime "$target_date $exif_time"
-                    if test "$execute_mode" = true
+                    if test "$fix_mode" = true
                         exiftool -overwrite_original \
                             -DateTimeOriginal="$new_datetime" \
                             -CreateDate="$new_datetime" \
@@ -172,7 +171,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                     else
                         # Update file system metadata with target date and existing time
                         set new_datetime "$target_date $fs_time"
-                        if test "$execute_mode" = true
+                        if test "$fix_mode" = true
                             exiftool -overwrite_original \
                                 -FileCreateDate="$new_datetime" \
                                 -FileModifyDate="$new_datetime" \
@@ -215,7 +214,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                 else
                     # Update QuickTime with target date and existing time
                     set new_datetime "$target_date $qt_time"
-                    if test "$execute_mode" = true
+                    if test "$fix_mode" = true
                         exiftool -overwrite_original \
                             -QuickTime:CreateDate="$new_datetime" \
                             -QuickTime:ModifyDate="$new_datetime" \
@@ -252,7 +251,7 @@ function media-date-fix --description "Update EXIF creation date for media files
                     else
                         # Update file system metadata with target date and existing time
                         set new_datetime "$target_date $fs_time"
-                        if test "$execute_mode" = true
+                        if test "$fix_mode" = true
                             exiftool -overwrite_original \
                                 -FileCreateDate="$new_datetime" \
                                 -FileModifyDate="$new_datetime" \
