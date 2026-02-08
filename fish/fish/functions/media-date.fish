@@ -27,7 +27,7 @@ function media-date \
 
         # guard: date exists and is valid
         test -z "$exif_date"; and continue
-        test "$exif_date" = "0000-00-00 00:00:00"; and continue
+        test "$exif_date" = "0000:00:00 00:00:00"; and continue
 
         set date_found "$exif_date"
         echo $BLUE"$input_file: $date_found [metadata]"$NORMAL >&2

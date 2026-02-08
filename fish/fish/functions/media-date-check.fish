@@ -64,7 +64,7 @@ function media-date-check \
 
         # guard: filename matches yyyy-mm-dd pattern
         string match -qr '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' $target_date; or begin
-            echo $PURPLE"[IGNORED] $filename: invalid date in filename"$NORMAL
+            echo $PURPLE"[IGNORED] $NORMAL$filename$PURPLE: invalid date in filename"$NORMAL
             set file_ignored (math $file_ignored + 1)
             continue
         end
@@ -88,7 +88,7 @@ function media-date-check \
                 set file_time (string sub -s 12 $file_datetime)
                 echo $file_date $target_date
                 if test "$file_date" = "$target_date"
-                    echo $GREEN"[CORRECT] $filename: correct EXIF date, skipped"$NORMAL
+                    echo $GREEN"[CORRECT] $NORMAL$filename$GREEN: correct EXIF date, skipped"$NORMAL
                     set photo_exif_correct (math $photo_exif_correct + 1)
                 else # fix EXIF date
                     set new_datetime "$target_date $file_time"
@@ -98,9 +98,9 @@ function media-date-check \
                             -CreateDate="$new_datetime" \
                             -ModifyDate="$new_datetime" \
                             "$file" &>/dev/null
-                        echo $YELLOW"[ FIXED ] $filename: wrong EXIF date, updated to $new_datetime"$NORMAL
+                        echo $YELLOW"[ FIXED ] $NORMAL$filename$YELLOW: wrong EXIF date $file_date, updated to $new_datetime"$NORMAL
                     else
-                        echo $YELLOW"[ WRONG ] $filename: wrong EXIF date, would update to $new_datetime"$NORMAL
+                        echo $YELLOW"[ WRONG ] $NORMAL$filename$YELLOW: wrong EXIF date $file_date, would update to $new_datetime"$NORMAL
                     end
                     set photo_exif_wrong (math $photo_exif_wrong + 1)
                 end
@@ -113,7 +113,7 @@ function media-date-check \
                 set file_date (string sub -l 10 $file_datetime)
                 set file_time (string sub -s 12 $file_datetime)
                 if test "$file_date" = "$target_date"
-                    echo $GREEN"[CORRECT] $filename: correct filesystem date, skipped"$NORMAL
+                    echo $GREEN"[CORRECT] $NORMAL$filename$GREEN: correct filesystem date, skipped"$NORMAL
                     set photo_fs_correct (math $photo_fs_correct + 1)
                 else # fix filesystem date
                     set new_datetime "$target_date $file_time"
@@ -122,29 +122,29 @@ function media-date-check \
                             -FileCreateDate="$new_datetime" \
                             -FileModifyDate="$new_datetime" \
                             "$file" &>/dev/null
-                        echo $YELLOW"[ FIXED ] $filename: wrong filesystem date, updated to $new_datetime"$NORMAL
+                        echo $YELLOW"[ FIXED ] $NORMAL$filename$YELLOW: wrong filesystem date $file_date, updated to $new_datetime"$NORMAL
                     else
-                        echo $YELLOW"[ WRONG ] $filename: wrong filesystem date, would update to $new_datetime"$NORMAL
+                        echo $YELLOW"[ WRONG ] $NORMAL$filename$YELLOW: wrong filesystem date $file_date, would update to $new_datetime"$NORMAL
                     end
                     set photo_fs_wrong (math $photo_fs_wrong + 1)
                 end
                 continue
             end
 
-            echo $PURPLE"[IGNORED] $filename: no date metadata found, skipped"$NORMAL
+            echo $PURPLE"[IGNORED] $NORMAL$filename$PURPLE: no date metadata found, skipped"$NORMAL
             set file_ignored (math $file_ignored + 1)
 
         else if contains $extension $video_extensions # is video
             set file_datetime ""
 
             # get QuickTime date
-            set file_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
-            test "$file_datetime" = "0000-00-00 00:00:00"; and set file_datetime ""
+            set file_datetime (exiftool -s -s -s -QuickTime:CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            test "$file_datetime" = "0000:00:00 00:00:00"; and set file_datetime ""
             test -n "$file_datetime"; and begin
                 set file_date (string sub -l 10 $file_datetime)
                 set file_time (string sub -s 12 $file_datetime)
                 if test "$file_date" = "$target_date"
-                    echo $GREEN"[CORRECT] $filename: correct QuickTime date, skipped"$NORMAL
+                    echo $GREEN"[CORRECT] $NORMAL$filename$GREEN: correct QuickTime date, skipped"$NORMAL
                     set video_exif_correct (math $video_exif_correct + 1)
                 else # fix QuickTime date
                     set new_datetime "$target_date $qt_time"
@@ -157,9 +157,9 @@ function media-date-check \
                             -QuickTime:MediaCreateDate="$new_datetime" \
                             -QuickTime:MediaModifyDate="$new_datetime" \
                             "$file" &>/dev/null
-                        echo $YELLOW"[ FIXED ] $filename: wrong QuickTime date, updated to $new_datetime"$NORMAL
+                        echo $YELLOW"[ FIXED ] $NORMAL$filename$YELLOW: wrong QuickTime date $file_date, updated to $new_datetime"$NORMAL
                     else
-                        echo $YELLOW"[ WRONG ] $filename: wrong QuickTime date, would update to $new_datetime"$NORMAL
+                        echo $YELLOW"[ WRONG ] $NORMAL$filename$YELLOW: wrong QuickTime date $file_date, would update to $new_datetime"$NORMAL
                     end
                     set video_exif_wrong (math $video_exif_wrong + 1)
                 end
@@ -172,7 +172,7 @@ function media-date-check \
                 set file_date (string sub -l 10 $file_datetime)
                 set file_time (string sub -s 12 $file_datetime)
                 if test "$file_date" = "$target_date"
-                    echo $GREEN"[CORRECT] $filename: correct filesystem date, skipped"$NORMAL
+                    echo $GREEN"[CORRECT] $NORMAL$filename$GREEN: correct filesystem date, skipped"$NORMAL
                     set video_fs_correct (math $video_fs_correct + 1)
                 else # fix filesystem date
                     set new_datetime "$target_date $fs_time"
@@ -181,20 +181,20 @@ function media-date-check \
                             -FileCreateDate="$new_datetime" \
                             -FileModifyDate="$new_datetime" \
                             "$file" &>/dev/null
-                        echo $YELLOW"[ FIXED ] $filename: wrong filesystem date, updated to $new_datetime"$NORMAL
+                        echo $YELLOW"[ FIXED ] $NORMAL$filename$YELLOW: wrong filesystem date, updated to $new_datetime"$NORMAL
                     else
-                        echo $YELLOW"[ WRONG ] $filename: wrong filesystem date, would update to $new_datetime"$NORMAL
+                        echo $YELLOW"[ WRONG ] $NORMAL$filename$YELLOW: wrong filesystem date, would update to $new_datetime"$NORMAL
                     end
                     set video_fs_wrong (math $video_fs_wrong + 1)
                 end
                 continue
             end
 
-            echo $PURPLE"[IGNORED] $filename: no date metadata found, skipped"$NORMAL
+            echo $PURPLE"[IGNORED] $NORMAL$filename$PURPLE: no date metadata found, skipped"$NORMAL
             set file_ignored (math $file_ignored + 1)
 
         else # is neither photo nor video
-            echo $PURPLE"[IGNORED] $filename: neither photo nor video: '$extension'"$NORMAL
+            echo $PURPLE"[IGNORED] $NORMAL$filename$PURPLE: neither photo nor video: '$extension'"$NORMAL
             set file_ignored (math $file_ignored + 1)
             continue
         end
