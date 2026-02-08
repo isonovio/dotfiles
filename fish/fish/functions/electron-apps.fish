@@ -1,5 +1,3 @@
-# PERFECTED
-
 function electron-apps
     # Check if running on macOS
     if not test (uname) = Darwin

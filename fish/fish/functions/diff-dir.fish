@@ -1,5 +1,3 @@
-# PERFECTED
-
 function diff-dir --argument-names dir1 dir2 --description "Compare two directory trees side-by-side, showing only differences"
     if not test $dir1; or not test $dir2
         echo "Usage: diff_dir <dir1> <dir2>"

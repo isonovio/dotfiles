@@ -1,34 +1,24 @@
-function ipynb-to-tex-snippets
-    # Check argument count
-    if test (count $argv) -ne 1
-        echo "Usage: ipynb-to-tex-snippets <input_file.ipynb>"
+function ipynb-to-tex-snippets --argument-names input_file
+    if test -z "$input_file"
+        echo "usage: ipynb-to-tex-snippets <input_file.ipynb>"
+        return 1
+    end
+    if not test -f "$input_file"
+        echo "[ERROR]: '$input_file' does not exist"
         return 1
     end
 
-    set input_file $argv[1]
-
-    # Check if input file exists
-    if not test -f $input_file
-        echo "Error: Input file '$input_file' does not exist"
-        return 1
-    end
-
-    # Derive output filename (remove extension)
-    set output_file (string replace -r '\.ipynb$' '' $input_file).tex
-
-    # Convert notebook to LaTeX
+    set output_file (string replace -r '\.ipynb$' '' "$input_file").tex
     jupyter nbconvert \
         --to latex \
         --output $output_file \
-        $input_file
-
-    # Verify output file was created
+        "$input_file"
     if not test -f $output_file
-        echo "Error: Output file '$output_file' was not created"
+        echo "[ERROR]: '$output_file' was not created"
         return 1
     end
 
-    # Post-process LaTeX file
+    # post-process LaTeX file
     # 1. Remove lines before \begin{document}
     # 2. Remove \maketitle and \end{document}
     # 3. Make section commands unnumbered
@@ -40,12 +30,12 @@ function ipynb-to-tex-snippets
         -e 's/\\subsection{/\\subsection*{/g' \
         -e 's/\\subsubsection{/\\subsubsection*{/g' \
         $output_file
-
-    if test $status -eq 0
-        echo "File processed successfully. Output saved to '$output_file'"
-        rm $output_file.bak
-    else
-        echo "Error occurred while processing the file"
+    set exit_code $status
+    if test $exit_code -ne 0
+        echo "[ERROR] post-processing failed"
         return 1
     end
+
+    echo "[INFO] output saved to '$output_file'"
+    rm $output_file.bak
 end

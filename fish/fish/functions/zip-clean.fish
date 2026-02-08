@@ -1,5 +1,3 @@
-# PERFECTED
-
 function zip-clean --argument-names folder
     # guard: folder is provided
     if test -z $folder

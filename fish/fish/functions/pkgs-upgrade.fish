@@ -1,5 +1,3 @@
-# PERFECTED
-
 function pkgs-upgrade
     set pkgs \
         homebrew "brew update; brew upgrade" \

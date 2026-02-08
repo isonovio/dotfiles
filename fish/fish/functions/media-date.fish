@@ -1,78 +1,49 @@
-function media-date -d "Get the date of media files from EXIF/metadata or filesystem"
-    # Check if exiftool is available
-    if not command -q exiftool
-        set_color red
-        echo "Error: exiftool is required. Install with: brew install exiftool" >&2
-        set_color normal
+function media-date \
+    --argument-names input_file \
+    --description "get the date of media files from EXIF metadata or filesystem"
+    set RED (set_color red)
+    set BLUE (set_color blue)
+    set YELLOW (set_color yellow)
+    set NORMAL (set_color normal)
+
+    # guard: exiftool is available
+    type -q exiftool; or begin
+        echo $RED"[ERROR] exiftool is not available."$NORMAL >&2
         return 1
     end
 
-    # Show usage if no arguments
-    if test (count $argv) -eq 0
-        echo "Usage: media_date FILE|DIR [FILE|DIR...]"
-        echo "Get dates from media files (EXIF metadata or filesystem)"
+    # guard: at least one argument
+    test -z "$input_file"; and begin
+        echo "usage: media-date <input_file>" >&2
         return 1
     end
 
-    # Collect all files to process
-    set files_to_process
+    set date_found ""
 
-    for item in $argv
-        if test -f "$item"
-            set -a files_to_process "$item"
-        else if test -d "$item"
-            # Find common media files in directory
-            for ext in jpg jpeg png heic mp4 mov avi mkv m4v 3gp JPG JPEG PNG HEIC MP4 MOV
-                for file in "$item"/**/*.$ext
-                    test -f "$file"; and set -a files_to_process "$file"
-                end
-            end
-        else
-            set_color red
-            echo "$item: Not found" >&2
-            set_color normal
-        end
+    # try EXIF/metadata first
+    set exif_tags DateTimeOriginal CreateDate CreationDate MediaCreateDate TrackCreateDate
+    for tag in $exif_tags
+        set exif_date (exiftool -s -s -s -$tag -d "%Y-%m-%d %H:%M:%S" "$input_file" 2>/dev/null)
+
+        # guard: date exists and is valid
+        test -z "$exif_date"; and continue
+        test "$exif_date" = "0000-00-00 00:00:00"; and continue
+
+        set date_found "$exif_date"
+        echo $BLUE"$input_file: $date_found [metadata]"$NORMAL >&2
+        echo $date_found
+        return
     end
 
-    if test (count $files_to_process) -eq 0
-        set_color red
-        echo "Error: No media files found" >&2
-        set_color normal
-        return 1
+    # then try filesystem date
+    set birth_time (stat -f %B "$input_file" 2>/dev/null)
+    test -n "$birth_time"; and begin
+        set date_found (date -r "$birth_time" "+%Y-%m-%d %H:%M:%S")
+        echo $YELLOW"$input_file: $date_found [filesystem]"$NORMAL >&2
+        echo $date_found
+        return
     end
 
-    # Process each file
-    for file in $files_to_process
-        set date_found ""
-
-        # Try EXIF/metadata first
-        set exif_tags DateTimeOriginal CreateDate CreationDate MediaCreateDate TrackCreateDate
-        for tag in $exif_tags
-            set exif_date (exiftool -$tag -s -s -s "$file" 2>/dev/null)
-
-            # Skip invalid dates like 0000:00:00
-            if test -n "$exif_date"; and not string match -q "*0000:00:00*" "$exif_date"
-                set date_found "$exif_date"
-                set_color blue
-                echo "$file: $date_found [metadata]"
-                set_color normal
-                break
-            end
-        end
-
-        # Fall back to filesystem creation time
-        if test -z "$date_found"
-            set birth_time (stat -f %B "$file" 2>/dev/null)
-            if test -n "$birth_time"
-                set date_found (date -r "$birth_time" "+%Y:%m:%d %H:%M:%S")
-                set_color yellow
-                echo "$file: $date_found [filesystem]"
-                set_color normal
-            else
-                set_color red
-                echo "$file: No date found"
-                set_color normal
-            end
-        end
-    end
+    echo $RED"$input_file: NO DATE FOUND"$NORMAL >&2
+    return 1
 end

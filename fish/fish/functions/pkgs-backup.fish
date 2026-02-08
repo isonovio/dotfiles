@@ -1,7 +1,9 @@
-# PERFECTED
-
 function pkgs-backup
-    set BACKUP_PATH "$HOME/Files/apps/packages"
+    set BACKUP_PATH "$HOME/Files/apps/pkgs"
+    if not test -d "$BACKUP_PATH"
+        echo (set_color red)"[ERROR] backup dir '$BACKUP_PATH' does not exist."(set_color normal)
+        return 1
+    end
 
     set pkgs \
         homebrew "brew bundle dump --file=%s/Brewfile --force" \

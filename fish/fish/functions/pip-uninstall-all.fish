@@ -1,9 +1,8 @@
 function pip-uninstall-all
-    set exclude_list pip-review packaging
-    set pattern "^("(string join "|" $exclude_list)")=="
-
+    set exclude_list pip-review packaging pip
     echo "EXCLUDING $exclude_list"
-    echo
 
-    pip freeze | grep -v -E $pattern | xargs pip uninstall -y
+    pip freeze \
+        | grep -v -E "^("(string join "|" $exclude_list)")==" \
+        | xargs pip uninstall -y
 end

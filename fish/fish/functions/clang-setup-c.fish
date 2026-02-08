@@ -1,5 +1,3 @@
-# PERFECTED
-
 function clang-setup-c
     set files \
         .clangd \

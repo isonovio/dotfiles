@@ -1,52 +1,46 @@
-function video-framerate
-    if test (count $argv) -ne 1
-        echo "Usage: video_framerate <video_file>"
+function video-framerate --argument-names file
+    test -z "$file"; and begin
+        echo "usage: video-framerate <video_file>"
+        return 1
+    end
+    test -f "$file"; or begin
+        echo "[ERROR] file not found: $file"
         return 1
     end
 
-    set file $argv[1]
-
-    if not test -f "$file"
-        echo "Error: file not found: $file"
-        return 1
-    end
-
-    # Duration (seconds)
+    # get duration in seconds
     set duration (ffprobe -v error \
         -show_entries format=duration \
         -of default=nw=1:nk=1 \
         "$file")
-
-    if test -z "$duration"
-        echo "Error: could not read duration"
+    test -z "$duration"; and begin
+        echo "[ERROR] could not read video duration"
         return 1
     end
 
-    # Average frame rate (fraction)
+    # average frame rate in fraction
     set fps_frac (ffprobe -v error \
         -select_streams v:0 \
         -show_entries stream=avg_frame_rate \
         -of default=nw=1:nk=1 \
         "$file")
-
-    # Convert FPS fraction to float
+    # frac to float
     set fps (math "$fps_frac")
 
-    # Count keyframes (quick scan)
+    # count keyframes with quick scan
     set keyframes (ffprobe -v error \
         -select_streams v:0 \
         -skip_frame nokey \
         -show_frames \
         -show_entries frame=key_frame \
         "$file" | grep -c key_frame=1)
-
-    # Keyframes per second
+    # keyframes per second
     set kf_per_sec (math "$keyframes / $duration")
 
-    # Estimated GOP size (frames)
+    # estimate GOP size in frames
     set gop (math "$fps / $kf_per_sec")
 
-    # Output
+    # result
     echo "File:            $file"
     echo "Duration:        $duration s"
     echo "Frame rate:      $fps fps ($fps_frac)"

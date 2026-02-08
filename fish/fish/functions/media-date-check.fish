@@ -1,8 +1,15 @@
-function media-date-check
-    # Parse arguments
+function media-date-check \
+    --description "check if date of media file matches filename"
+    set RED (set_color red)
+    set BLUE (set_color blue)
+    set PURPLE (set_color purple) # skipped
+    set GREEN (set_color green) # already correct
+    set YELLOW (set_color yellow) # need to fix
+    set NORMAL (set_color normal)
+
+    # parse args
     set fix_mode false
     set folder ""
-
     for arg in $argv
         if test "$arg" = --fix
             set fix_mode true
@@ -11,210 +18,137 @@ function media-date-check
         end
     end
 
-    # Check if folder argument is provided
-    if test -z "$folder"
+    # guard: folder is provided
+    test -z "$folder"; and begin
         echo "usage: media-date-check [--fix] <folder>"
-        echo ""
-        echo "check if date of media file matches filename."
-        echo ""
-        echo "options:"
-        echo "  --fix    update date to match filename"
+        echo "    --fix   update date to match filename"
         return 1
     end
 
-    # Check if folder exists
-    if not test -d $folder
-        echo "Error: Folder '$folder' does not exist"
+    # guard: folder exists
+    test -d $folder; or begin
+        echo $RED"[ERROR]: '$folder' is not a folder"$NORMAL
         return 1
     end
 
-    # Check if exiftool is installed
-    if not command -v exiftool >/dev/null 2>&1
-        echo "Error: exiftool is not installed. Install it with: brew install exiftool"
+    # guard: exiftool is available
+    type -q exiftool; or begin
+        echo $RED"[ERROR]: exiftool is not installed"$NORMAL
         return 1
     end
 
-    # Counters
+    # counters
     set photo_exif_correct 0
     set photo_exif_wrong 0
-    set photo_filedate_correct 0
-    set photo_filedate_wrong 0
+    set photo_fs_correct 0
+    set photo_fs_wrong 0
     set video_exif_correct 0
     set video_exif_wrong 0
-    set video_filedate_correct 0
-    set video_filedate_wrong 0
-    set skipped_other 0
+    set video_fs_correct 0
+    set video_fs_wrong 0
+    set file_ignored 0
 
-    # File extensions
+    # file extensions
     set photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF webp WEBP
     set video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM
 
-    echo "Processing media files in: $folder"
-    if test "$fix_mode" = false
-        echo "(DRY RUN MODE - no changes will be made. Use --execute to apply changes)"
-    else
-        echo "(EXECUTE MODE - changes will be applied)"
-    end
-    echo ""
+    echo $BLUE"[INFO] processing media files in: $folder"$NORMAL
+    echo
 
-    # Loop over all files
     for file in $folder/*
-        # Check if file exists and is a regular file
-        if not test -f $file
-            continue
-        end
+        # guard: is file
+        test -f $file; or continue
 
         set filename (basename $file)
+        set target_date (string sub -l 10 $filename) # first 10 characters, expecting yyyy-mm-dd
 
-        # Check if filename matches yyyy-mm-dd pattern
-        if not string match -qr '^\d{4}-\d{2}-\d{2}' $filename
+        # guard: filename matches yyyy-mm-dd pattern
+        string match -qr '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' $target_date; or begin
+            echo $PURPLE"[IGNORED] $filename: invalid date in filename"$NORMAL
+            set file_ignored (math $file_ignored + 1)
             continue
         end
 
-        # Extract and validate date from filename
-        set target_date (string sub -l 10 $filename)
-        if not string match -qr '^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$' $target_date
-            set_color purple
-            echo "⚠️  $filename: invalid date in filename, skipped"
-            set_color normal
-            set skipped_other (math $skipped_other + 1)
-            continue
-        end
-
-        # Get file extension
+        # get file extension
         set extension (string match -r '\.[^.]+$' $filename | string sub -s 2)
 
-        # Determine file type
-        set is_photo false
-        set is_video false
+        if contains $extension $photo_extensions # is photo
+            set file_datetime ""
 
-        for ext in $photo_extensions
-            if test "$extension" = "$ext"
-                set is_photo true
+            # get EXIF date
+            for tag in DateTimeOriginal CreateDate
+                set exif_datetime (exiftool -s -s -s -$tag -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+                test -z "$exif_datetime"; and continue
+                test "$exif_datetime" = "0000-00-00 00:00:00"; and continue
+                set file_datetime "$exif_datetime"
                 break
             end
-        end
-
-        if test "$is_photo" = false
-            for ext in $video_extensions
-                if test "$extension" = "$ext"
-                    set is_video true
-                    break
-                end
-            end
-        end
-
-        # Skip if neither photo nor video
-        if test "$is_photo" = false; and test "$is_video" = false
-            set_color purple
-            echo "⊘ $filename: neither photo nor video, skipped"
-            set_color normal
-            set skipped_other (math $skipped_other + 1)
-            continue
-        end
-
-        # Process based on file type
-        if test "$is_photo" = true
-            # Get EXIF date
-            set exif_datetime (exiftool -s -s -s -DateTimeOriginal -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
-            if test -z "$exif_datetime"
-                set exif_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
-            end
-
-            # Check if EXIF date is valid
-            set has_valid_exif false
-            if test -n "$exif_datetime"; and test "$exif_datetime" != "0000:00:00 00:00:00"
-                set has_valid_exif true
-                set exif_date (string sub -l 10 $exif_datetime)
-                set exif_time (string sub -s 12 $exif_datetime)
-
-                # Check if EXIF date is correct
-                if test "$exif_date" = "$target_date"
-                    set_color blue
-                    echo "○ $filename: correct EXIF date, skipped"
-                    set_color normal
+            test -n "$file_datetime"; and begin
+                set file_date (string sub -l 10 $file_datetime)
+                set file_time (string sub -s 12 $file_datetime)
+                echo $file_date $target_date
+                if test "$file_date" = "$target_date"
+                    echo $GREEN"[CORRECT] $filename: correct EXIF date, skipped"$NORMAL
                     set photo_exif_correct (math $photo_exif_correct + 1)
-                else
-                    # Update EXIF with target date and existing time
-                    set new_datetime "$target_date $exif_time"
-                    if test "$fix_mode" = true
+                else # fix EXIF date
+                    set new_datetime "$target_date $file_time"
+                    if $fix_mode
                         exiftool -overwrite_original \
                             -DateTimeOriginal="$new_datetime" \
                             -CreateDate="$new_datetime" \
                             -ModifyDate="$new_datetime" \
-                            "$file" >/dev/null 2>&1
-                        set_color yellow
-                        echo "✓ $filename: wrong EXIF date, updated to $new_datetime"
-                        set_color normal
+                            "$file" &>/dev/null
+                        echo $YELLOW"[ FIXED ] $filename: wrong EXIF date, updated to $new_datetime"$NORMAL
                     else
-                        set_color yellow
-                        echo "⊙ $filename: wrong EXIF date, would update to $new_datetime"
-                        set_color normal
+                        echo $YELLOW"[ WRONG ] $filename: wrong EXIF date, would update to $new_datetime"$NORMAL
                     end
                     set photo_exif_wrong (math $photo_exif_wrong + 1)
                 end
+                continue
             end
 
-            # If no valid EXIF, check file system date
-            if test "$has_valid_exif" = false
-                set fs_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
-                if test -n "$fs_datetime"
-                    set fs_date (string sub -l 10 $fs_datetime)
-                    set fs_time (string sub -s 12 $fs_datetime)
-
-                    # Check if file system date is correct
-                    if test "$fs_date" = "$target_date"
-                        set_color blue
-                        echo "○ $filename: correct file system date, skipped"
-                        set_color normal
-                        set photo_filedate_correct (math $photo_filedate_correct + 1)
+            # get filesystem date
+            set file_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            test -n "$file_datetime"; and begin
+                set file_date (string sub -l 10 $file_datetime)
+                set file_time (string sub -s 12 $file_datetime)
+                if test "$file_date" = "$target_date"
+                    echo $GREEN"[CORRECT] $filename: correct filesystem date, skipped"$NORMAL
+                    set photo_fs_correct (math $photo_fs_correct + 1)
+                else # fix filesystem date
+                    set new_datetime "$target_date $file_time"
+                    if $fix_mode
+                        exiftool -overwrite_original \
+                            -FileCreateDate="$new_datetime" \
+                            -FileModifyDate="$new_datetime" \
+                            "$file" &>/dev/null
+                        echo $YELLOW"[ FIXED ] $filename: wrong filesystem date, updated to $new_datetime"$NORMAL
                     else
-                        # Update file system metadata with target date and existing time
-                        set new_datetime "$target_date $fs_time"
-                        if test "$fix_mode" = true
-                            exiftool -overwrite_original \
-                                -FileCreateDate="$new_datetime" \
-                                -FileModifyDate="$new_datetime" \
-                                "$file" >/dev/null 2>&1
-                            set_color yellow
-                            echo "✓ $filename: wrong file system date, updated to $new_datetime"
-                            set_color normal
-                        else
-                            set_color yellow
-                            echo "⊙ $filename: wrong file system date, would update to $new_datetime"
-                            set_color normal
-                        end
-                        set photo_filedate_wrong (math $photo_filedate_wrong + 1)
+                        echo $YELLOW"[ WRONG ] $filename: wrong filesystem date, would update to $new_datetime"$NORMAL
                     end
-                else
-                    set_color purple
-                    echo "⚠️  $filename: no date metadata found, skipped"
-                    set_color normal
-                    set skipped_other (math $skipped_other + 1)
+                    set photo_fs_wrong (math $photo_fs_wrong + 1)
                 end
+                continue
             end
 
-        else if test "$is_video" = true
-            # Get QuickTime date
-            set qt_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            echo $PURPLE"[IGNORED] $filename: no date metadata found, skipped"$NORMAL
+            set file_ignored (math $file_ignored + 1)
 
-            # Check if QuickTime date is valid
-            set has_valid_qt false
-            if test -n "$qt_datetime"; and test "$qt_datetime" != "0000:00:00 00:00:00"
-                set has_valid_qt true
-                set qt_date (string sub -l 10 $qt_datetime)
-                set qt_time (string sub -s 12 $qt_datetime)
+        else if contains $extension $video_extensions # is video
+            set file_datetime ""
 
-                # Check if QuickTime date is correct
-                if test "$qt_date" = "$target_date"
-                    set_color blue
-                    echo "○ $filename: correct QuickTime date, skipped"
-                    set_color normal
+            # get QuickTime date
+            set file_datetime (exiftool -s -s -s -CreateDate -d "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            test "$file_datetime" = "0000-00-00 00:00:00"; and set file_datetime ""
+            test -n "$file_datetime"; and begin
+                set file_date (string sub -l 10 $file_datetime)
+                set file_time (string sub -s 12 $file_datetime)
+                if test "$file_date" = "$target_date"
+                    echo $GREEN"[CORRECT] $filename: correct QuickTime date, skipped"$NORMAL
                     set video_exif_correct (math $video_exif_correct + 1)
-                else
-                    # Update QuickTime with target date and existing time
+                else # fix QuickTime date
                     set new_datetime "$target_date $qt_time"
-                    if test "$fix_mode" = true
+                    if $fix_mode
                         exiftool -overwrite_original \
                             -QuickTime:CreateDate="$new_datetime" \
                             -QuickTime:ModifyDate="$new_datetime" \
@@ -222,80 +156,59 @@ function media-date-check
                             -QuickTime:TrackModifyDate="$new_datetime" \
                             -QuickTime:MediaCreateDate="$new_datetime" \
                             -QuickTime:MediaModifyDate="$new_datetime" \
-                            "$file" >/dev/null 2>&1
-                        set_color yellow
-                        echo "✓ $filename: wrong QuickTime date, updated to $new_datetime"
-                        set_color normal
+                            "$file" &>/dev/null
+                        echo $YELLOW"[ FIXED ] $filename: wrong QuickTime date, updated to $new_datetime"$NORMAL
                     else
-                        set_color yellow
-                        echo "⊙ $filename: wrong QuickTime date, would update to $new_datetime"
-                        set_color normal
+                        echo $YELLOW"[ WRONG ] $filename: wrong QuickTime date, would update to $new_datetime"$NORMAL
                     end
                     set video_exif_wrong (math $video_exif_wrong + 1)
                 end
+                continue
             end
 
-            # If no valid QuickTime, check file system date
-            if test "$has_valid_qt" = false
-                set fs_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
-                if test -n "$fs_datetime"
-                    set fs_date (string sub -l 10 $fs_datetime)
-                    set fs_time (string sub -s 12 $fs_datetime)
-
-                    # Check if file system date is correct
-                    if test "$fs_date" = "$target_date"
-                        set_color blue
-                        echo "○ $filename: correct file system date, skipped"
-                        set_color normal
-                        set video_filedate_correct (math $video_filedate_correct + 1)
+            # get filesystem date
+            set file_datetime (stat -f "%SB" -t "%Y-%m-%d %H:%M:%S" "$file" 2>/dev/null)
+            test -n "$file_datetime"; and begin
+                set file_date (string sub -l 10 $file_datetime)
+                set file_time (string sub -s 12 $file_datetime)
+                if test "$file_date" = "$target_date"
+                    echo $GREEN"[CORRECT] $filename: correct filesystem date, skipped"$NORMAL
+                    set video_fs_correct (math $video_fs_correct + 1)
+                else # fix filesystem date
+                    set new_datetime "$target_date $fs_time"
+                    if $fix_mode
+                        exiftool -overwrite_original \
+                            -FileCreateDate="$new_datetime" \
+                            -FileModifyDate="$new_datetime" \
+                            "$file" &>/dev/null
+                        echo $YELLOW"[ FIXED ] $filename: wrong filesystem date, updated to $new_datetime"$NORMAL
                     else
-                        # Update file system metadata with target date and existing time
-                        set new_datetime "$target_date $fs_time"
-                        if test "$fix_mode" = true
-                            exiftool -overwrite_original \
-                                -FileCreateDate="$new_datetime" \
-                                -FileModifyDate="$new_datetime" \
-                                "$file" >/dev/null 2>&1
-                            set_color yellow
-                            echo "✓ $filename: wrong file system date, updated to $new_datetime"
-                            set_color normal
-                        else
-                            set_color yellow
-                            echo "⊙ $filename: wrong file system date, would update to $new_datetime"
-                            set_color normal
-                        end
-                        set video_filedate_wrong (math $video_filedate_wrong + 1)
+                        echo $YELLOW"[ WRONG ] $filename: wrong filesystem date, would update to $new_datetime"$NORMAL
                     end
-                else
-                    set_color purple
-                    echo "⚠️  $filename: no date metadata found, skipped"
-                    set_color normal
-                    set skipped_other (math $skipped_other + 1)
+                    set video_fs_wrong (math $video_fs_wrong + 1)
                 end
+                continue
             end
+
+            echo $PURPLE"[IGNORED] $filename: no date metadata found, skipped"$NORMAL
+            set file_ignored (math $file_ignored + 1)
+
+        else # is neither photo nor video
+            echo $PURPLE"[IGNORED] $filename: neither photo nor video: '$extension'"$NORMAL
+            set file_ignored (math $file_ignored + 1)
+            continue
         end
     end
 
-    # Summary
-    echo ""
-    echo "=========================================="
-    echo SUMMARY
-    echo "=========================================="
-    echo ""
-    echo "Photos:"
-    echo "  ✓ Correct EXIF date:          $photo_exif_correct"
-    echo "  ✎ Wrong EXIF date:            $photo_exif_wrong"
-    echo "  ✓ Correct file system date:   $photo_filedate_correct"
-    echo "  ✎ Wrong file system date:     $photo_filedate_wrong"
-    echo ""
-    echo "Videos:"
-    echo "  ✓ Correct QuickTime date:     $video_exif_correct"
-    echo "  ✎ Wrong QuickTime date:       $video_exif_wrong"
-    echo "  ✓ Correct file system date:   $video_filedate_correct"
-    echo "  ✎ Wrong file system date:     $video_filedate_wrong"
-    echo ""
-    echo "Skipped (other):                $skipped_other"
-    echo ""
-    set total_updated (math $photo_exif_wrong + $photo_filedate_wrong + $video_exif_wrong + $video_filedate_wrong)
-    echo "Total files updated:            $total_updated"
+    # summary
+    set total_updated (math $photo_exif_wrong + $photo_fs_wrong + $video_exif_wrong + $video_fs_wrong)
+    printf "\n"
+    printf "======================= REPORT =======================\n"
+    printf "            photos                  videos\n"
+    printf "              exif  filesystem   quicktime  filesystem\n"
+    printf "correct:       %3d         %3d         %3d         %3d\n" $photo_exif_correct $photo_fs_correct $video_exif_correct $video_fs_correct
+    printf "wrong:         %3d         %3d         %3d         %3d\n" $photo_exif_wrong $photo_fs_wrong $video_exif_wrong $video_fs_wrong
+    printf "\n"
+    printf "ignored:       %3d\n" $file_ignored
+    printf "updated:       %3d\n" $total_updated
 end

@@ -1,5 +1,3 @@
-# PERFECTED
-
 function extensions-dir --argument-names target_dir
     # use the provided argument or default to current directory
     if test -z "$target_dir"

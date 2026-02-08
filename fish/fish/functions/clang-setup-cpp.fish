@@ -1,9 +1,7 @@
-# PERFECTED
-
 function clang-setup-cpp --argument-names binary_name
     if not test $binary_name
-        echo (set_color red)"project binary_name is not provided; default to 'projbinary_name'"(set_color normal)
-        set binary_name projbinary_name
+        echo (set_color red)"project binary_name is not provided; default to 'main'"(set_color normal)
+        set binary_name main
     end
 
     set files \

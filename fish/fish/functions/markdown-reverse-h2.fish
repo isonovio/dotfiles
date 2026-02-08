@@ -1,14 +1,12 @@
-function markdown-reverse-h2
-    set input_file $argv[1]
-
+function markdown-reverse-h2 --argument-names input_file
     if test -z "$input_file"
         echo "Usage: markdown-reverse-h2e <input-file.md>"
         return 1
     end
 
-    # Extract the filename without extension and create output filename
-    set basename (string replace -r '\.[^.]*$' '' (basename "$input_file"))
-    set output_file (dirname "$input_file")/$basename.reversed.md
+    # extract the filename without extension
+    # create output filename
+    set output_file (string replace -r '\.[^.]*$' '' "$input_file").reversed.md
 
     awk '
     /^## / {

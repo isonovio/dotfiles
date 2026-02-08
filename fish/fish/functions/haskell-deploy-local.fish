@@ -1,5 +1,3 @@
-# Perfected
-
 function haskell-deploy-local --argument-names binary_name
     if test -z "$binary_name"
         echo "Usage: haskell-deploy-local <binary-name>"

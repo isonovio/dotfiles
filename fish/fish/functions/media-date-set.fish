@@ -1,11 +1,8 @@
-function media-date-set
-    if test (count $argv) -ne 2
-        echo "Usage: media_copy_date FILE DATETIME"
+function media-date-set --argument-names file datetime
+    test -z "$file" -o -z "$datetime"; and begin
+        echo "usage: media-date-set <file> <datetime>"
         return 1
     end
-
-    set file $argv[1]
-    set datetime $argv[2]
 
     exiftool -overwrite_original \
         -FileCreateDate="$datetime" \
