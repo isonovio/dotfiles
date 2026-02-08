@@ -7,7 +7,7 @@ function dotfiles-link
     set NORMAL (set_color normal)
 
     set DOTFILES_PATH "$HOME/Files/apps/dotfiles"
-    if not test -d "$DOTFILES_PATH"
+    test -d "$DOTFILES_PATH"; or begin
         echo $RED"[ERROR] dotfiles dir $NORMAL$DOTFILES_PATH$RED does not exist."$NORMAL
         exit 1
     end
@@ -18,7 +18,7 @@ function dotfiles-link
         echo
 
         set symlinks_file "$dir/$SYMLINKSFILE_NAME"
-        if not test -f "$symlinks_file"
+        test -f "$symlinks_file"; or begin
             echo $YELLOW"[WARN] no $NORMAL$SYMLINKSFILE_NAME$YELLOW file found in $NORMAL$dir$YELLOW."$NORMAL
             continue
         end
@@ -44,7 +44,7 @@ function dotfiles-link
             set dest $parts[2]
             set destpath (eval echo -- $dest)
 
-            if test -e "$destpath"; or test -L "$destpath"
+            if test -e "$destpath" -o -L "$destpath"
                 echo "==> using $MAGENTA$src$NORMAL to overwrite $GREEN$dest$NORMAL."
                 rm -rf -- "$destpath"
             else

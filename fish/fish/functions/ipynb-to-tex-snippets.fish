@@ -1,10 +1,14 @@
 function ipynb-to-tex-snippets --argument-names input_file
-    if test -z "$input_file"
-        echo "usage: ipynb-to-tex-snippets <input_file.ipynb>"
+    guard-darwin; or return 1
+    guard-binary jupyter; or return 1
+
+    test (count $argv) -eq 1; or begin
+        echo "usage: ipynb-to-tex-snippets <input_file>"
         return 1
     end
-    if not test -f "$input_file"
-        echo "[ERROR]: '$input_file' does not exist"
+    guard-file "$input_file"; or return 1
+    string match -q '*.ipynb' "$input_file"; or begin
+        echo "[ERROR]: '$input_file' is not an ipynb file"
         return 1
     end
 
@@ -13,7 +17,7 @@ function ipynb-to-tex-snippets --argument-names input_file
         --to latex \
         --output $output_file \
         "$input_file"
-    if not test -f $output_file
+    test -f $output_file; or begin
         echo "[ERROR]: '$output_file' was not created"
         return 1
     end
@@ -31,7 +35,7 @@ function ipynb-to-tex-snippets --argument-names input_file
         -e 's/\\subsubsection{/\\subsubsection*{/g' \
         $output_file
     set exit_code $status
-    if test $exit_code -ne 0
+    test $exit_code -eq 0; or begin
         echo "[ERROR] post-processing failed"
         return 1
     end

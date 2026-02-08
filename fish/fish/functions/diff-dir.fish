@@ -1,5 +1,10 @@
-function diff-dir --argument-names dir1 dir2 --description "Compare two directory trees side-by-side, showing only differences"
-    if not test $dir1; or not test $dir2
+function diff-dir \
+    --argument-names dir1 dir2 \
+    --description "Compare two directory trees side-by-side, showing only differences"
+    guard-binary tree; or return 1
+    guard-binary delta; or return 1
+
+    test (count $argv) -eq 2; or begin
         echo "Usage: diff_dir <dir1> <dir2>"
         return 1
     end

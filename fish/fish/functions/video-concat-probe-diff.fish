@@ -1,12 +1,11 @@
 function video-concat-probe-diff --argument-names dir
-    test -z "$dir"; and begin
+    guard-binary ffprobe; or return 1
+
+    test (count $argv) -eq 1; or begin
         echo "usage: video-concat-probe-diff <dir>"
         return 1
     end
-    test -d "$dir"; or begin
-        echo "[ERROR] '$dir' is not a directory"
-        return 1
-    end
+    guard-dir "$dir"; or return 1
 
     set files (ls "$dir"/*.mp4 2>/dev/null)
     test (count $files) -lt 2; and begin

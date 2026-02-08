@@ -1,4 +1,12 @@
 function pkgs-upgrade
+    guard-binary brew; or return 1
+    guard-binary rustup; or return 1
+    guard-binary cargo; or return 1
+    guard-binary pip; or return 1
+    guard-binary pip-review; or return 1
+    guard-binary uv; or return 1
+    guard-binary espanso; or return 1
+
     set pkgs \
         homebrew "brew update; brew upgrade" \
         rustup "rustup update" \

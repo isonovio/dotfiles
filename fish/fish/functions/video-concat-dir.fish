@@ -1,23 +1,20 @@
 function video-concat-dir
-    argparse r/reenc -- $argv
-    or return 1
+    guard-binary ffmpeg; or return 1
 
+    argparse r/reenc -- $argv; or return 1
     test (count $argv) -eq 1; or begin
         echo "usage: video-concat-dir [-r|--reenc] <dir>"
         return 1
     end
     set dir $argv[1]
-    test -d $dir; or begin
-        echo "[ERROR] '$dir' is not a directory"
-        return 1
-    end
+    guard_dir "$dir"
 
     set folder_name (basename (realpath $dir))
     pushd $dir >/dev/null
 
     set files (ls *.mp4 ^/dev/null | sort)
     test (count $files) -eq 0; and begin
-        echo "Error: No .mp4 files found in $dir"
+        echo "[ERROR]: no .mp4 files found in '$dir'"
         popd >/dev/null
         return 1
     end

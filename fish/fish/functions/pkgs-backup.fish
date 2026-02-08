@@ -1,7 +1,11 @@
 function pkgs-backup
+    guard-binary brew; or return 1
+    guard-binary cargo; or return 1
+    guard-binary pip; or return 1
+
     set BACKUP_PATH "$HOME/Files/apps/pkgs"
-    if not test -d "$BACKUP_PATH"
-        echo (set_color red)"[ERROR] backup dir '$BACKUP_PATH' does not exist."(set_color normal)
+    test -d "$BACKUP_PATH"; or begin
+        echo (set_color red)"[ERROR] backup dir '$BACKUP_PATH' does not exist."(set_color normal) >&2
         return 1
     end
 

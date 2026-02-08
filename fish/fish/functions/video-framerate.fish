@@ -1,12 +1,12 @@
 function video-framerate --argument-names file
-    test -z "$file"; and begin
+    guard-binary ffmpeg; or return 1
+    guard-binary ffprobe; or return 1
+
+    test (count $argv) -eq 1; or begin
         echo "usage: video-framerate <video_file>"
         return 1
     end
-    test -f "$file"; or begin
-        echo "[ERROR] file not found: $file"
-        return 1
-    end
+    guard-file "$file"; or return 1
 
     # get duration in seconds
     set duration (ffprobe -v error \

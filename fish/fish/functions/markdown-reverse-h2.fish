@@ -1,6 +1,11 @@
 function markdown-reverse-h2 --argument-names input_file
-    if test -z "$input_file"
-        echo "Usage: markdown-reverse-h2e <input-file.md>"
+    test (count $argv) -eq 1; or begin
+        echo "usage: markdown-reverse-h2e <input-file>"
+        return 1
+    end
+    guard-file "$input_file"; or return 1
+    string match -q '*.md' "$input_file"; or begin
+        echo "[ERROR]: '$input_file' is not a markdown file"
         return 1
     end
 

@@ -1,9 +1,9 @@
 function video-clip
-    argparse r/reenc -- $argv
-    or return 1
+    guard-binary ffmpeg; or return 1
 
-    test (count $argv) -ne 3; and begin
-        echo "Usage: video-clip [--reenc] <input> <start-time> <end-time>"
+    argparse r/reenc -- $argv; or return 1
+    test (count $argv) -eq 3; or begin
+        echo "usage: video-clip [--reenc] <input> <start-time> <end-time>"
         return 1
     end
     set input $argv[1]

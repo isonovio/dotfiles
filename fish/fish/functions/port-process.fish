@@ -1,22 +1,13 @@
 function port-process --description "Find and optionally kill processes listening on a TCP port"
-    # parse args
-    set kill_flag 0
-    set port ""
-    for arg in $argv
-        switch $arg
-            case --kill
-                set kill_flag 1
-            case '*'
-                test -z "$port"; and set port $arg; or begin
-                    echo "[ERROR] multiple ports specified"
-                    echo "Usage: port-process [--kill] <port>"
-                    return 1
-                end
-        end
+    argparse k/kill -- $argv; or return 1
+    test (count $argv) -eq 1; or begin
+        echo "usage: port-process [--kill] <port>"
+        return 1
     end
+    set port $argv[1]
 
     # guard: valid port number
-    string match -qr '^[0-9]+$' -- $port; or begin
+    string match -qr '^[0-9]+$' $port; or begin
         echo "[ERROR] invalid port number $port"
         return 1
     end
@@ -26,15 +17,9 @@ function port-process --description "Find and optionally kill processes listenin
     end
 
     # guard: no kill flag
-    test $kill_flag -eq 0; and begin
+    set -q _flag_kill; or begin
         lsof -iTCP:$port -sTCP:LISTEN
         return 0
-    end
-
-    # guard: no lsof
-    type -q lsof; or begin
-        echo "[ERROR] lsof is not available"
-        return 1
     end
 
     # guard: no process listening on port

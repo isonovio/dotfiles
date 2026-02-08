@@ -1,22 +1,18 @@
 function media-date \
     --argument-names input_file \
     --description "get the date of media files from EXIF metadata or filesystem"
+    guard-darwin; or return 1
+    guard-binary exiftool; or return 1
+
+    test (count $argv) -eq 1; or begin
+        echo "usage: media-date <input_file>" >&2
+        return 1
+    end
+
     set RED (set_color red)
     set BLUE (set_color blue)
     set YELLOW (set_color yellow)
     set NORMAL (set_color normal)
-
-    # guard: exiftool is available
-    type -q exiftool; or begin
-        echo $RED"[ERROR] exiftool is not available."$NORMAL >&2
-        return 1
-    end
-
-    # guard: at least one argument
-    test -z "$input_file"; and begin
-        echo "usage: media-date <input_file>" >&2
-        return 1
-    end
 
     set date_found ""
 

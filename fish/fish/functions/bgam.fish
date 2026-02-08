@@ -1,4 +1,8 @@
 function bgam --description "background agents manager"
+    guard-darwin; or return 1
+
+    set PROGRAM_NAME yinong.bgam
+
     set usage "
 bgam run <label> <cmd>
 bgam attach <label>
@@ -7,15 +11,14 @@ bgam restart <label>
 bgam rm <label>
 bgam ls
     "
-
     set RED (set_color red)
     set BLUE (set_color blue)
     set GREEN (set_color green)
     set NORMAL (set_color normal)
 
-    set base_dir "$HOME/Library/yinong.bgam"
+    set base_dir "$HOME/Library/$PROGRAM_NAME"
     mkdir -p $base_dir
-    set log_dir "$HOME/Library/Logs/yinong.bgam"
+    set log_dir "$HOME/Library/Logs/$PROGRAM_NAME"
     mkdir -p $log_dir
     set agent_dir "$HOME/Library/LaunchAgents"
     mkdir -p $agent_dir

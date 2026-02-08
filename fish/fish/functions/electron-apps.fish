@@ -1,9 +1,6 @@
 function electron-apps
-    # Check if running on macOS
-    if not test (uname) = Darwin
-        echo "Error: This function only works on macOS" >&2
-        return 1
-    end
+    guard-darwin; or return 1
+    guard-binary npm; or return 1
 
     # get the latest electron version
     set latest_ver (npm view electron version)
@@ -11,9 +8,7 @@ function electron-apps
 
     mdfind kind:app 2>/dev/null | sort -u | while read -l app
         set filename "$app/Contents/Frameworks/Electron Framework.framework/Electron Framework"
-        if not test -f $filename
-            continue
-        end
+        test -f $filename; or continue
 
         # grep 'Chrome', ignore case 'Electron', no '%s', get 3rd item delimited by '/'
         set app_ver (strings "$filename" | grep "Chrome/" | grep -i Electron | grep -v '%s' | sort -u | cut -d '/' -f 3)

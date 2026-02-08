@@ -1,12 +1,14 @@
 function extensions-dir --argument-names target_dir
+    guard-binary fd; or return 1
+    guard-binary sd; or return 1
+    guard-binary rg; or return 1
+
     # use the provided argument or default to current directory
-    if test -z "$target_dir"
-        set target_dir .
-    end
+    test "$target_dir"; or set target_dir .
 
     # check if the directory exists
-    if not test -d "$target_dir"
-        echo "Error: Directory '$target_dir' does not exist" >&2
+    test -d "$target_dir"; or begin
+        echo "[ERROR] '$target_dir' is not a directory" >&2
         return 1
     end
 

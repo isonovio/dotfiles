@@ -1,10 +1,13 @@
-function nav --argument-names base_dir --description "fuzzy navigate to a subdirectory"
+function nav \
+    --argument-names base_dir \
+    --description "fuzzy navigate to a subdirectory"
+    guard-binary fd; or return 1
+    guard-binary sk; or return 1
+    guard-binary eza; or return 1
+
     # base_dir = if provided then argv[1] else cwd
     test -z "$base_dir"; and set base_dir .
-    test -d "$base_dir"; or begin
-        echo "[ERROR] not a directory: $base_dir" >&2
-        return 1
-    end
+    guard-dir "$base_dir"; or return 1
 
     set orig_dir (pwd)
     cd $base_dir

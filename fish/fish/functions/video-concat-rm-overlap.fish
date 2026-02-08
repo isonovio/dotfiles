@@ -1,8 +1,10 @@
 function video-concat-rm-overlap \
     --argument-names video1 video2 overlap_frames output_file \
     --description "concatenate two videos, removing N overlapping frames from video2"
+    guard-binary ffmpeg; or return 1
+    guard-binary ffprobe; or return 1
 
-    test -z "$video1" -o -z "$video2" -o -z "$overlap_frames" -o -z "$output_file"; and begin
+    test (count $argv) -eq 4; or begin
         echo "usage: video-concat-rm-overlap <video1> <video2> <overlap_frames> <output_file>"
         echo "    video1:         path to the first video file"
         echo "    video2:         path to the second video file"
@@ -10,14 +12,8 @@ function video-concat-rm-overlap \
         echo "    output_file:    path for the output concatenated video"
         return 1
     end
-    test -f $video1; or begin
-        echo "[ERROR] video file '$video1' not found"
-        return 1
-    end
-    test -f $video2; or begin
-        echo "[ERROR] video file '$video2' not found"
-        return 1
-    end
+    guard-file "$video1"; or return 1
+    guard-file "$video2"; or return 1
     string match -qr '^[1-9][0-9]*$' $overlap_frames; or begin
         echo "[ERROR] '$overlap_frames' must be a positive integer"
         return 1

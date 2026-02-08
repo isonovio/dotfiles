@@ -1,17 +1,16 @@
 function twitch-record \
     --argument-names channel \
     --description "Continuously record every stream for a Twitch channel"
+    guard-darwin; or return 1
+    guard-binary streamlink; or return 1
 
-    if test -z "$channel"
-        echo "Usage: twitch-record <channel>"
+    test (count $argv) -eq 1; or begin
+        echo "usage: twitch-record <channel>"
         return 1
     end
 
     set TWITCH_DL_PATH "$HOME/Files/inbox/nip-impact-media/twitch"
-    if not test -d "$TWITCH_DL_PATH"
-        echo (set_color red) "[ERROR] download dir '$TWITCH_DL_PATH' does not exist" (set_color normal)
-        return 1
-    end
+    guard-dir "$TWITCH_DL_PATH"; or return 1
 
     while true
         set datetime (date "+%Y-%m-%d_%H-%M-%S")

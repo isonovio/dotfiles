@@ -1,34 +1,23 @@
 function video-overlap \
     --argument-names video1 video2 nframes \
     --description "Find overlapping frames between two videos."
+    guard-binary ffmpeg; or return 1
+    guard-binary sd; or return 1
+    guard-binary rg; or return 1
 
-    test -z "$video1" -o -z "$video2" -o -z "$nframes"; and begin
+    test (count $argv) -eq 3; or begin
         echo "usage: video-overlap <video1> <video2> <nframes>"
         echo "    nframes: number of frames to check at the beginning of video2"
         return 1
     end
-    # guard: video1 exists
-    test -f $video1; or begin
-        echo "[ERROR] video file '$video1' not found."
-        return 1
-    end
-    # guard: video2 exists
-    test -f $video2; or begin
-        echo "[ERROR] video file '$video2' not found."
-        return 1
-    end
+    guard-file "$video1"; or return 1
+    guard-file "$video2"; or return 1
     # guard: nframes is an integer
     string match -qr '^[0-9]+$' $nframes; or begin
         echo "[ERROR] nframes '$nframes' is not an integer."
         return 1
     end
     set nframes_len (string length $nframes)
-
-    # guard: ffmpeg is installed
-    type -q ffmpeg; or begin
-        echo "[ERROR] ffmpeg is not installed."
-        return 1
-    end
 
     set temp_dir (mktemp -d) # needs cleanup after function exits
     set v1_last $temp_dir/v1_last.png

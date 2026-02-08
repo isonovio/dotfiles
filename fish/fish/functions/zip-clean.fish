@@ -1,21 +1,12 @@
 function zip-clean --argument-names folder
+    guard-darwin; or return 1
+
     # guard: folder is provided
-    if test -z $folder
+    test (count $argv) -eq 1; or begin
         echo "usage: zip-clean <folder>" >&2
         return 1
     end
-
-    # guard: folder exists
-    if not test -d "$folder"
-        echo "Error: Directory '$folder' does not exist" >&2
-        return 1
-    end
-
-    # guard: system is macOS
-    if test (uname) != Darwin
-        echo "Error: system is not macOS" >&2
-        return 1
-    end
+    guard-dir "$folder"; or return 1
 
     set zipname (basename "$folder").zip
 

@@ -1,41 +1,23 @@
 function media-date-check \
     --description "check if date of media file matches filename"
+    guard-darwin; or return 1
+    guard-binary exiftool; or return 1
+
+    argparse f/fix -- $argv
+    test (count $argv) -eq 1; or begin
+        echo "usage: media-date-check [--fix] <folder>"
+        echo "    --fix   update date to match filename"
+        return 1
+    end
+    set folder $argv[1]
+    guard-dir "$folder"; or return 1
+
     set RED (set_color red)
     set BLUE (set_color blue)
     set PURPLE (set_color purple) # skipped
     set GREEN (set_color green) # already correct
     set YELLOW (set_color yellow) # need to fix
     set NORMAL (set_color normal)
-
-    # parse args
-    set fix_mode false
-    set folder ""
-    for arg in $argv
-        if test "$arg" = --fix
-            set fix_mode true
-        else if test -z "$folder"
-            set folder $arg
-        end
-    end
-
-    # guard: folder is provided
-    test -z "$folder"; and begin
-        echo "usage: media-date-check [--fix] <folder>"
-        echo "    --fix   update date to match filename"
-        return 1
-    end
-
-    # guard: folder exists
-    test -d $folder; or begin
-        echo $RED"[ERROR]: '$folder' is not a folder"$NORMAL
-        return 1
-    end
-
-    # guard: exiftool is available
-    type -q exiftool; or begin
-        echo $RED"[ERROR]: exiftool is not installed"$NORMAL
-        return 1
-    end
 
     # counters
     set photo_exif_correct 0
@@ -92,7 +74,7 @@ function media-date-check \
                     set photo_exif_correct (math $photo_exif_correct + 1)
                 else # fix EXIF date
                     set new_datetime "$target_date $file_time"
-                    if $fix_mode
+                    if set -q _flag_fix
                         exiftool -overwrite_original \
                             -DateTimeOriginal="$new_datetime" \
                             -CreateDate="$new_datetime" \
@@ -117,7 +99,7 @@ function media-date-check \
                     set photo_fs_correct (math $photo_fs_correct + 1)
                 else # fix filesystem date
                     set new_datetime "$target_date $file_time"
-                    if $fix_mode
+                    if set -q _flag_fix
                         exiftool -overwrite_original \
                             -FileCreateDate="$new_datetime" \
                             -FileModifyDate="$new_datetime" \
@@ -148,7 +130,7 @@ function media-date-check \
                     set video_exif_correct (math $video_exif_correct + 1)
                 else # fix QuickTime date
                     set new_datetime "$target_date $qt_time"
-                    if $fix_mode
+                    if set -q _flag_fix
                         exiftool -overwrite_original \
                             -QuickTime:CreateDate="$new_datetime" \
                             -QuickTime:ModifyDate="$new_datetime" \
@@ -176,7 +158,7 @@ function media-date-check \
                     set video_fs_correct (math $video_fs_correct + 1)
                 else # fix filesystem date
                     set new_datetime "$target_date $fs_time"
-                    if $fix_mode
+                    if set -q _flag_fix
                         exiftool -overwrite_original \
                             -FileCreateDate="$new_datetime" \
                             -FileModifyDate="$new_datetime" \
