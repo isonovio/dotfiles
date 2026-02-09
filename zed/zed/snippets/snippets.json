@@ -1,7 +1,0 @@
-{
-  "Current timestamp": {
-    "prefix": "now",
-    "body": ["CURRENT_YEAR"],
-    "description": "Add the current timestamp"
-  }
-}
