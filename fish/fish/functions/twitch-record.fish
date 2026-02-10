@@ -14,7 +14,7 @@ function twitch-record \
 
     while true
         set datetime (date "+%Y-%m-%d_%H-%M-%S")
-        set outfile "$TWITCH_DL_PATH/$datetime_$channel.mp4"
+        set outfile "$TWITCH_DL_PATH/$datetime_$channel.ts"
 
         echo (set_color blue) (date) "[INFO] waiting for $channel to go live..." (set_color normal)
         osascript -e "display notification \"waiting for $channel stream to go live\" with title \"Twitch Recorder\""
