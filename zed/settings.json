@@ -146,7 +146,7 @@
             ],
         },
         "JSON": {
-            "preferred_line_length": 360,
+            "preferred_line_length": 180,
         },
         "TypeScript": {
             "language_servers": ["typescript-language-server", "!vtsls"],
