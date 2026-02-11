@@ -1,1 +1,1 @@
-abbr --add remux --set-cursor "ffmpeg -fflags +genpts -i % -map 0 -c copy -movflags +faststart out.mp4"
+abbr --add remux --set-cursor "ffmpeg -fflags +genpts+igndts -i % -map 0:v -map 0:a -c copy -movflags +faststart out.mp4"
