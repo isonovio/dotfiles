@@ -10,7 +10,7 @@ Host do2
   ForwardAgent yes
 
 Host he
-  HostName REDACTED
+  HostName 178.156.248.229
   ForwardAgent yes
 
 Host linux
