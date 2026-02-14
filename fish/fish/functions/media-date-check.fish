@@ -129,7 +129,7 @@ function media-date-check \
                     echo $GREEN"[CORRECT] $NORMAL$filename$GREEN: correct QuickTime date, skipped"$NORMAL
                     set video_exif_correct (math $video_exif_correct + 1)
                 else # fix QuickTime date
-                    set new_datetime "$target_date $qt_time"
+                    set new_datetime "$target_date $file_time"
                     if set -q _flag_fix
                         exiftool -overwrite_original \
                             -QuickTime:CreateDate="$new_datetime" \
@@ -157,7 +157,7 @@ function media-date-check \
                     echo $GREEN"[CORRECT] $NORMAL$filename$GREEN: correct filesystem date, skipped"$NORMAL
                     set video_fs_correct (math $video_fs_correct + 1)
                 else # fix filesystem date
-                    set new_datetime "$target_date $fs_time"
+                    set new_datetime "$target_date $file_time"
                     if set -q _flag_fix
                         exiftool -overwrite_original \
                             -FileCreateDate="$new_datetime" \
