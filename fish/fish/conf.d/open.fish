@@ -32,4 +32,4 @@ abbr --add bilidesk "open -a 哔哩哔哩"
 abbr --add term "open -a Ghostty"
 
 # search
-abbr --add sweb --set-cursor 'open https://www.startpage.com/do/search?q="%"'
+abbr --add s --set-cursor 'open https://www.startpage.com/do/search?q="%"'
