@@ -13,13 +13,14 @@
     // LLM
     "show_edit_predictions": true,
     "edit_predictions": {
+        "provider": "codestral",
         "mode": "subtle",
     },
     "agent": {
         "default_profile": "ask",
         "default_model": {
-            "provider": "anthropic",
-            "model": "claude-sonnet-4-5-latest",
+            "provider": "mistral",
+            "model": "codestral-latest",
         },
     },
 
