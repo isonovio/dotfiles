@@ -2,7 +2,8 @@ Host *
   IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
 
 Host do
-  HostName REDACTED
+  HostName 104.131.56.90
+  User yn
   ForwardAgent yes
 
 Host do2
@@ -11,6 +12,7 @@ Host do2
 
 Host he
   HostName 178.156.248.229
+  User yn
   ForwardAgent yes
 
 Host linux
