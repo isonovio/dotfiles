@@ -19,8 +19,8 @@
     "agent": {
         "default_profile": "ask",
         "default_model": {
-            "provider": "mistral",
-            "model": "codestral-latest",
+            "provider": "anthropic",
+            "model": "claude-opus-4-6-latest",
         },
     },
 
