@@ -5,8 +5,10 @@ function clang-setup-cpp --argument-names binary_name
     end
 
     set files \
+        .gitignore \
+        build \
         .clangd \
-        "CompileFlags:
+        'CompileFlags:
     Add:
         - -std=c++23
         - -Wall
@@ -16,35 +18,35 @@ function clang-setup-cpp --argument-names binary_name
 
 Diagnostics:
     UnusedIncludes: Strict
-    MissingIncludes: Strict" \
+    MissingIncludes: Strict' \
         .clang-format \
-        "BasedOnStyle: LLVM
+        'BasedOnStyle: LLVM
 IndentWidth: 4
-ColumnLimit: 80" \
+ColumnLimit: 80' \
         CMakeLists.txt \
-        "cmake_minimum_required(VERSION 3.5)
+        'cmake_minimum_required(VERSION 3.5)
 set(CMAKE_CXX_STANDARD 23)
-project($binary_name)
+project('$binary_name')
 
-add_executable($binary_name $binary_name.cpp)" \
+add_executable('$binary_name' '$binary_name'.cpp)' \
         justfile \
-        "BINARY := \"$binary_name\"
+        'BINARY := "'$binary_name' "
 
-build:
+check:
+    find . -type d -name build -prune -o -type f \( -name "*.h" -o -name "*.cpp" \) -print0 \
+        | xargs -0 -n1 include-what-you-use -x c++-header -std=c++23 --
+
+build: check
     cmake -DCMAKE_BUILD_TYPE=Release -S . -B ./build
     cmake --build ./build
 
-run:
+run: build
     ./build/{{ BINARY }}
 
-br:
-    just build
-    just run
-
 clean:
-    rm -rf ./build" \
+    rm -rf ./build' \
         $binary_name.cpp \
-        "int main() { return 0; }"
+        'int main() { return 0; }'
 
     for i in (seq 1 2 (count $files))
         set file_name $files[$i]
