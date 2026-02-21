@@ -12,7 +12,7 @@ matches:
                 format: "%Y-%m-%d"
 
     # Print the current time
-    - trigger: ":tnow"
+    - trigger: ":dtnow"
       replace: "{{datetime_now}}"
       vars:
           - name: datetime_now
