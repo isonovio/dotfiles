@@ -13,14 +13,14 @@
     // LLM
     "show_edit_predictions": true,
     "edit_predictions": {
-        "provider": "codestral",
+        "provider": "zed",
         "mode": "subtle",
     },
     "agent": {
-        "default_profile": "ask",
+        "default_profile": "write",
         "default_model": {
             "provider": "anthropic",
-            "model": "claude-opus-4-6-latest",
+            "model": "claude-sonnet-4-5-latest",
         },
     },
 
@@ -86,7 +86,7 @@
     // style: theme
     "icon_theme": {
         "mode": "system",
-        "light": "Colored Zed Icons Theme Light",
+        "light": "Catppuccin Latte",
         "dark": "Colored Zed Icons Theme Dark",
     },
     "theme": {
