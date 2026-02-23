@@ -14,6 +14,7 @@ abbr --add trl eza ~/.Trash
 abbr --add tts-files 'open ~/Library/Tabletop\ Simulator'
 
 # files
+abbr --add ascii 'open ~/Files/apps/quicklinks/ascii.jpg'
 abbr --add ipa 'open ~/Files/apps/quicklinks/ipa.png'
 
 # websites
