@@ -25,6 +25,7 @@ abbr --add feed 'open https://feedbin.com/'
 abbr --add edstem 'open https://edstem.org'
 abbr --add gradescope 'open https://www.gradescope.com'
 abbr --add pirateship 'open https://ship.pirateship.com/ship'
+abbr --add twitch-clips 'open https://dashboard.twitch.tv/u/wyndmeer/content/clips/created'
 abbr --add ynab 'open https://app.ynab.com'
 abbr --add youtube 'open https://www.youtube.com'
 
