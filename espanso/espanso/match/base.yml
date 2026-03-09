@@ -12,7 +12,7 @@ matches:
                 format: "%Y-%m-%d"
 
     # Print the current time
-    - trigger: ":dtnow"
+    - trigger: ":nowdt"
       replace: "{{datetime_now}}"
       vars:
           - name: datetime_now
@@ -21,7 +21,7 @@ matches:
                 format: "%Y-%m-%d %H:%M:%S"
 
     # Print the current time in ISO format
-    - trigger: ":isonow"
+    - trigger: ":nowiso"
       replace: "{{datetime_now_iso}}"
       vars:
           - name: datetime_now_iso
