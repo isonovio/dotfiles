@@ -33,7 +33,7 @@ add_executable('$binary_name' '$binary_name'.cpp)' \
         'BINARY := "'$binary_name' "
 
 check:
-    find . -type d -name build -prune -o -type f \( -name "*.h" -o -name "*.cpp" \) -print0 \
+    find . -type d -name build -prune -o -type f \( -name "*.h" -o -name "*.cpp" -o -name "*.hpp" \) -print0 \
         | xargs -0 -n1 include-what-you-use -x c++-header -std=c++23 --
 
 build: check
