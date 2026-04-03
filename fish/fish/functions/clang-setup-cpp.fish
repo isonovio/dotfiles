@@ -30,7 +30,7 @@ project('$binary_name')
 
 add_executable('$binary_name' '$binary_name'.cpp)' \
         justfile \
-        'BINARY := "'$binary_name' "
+        'BINARY := "'$binary_name'"
 
 check:
     find . -type d -name build -prune -o -type f \( -name "*.h" -o -name "*.cpp" -o -name "*.hpp" \) -print0 \
