@@ -17,10 +17,12 @@
         "mode": "subtle",
     },
     "agent": {
-        "default_profile": "ask",
+        "default_profile": "write",
         "default_model": {
+            "effort": "high",
+            "enable_thinking": true,
             "provider": "anthropic",
-            "model": "claude-sonnet-4-6-latest",
+            "model": "claude-opus-4-6-latest",
         },
     },
 
@@ -168,7 +170,7 @@
             },
         },
         "tinymist": {
-            "settings": {
+            "initialization_options": {
                 "preview": {
                     "background": {
                         "enabled": true,
