@@ -6,12 +6,11 @@
     "tinymist.formatterIndentSize": 4,
     "notebook.formatOnSave.enabled": true,
     "yaml.schemas": {
-        "file:///Users/wangyinong/.vscode-oss/extensions/continue.continue-1.2.16-darwin-arm64/config-yaml-schema.json": [".continue/**/*.yaml"],
-        "file:///Users/wangyinong/.vscode-oss/extensions/continue.continue-1.2.17-darwin-arm64/config-yaml-schema.json": [".continue/**/*.yaml"]
+        "file:///Users/wangyinong/.vscode-oss/extensions/continue.continue-1.2.22-darwin-arm64/config-yaml-schema.json": [".continue/**/*.yaml"]
     },
     "wordcount_cjk.activateLanguages": ["markdown", "plaintext"],
     "continue.enableTabAutocomplete": true,
     "editor.minimap.enabled": false,
     "workbench.editor.enablePreview": false,
-    "explorer.confirmDelete": false
+    "claudeCode.preferredLocation": "panel"
 }
