@@ -24,8 +24,8 @@ Diagnostics:
 IndentWidth: 4
 ColumnLimit: 80' \
         CMakeLists.txt \
-        'cmake_minimum_required(VERSION 3.5)
-set(CMAKE_CXX_STANDARD 23)
+        'cmake_minimum_required(VERSION 4.3.1)
+set(CMAKE_CXX_STANDARD 26)
 project('$binary_name')
 
 add_executable('$binary_name' '$binary_name'.cpp)' \
@@ -33,8 +33,10 @@ add_executable('$binary_name' '$binary_name'.cpp)' \
         'BINARY := "'$binary_name'"
 
 check:
+    #!/bin/sh
+    SDK_PATH=$(xcrun --show-sdk-path)
     find . -type d -name build -prune -o -type f \( -name "*.h" -o -name "*.cpp" -o -name "*.hpp" \) -print0 \
-        | xargs -0 -n1 include-what-you-use -x c++-header -std=c++23 --
+        | xargs -0 -n1 include-what-you-use -isysroot $SDK_PATH -x c++-header -std=c++23 --
 
 build: check
     cmake -DCMAKE_BUILD_TYPE=Release -S . -B ./build
