@@ -28,3 +28,17 @@ matches:
             type: shell
             params:
                 cmd: 'date -u +"%Y-%m-%dT%H:%M:%SZ"'
+
+    # socials
+    - trigger: ":github:"
+      replace: "https://github.com/isonovio"
+    - trigger: ":linkedin:"
+      replace: "https://www.linkedin.com/in/yinong-wang"
+
+    # abbr
+    - trigger: ":uchi:"
+      replace: "University of Chicago"
+
+    # emails
+    - trigger: ":work@"
+      replace: "work@mail.yinong.me"
