@@ -68,7 +68,7 @@
             "effort": "high",
             "enable_thinking": true,
             "provider": "anthropic",
-            "model": "claude-opus-4-6-latest",
+            "model": "claude-sonnet-4-6-latest",
         },
     },
 
