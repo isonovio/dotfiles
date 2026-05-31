@@ -1,2 +1,2 @@
-abbr --add vdl "yt-dlp -o"
-abbr --add vdlc "yt-dlp --cookies-from-browser safari -o"
+abbr --add dlv "yt-dlp -o"
+abbr --add dlvc "yt-dlp --cookies-from-browser safari -o"
