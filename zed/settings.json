@@ -8,6 +8,11 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
     // editor
+    "agent_servers": {
+        "claude-acp": {
+            "type": "registry",
+        },
+    },
     "ssh_connections": [
         {
             "host": "he",
@@ -63,12 +68,12 @@
                 "context_servers": {},
             },
         },
-        "default_profile": "ask",
+        "default_profile": "write",
         "default_model": {
             "effort": "high",
             "enable_thinking": true,
             "provider": "anthropic",
-            "model": "claude-sonnet-4-6-latest",
+            "model": "claude-sonnet-4-6",
         },
     },
 
