@@ -42,3 +42,5 @@ matches:
     # emails
     - trigger: ":work@"
       replace: "work@mail.yinong.me"
+    - trigger: ":dev@"
+      replace: "dev@mail.yinong.me"
