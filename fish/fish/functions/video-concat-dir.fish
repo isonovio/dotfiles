@@ -7,7 +7,7 @@ function video-concat-dir
         return 1
     end
     set dir $argv[1]
-    guard_dir "$dir"
+    guard-dir "$dir"
 
     set folder_name (basename (realpath $dir))
     pushd $dir >/dev/null
