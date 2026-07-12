@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+
+import argparse
+import sys
+
+
+def prob_win_streak(n, k, p):
+    q = 1 - p
+
+    # S[t] = probability of no k-win streak after t games
+    S = [1.0] * (n + 1)
+
+    for t in range(k, n + 1):
+        S[t] = 0
+        for i in range(k):
+            S[t] += q * (p**i) * S[t - i - 1]
+
+    return 1 - S[n]
+
+
+def parse_args() -> tuple[int, int, float]:
+    def posint(value) -> int:
+        try:
+            value = int(value)
+        except ValueError:
+            raise argparse.ArgumentTypeError("must be an integer")
+
+        if value < 0:
+            raise argparse.ArgumentTypeError("must be non-negative")
+
+        return value
+
+    def prob(value) -> float:
+        try:
+            value = float(value)
+        except ValueError:
+            raise argparse.ArgumentTypeError("must be a number")
+
+        if not 0 <= value <= 1:
+            raise argparse.ArgumentTypeError("must be between 0 and 1")
+
+        return value
+
+    parser = argparse.ArgumentParser(
+        prog="prob-win-streak",
+        usage="prob-win-streak <n> [k] [p]",
+        description="Calculate probability of getting at least one k-win streak within n games.",
+    )
+
+    parser.add_argument("n", type=posint, help="#games")
+
+    parser.add_argument(
+        "k", nargs="?", type=posint, default=5, help="win-streak size"
+    )
+
+    parser.add_argument(
+        "p", nargs="?", type=prob, default=0.5, help="win prob per game"
+    )
+
+    args = parser.parse_args()
+    if args.k == 0:
+        print("error: k must be at least 1", file=sys.stderr)
+        sys.exit(1)
+
+    return args.n, args.k, args.p
+
+if __name__ == "__main__":
+    n, k, p = parse_args()
+    probability = prob_win_streak(n, k, p)
+    print(probability)
