@@ -203,6 +203,7 @@
             ],
         },
         "JSON": {
+            "format_on_save": "on",
             "preferred_line_length": 180,
         },
         "TypeScript": {
