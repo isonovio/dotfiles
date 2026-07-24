@@ -21,7 +21,7 @@ function video-clip
     set output $name"_"$start_fs"-"$end_fs".mp4"
 
     if set -q _flag_reenc
-        ffmpeg -i "$input" -ss "$start" -to "$end" -c:v libx264 -c:a aac "$output"
+        ffmpeg -i "$input" -ss "$start" -to "$end" -c:v libx264 -preset slow -c:a copy "$output"
     else
         ffmpeg -i "$input" -ss "$start" -to "$end" -c copy "$output"
     end
