@@ -1,1 +1,2 @@
 python ~/.local/python
+cargo ~/.local/cargo
