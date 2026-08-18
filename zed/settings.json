@@ -40,7 +40,7 @@
     // LLM
     "show_edit_predictions": true,
     "edit_predictions": {
-        "provider": "codestral",
+        "provider": "zed",
         "mode": "subtle",
     },
     "agent": {
