@@ -1,6 +1,7 @@
 command = /opt/homebrew/bin/fish --login
 background-opacity = 0.9
 keybind = global:option+space=toggle_quick_terminal
+shell-integration-features = ssh-env, ssh-terminfo
 
 # location:
 # ~/Library/Application Support/com.mitchellh.ghostty/config
