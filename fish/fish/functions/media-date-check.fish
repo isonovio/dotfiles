@@ -32,7 +32,7 @@ function media-date-check \
 
     # file extensions
     set photo_extensions jpg jpeg JPG JPEG png PNG heic HEIC gif GIF webp WEBP
-    set video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM mkv MKV ts TS
+    set video_extensions mp4 MP4 mov MOV m4v M4V webm WEBM mkv MKV ts TS m4a M4A
 
     echo $BLUE"[INFO] processing media files in: $folder"$NORMAL
     echo
