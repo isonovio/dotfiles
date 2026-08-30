@@ -10,6 +10,11 @@
     // editor
     "agent_servers": {
         "claude-acp": {
+            "default_config_options": {
+                "mode": "acceptEdits",
+                "effort": "high",
+                "model": "opus[1m]"
+            },
             "type": "registry",
         },
     },
@@ -33,6 +38,7 @@
         "dock": "right",
     },
     "git_panel": {
+        "group_by": "staging",
         "dock": "right",
     },
     "helix_mode": false,
