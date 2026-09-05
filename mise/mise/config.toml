@@ -1,0 +1,3 @@
+[tools]
+uv = "latest"
+"pipx:yt-dlp" = { version = "latest", extras = ["default", "curl-cffi"] }
