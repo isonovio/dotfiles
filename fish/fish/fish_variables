@@ -3,4 +3,4 @@
 SETUVAR --export EDITOR:hx
 SETUVAR --export VISUAL:zed
 SETUVAR __fish_initialized:4300
-SETUVAR fish_user_paths:/Users/wangyinong/\x2elocal/cargo\x1e/Users/wangyinong/\x2elocal/python\x1e/Users/wangyinong/\x2eghcup/bin\x1e/opt/homebrew/opt/llvm/bin\x1e/opt/homebrew/bin\x1e/Users/wangyinong/\x2ecargo/bin
+SETUVAR fish_user_paths:/Users/wangyinong/\x2elocal/bin\x1e/Users/wangyinong/\x2elocal/cargo\x1e/Users/wangyinong/\x2elocal/python\x1e/Users/wangyinong/\x2eghcup/bin\x1e/opt/homebrew/opt/llvm/bin\x1e/opt/homebrew/bin\x1e/Users/wangyinong/\x2ecargo/bin
