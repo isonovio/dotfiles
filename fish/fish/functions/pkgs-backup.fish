@@ -1,7 +1,7 @@
 function pkgs-backup
     guard-binary brew; or return 1
-    guard-binary cargo; or return 1
-    guard-binary pip; or return 1
+    # guard-binary cargo; or return 1
+    # guard-binary pip; or return 1
 
     set BACKUP_PATH "$HOME/Files/apps/pkgs"
     test -d "$BACKUP_PATH"; or begin
@@ -11,8 +11,8 @@ function pkgs-backup
 
     set pkgs \
         homebrew "brew bundle dump --file=%s/Brewfile --force" \
-        cargo "cargo backup -o %s/backup.json" \
-        pip "pip freeze >%s/frozen.txt"
+        # cargo "cargo backup -o %s/backup.json" \
+        # pip "pip freeze >%s/frozen.txt"
 
     for i in (seq 1 2 (count $pkgs))
         set name $pkgs[$i]

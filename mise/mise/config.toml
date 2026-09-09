@@ -1,4 +1,26 @@
+[bootstrap.packages]
+# cli
+"brew:fish" = "latest"
+# dev tools
+"brew:pyenv" = "latest"
+# apps
+"brew-cask:spotify" = "latest"
+
 [tools]
 uv = "latest"
 "pipx:yt-dlp" = { version = "latest", extras = ["default", "curl-cffi"] }
 "pipx:openai-whisper" = "latest"
+
+[tasks.maintain]
+run = [
+    # update
+    "mise bootstrap --update --yes",
+    "mise bootstrap packages upgrade",
+    "mise upgrade",
+    "mise plugins update",
+    # clean
+    "mise prune",
+    "mise cache prune",
+    "mise bootstrap packages prune --manager brew --dry-run",
+    "mise bootstrap packages prune --manager brew-cask --dry-run",
+]
