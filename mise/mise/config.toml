@@ -15,7 +15,7 @@ uv = "latest"
 run = [
     # update
     "mise bootstrap --update --yes",
-    "mise bootstrap packages upgrade",
+    "mise bootstrap packages upgrade --yes",
     "mise upgrade",
     "mise plugins update",
     # clean
