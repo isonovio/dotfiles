@@ -1,27 +1,45 @@
 [bootstrap.packages]
-# cli
-"brew:fish" = "latest"
-# dev tools
+# package managers
 "brew:pyenv" = "latest"
-# apps
+# dev tools
+"brew-cask:zed" = "latest"
+# cli utils
+"brew:fish" = "latest"
+# cli apps
+"brew:rsync" = "latest"
+# gui apps
 "brew-cask:spotify" = "latest"
 
 [tools]
+# package managers
 uv = "latest"
-"pipx:yt-dlp" = { version = "latest", extras = ["default", "curl-cffi"] }
+# dev tools
+taplo = "latest"
+# cli utils
+bat = "latest"
+ripgrep = "latest"
+skim = "latest"
+starship = "latest"
+tealdeer = "latest"
+zoxide = "latest"
+# cli apps
+bottom = "latest"
+rclone = "latest"
+typst = "latest"
+yt-dlp = "latest"
 "pipx:openai-whisper" = "latest"
 
 [tasks.maintain]
 run = [
     # update
-    "mise self-update",
+    "mise self-update --yes",
     "mise bootstrap --update --yes",
     "mise bootstrap packages upgrade --yes",
     "mise upgrade",
     "mise plugins update",
     # clean
-    "mise prune",
+    "mise prune --yes",
     "mise cache prune",
     "mise bootstrap packages prune --manager brew --dry-run",
-    "mise bootstrap packages prune --manager brew-cask --dry-run",
+    # "mise bootstrap packages prune --manager brew-cask --dry-run",
 ]
