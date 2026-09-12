@@ -1,4 +1,6 @@
 if status is-interactive
-    # overrides fish_prompt
-    command -q starship; and starship init fish | source
+    if command -q starship
+        # overrides fish_prompt
+        starship init fish | source
+    end
 end

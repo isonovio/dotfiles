@@ -1,2 +1,5 @@
-abbr --add diff difft
-set -x GIT_EXTERNAL_DIFF difft
+if status is-interactive
+    if command -q difft
+        abbr --add diff difft
+    end
+end

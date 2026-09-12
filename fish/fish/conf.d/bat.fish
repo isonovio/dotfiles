@@ -1,1 +1,5 @@
-abbr --add cat 'bat'
+if status is-interactive
+    if command -q bat
+        abbr --add cat 'bat'
+    end
+end

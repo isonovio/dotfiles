@@ -1,1 +1,5 @@
-status is-interactive; and test "$PWD" = "$HOME"; and cd ~/Downloads
+if status is-interactive
+    if test "$PWD" = "$HOME"
+        cd ~/Downloads
+    end
+end
