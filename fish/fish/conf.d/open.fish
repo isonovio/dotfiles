@@ -1,18 +1,16 @@
-abbr --add a 'open -a'
-abbr --add o open
-abbr --add e '$VISUAL'
+abbr --add o 'open .'
+abbr --add e '$VISUAL .'
 
 # directories
-abbr --add apps 'open /Applications'
-abbr --add dlo 'open ~/Downloads'
-abbr --add dlc 'cd ~/Downloads'
-abbr --add dotfiles '$VISUAL ~/Files/apps/dotfiles'
-abbr --add desk 'open ~/Desktop'
-abbr --add files 'cd ~/Files'
-abbr --add inbox 'open ~/Inbox'
-abbr --add tro 'open ~/.Trash'
-abbr --add trl 'eza ~/.Trash'
-abbr --add tts-files 'open ~/Library/Tabletop\ Simulator'
+abbr --add apps '/Applications'
+abbr --add dl 'cd ~/Downloads'
+abbr --add dotfiles '~/Files/apps/dotfiles'
+abbr --add desk '~/Desktop'
+abbr --add files '~/Files'
+abbr --add inbox '~/Inbox'
+abbr --add twins "~/twins"
+abbr --add tr '~/.Trash'
+abbr --add tts-files '~/Library/Tabletop\ Simulator'
 
 # files
 abbr --add ascii 'open ~/Files/apps/quicklinks/ascii.jpg'
@@ -32,8 +30,8 @@ abbr --add ynab 'open https://app.ynab.com'
 abbr --add youtube 'open https://www.youtube.com'
 
 # apps
-abbr --add bilidesk "open -a 哔哩哔哩"
-abbr --add term "open -a Ghostty"
+abbr --add bilidesk "app-open 哔哩哔哩"
+abbr --add term "app-open Ghostty"
 
 # search
 abbr --add s --set-cursor 'open https://www.startpage.com/do/search?q="%"'
