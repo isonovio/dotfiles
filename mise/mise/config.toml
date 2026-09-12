@@ -1,33 +1,50 @@
 [bootstrap.packages]
+# bootstrap
+"brew:fish" = "latest"
 # package managers
 "brew:pyenv" = "latest"
-# dev tools
-"brew-cask:zed" = "latest"
-# cli utils
-"brew:fish" = "latest"
 # cli apps
+"brew:filen-cli" = "latest"
+"brew:git" = "latest"
+"brew:lstr" = "latest" # list files
+"brew:poppler" = "latest"
 "brew:rsync" = "latest"
+"brew:streamlink" = "latest"
 # gui apps
 "brew-cask:spotify" = "latest"
+"brew-cask:zed" = "latest"
 
 [tools]
 # package managers
+mas = "latest"
 uv = "latest"
-# dev tools
-taplo = "latest"
 # cli utils
-bat = "latest"
-ripgrep = "latest"
-skim = "latest"
-starship = "latest"
-tealdeer = "latest"
-zoxide = "latest"
+bat = "latest" # cat
+difftastic = "latest" # diff
+dust = "latest" # du
+eza = "latest" # ls
+fd = "latest" # find
+git-lfs = "latest" # binary file store in git
+helix = "latest" # code editor
+hyperfine = "latest" # benchmarking
+just = "latest" # command runner
+ripgrep = "latest" # grep
+sd = "latest" # find and replace
+skim = "latest" # fuzzy find
+starship = "latest" # command-line prompt
+tealdeer = "latest" # command manual
+tokei = "latest" # count lines of code
+zoxide = "latest" # multiplex terminal
 # cli apps
-bottom = "latest"
+bottom = "latest" # system monitor
+ffmpeg = "latest"
 rclone = "latest"
-typst = "latest"
 yt-dlp = "latest"
 "pipx:openai-whisper" = "latest"
+# dev tools
+deno = "latest"
+# taplo = "latest" # toml language server
+typst = "latest"
 
 [tasks.maintain]
 run = [
@@ -41,5 +58,5 @@ run = [
     "mise prune --yes",
     "mise cache prune",
     "mise bootstrap packages prune --manager brew --dry-run",
-    # "mise bootstrap packages prune --manager brew-cask --dry-run",
+    "mise bootstrap packages prune --manager brew-cask --dry-run",
 ]
