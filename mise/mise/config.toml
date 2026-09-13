@@ -34,6 +34,7 @@ skim = "latest" # fuzzy find
 starship = "latest" # command-line prompt
 tealdeer = "latest" # command manual
 tokei = "latest" # count lines of code
+yazi = "latest" # file explorer
 zoxide = "latest" # multiplex terminal
 # cli apps
 bottom = "latest" # system monitor
