@@ -11,7 +11,10 @@
 "brew:rsync" = "latest"
 "brew:streamlink" = "latest"
 # gui apps
+"brew-cask:codex" = "latest"
 "brew-cask:spotify" = "latest"
+"brew-cask:ticktick" = "latest"
+"brew-cask:whatsapp" = "latest"
 "brew-cask:zed" = "latest"
 
 [tools]
