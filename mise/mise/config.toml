@@ -12,10 +12,33 @@
 "brew:streamlink" = "latest"
 # gui apps
 "brew-cask:codex" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:slack" = "latest"
 "brew-cask:spotify" = "latest"
+"brew-cask:stats" = "latest"
+"brew-cask:steam" = "latest"
 "brew-cask:ticktick" = "latest"
 "brew-cask:whatsapp" = "latest"
 "brew-cask:zed" = "latest"
+# fonts
+"brew-cask:font-alegreya" = "latest"
+"brew-cask:font-andika" = "latest"
+"brew-cask:font-ar-one-sans" = "latest"
+"brew-cask:font-baloo-2" = "latest"
+"brew-cask:font-caskaydia-cove-nerd-font" = "latest"
+"brew-cask:font-eb-garamond" = "latest"
+"brew-cask:font-fantasque-sans-mono-nerd-font" = "latest"
+"brew-cask:font-hack-nerd-font" = "latest"
+"brew-cask:font-libre-baskerville" = "latest"
+"brew-cask:font-maple-mono-nf-cn" = "latest"
+"brew-cask:font-overlock" = "latest"
+"brew-cask:font-overlock-sc" = "latest"
+"brew-cask:font-proza-libre" = "latest"
+"brew-cask:font-spectral" = "latest"
+"brew-cask:font-twilio-sans-mono" = "latest"
+"brew-cask:font-ubuntu-sans" = "latest"
+"brew-cask:font-vollkorn" = "latest"
+"brew-cask:font-vollkorn-sc" = "latest"
 
 [tools]
 # package managers
