@@ -11,6 +11,7 @@ abbr --add inbox '~/Inbox'
 abbr --add twins "~/twins"
 abbr --add tr '~/.Trash'
 abbr --add tts-files '~/Library/Tabletop\ Simulator'
+abbr --add ws '~/Files/workspace'
 
 # files
 abbr --add ascii 'open ~/Files/apps/quicklinks/ascii.jpg'
