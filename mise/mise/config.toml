@@ -11,7 +11,15 @@
 "brew:rsync" = "latest"
 "brew:streamlink" = "latest"
 # gui apps
+"brew-cask:1password-cli" = "latest"
+"brew-cask:1password" = "latest"
 "brew-cask:codex" = "latest"
+"brew-cask:filen" = "latest"
+"brew-cask:megasync" = "latest"
+"brew-cask:motrix" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:proton-mail-bridge" = "latest"
+"brew-cask:qq" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:slack" = "latest"
 "brew-cask:spotify" = "latest"
@@ -68,8 +76,9 @@ ffmpeg = "latest"
 rclone = "latest"
 yt-dlp = "latest"
 "pipx:openai-whisper" = "latest"
-# dev tools
-deno = "latest"
+# programming languages
+# deno = "latest"
+rust = { version = "nightly"}
 # taplo = "latest" # toml language server
 typst = "latest"
 
