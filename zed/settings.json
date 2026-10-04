@@ -8,16 +8,11 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
     // editor
-    "agent_servers": {
-        "claude-acp": {
-            "default_config_options": {
-                "mode": "acceptEdits",
-                "effort": "high",
-                "model": "opus[1m]"
-            },
-            "type": "registry",
-        },
-    },
+    "helix_mode": false,
+    "format_on_save": "on",
+    "cli_default_open_behavior": "existing_window",
+
+    // projects
     "ssh_connections": [
         {
             "host": "he",
@@ -30,18 +25,6 @@
             ],
         },
     ],
-    "cli_default_open_behavior": "new_window",
-    "outline_panel": {
-        "dock": "right",
-    },
-    "collaboration_panel": {
-        "dock": "right",
-    },
-    "git_panel": {
-        "group_by": "staging",
-        "dock": "right",
-    },
-    "helix_mode": false,
 
     // LLM
     "show_edit_predictions": true,
@@ -82,6 +65,16 @@
             "model": "claude-sonnet-4-6",
         },
     },
+    "agent_servers": {
+        "claude-acp": {
+            "default_config_options": {
+                "mode": "acceptEdits",
+                "effort": "high",
+                "model": "opus[1m]",
+            },
+            "type": "registry",
+        },
+    },
 
     // terminal
     "terminal": {
@@ -97,7 +90,7 @@
 
     // style: inlay hints
     "inlay_hints": {
-        "enabled": true,
+        "enabled": false,
     },
     "diagnostics": {
         "inline": {
@@ -106,6 +99,16 @@
         },
     },
     // style: window
+    "outline_panel": {
+        "dock": "right",
+    },
+    "collaboration_panel": {
+        "dock": "right",
+    },
+    "git_panel": {
+        "group_by": "staging",
+        "dock": "right",
+    },
     // style: window: top
     "title_bar": {
         "show_menus": true,
@@ -220,6 +223,14 @@
         },
         "HTML": {
             "preferred_line_length": 180,
+        },
+        "TOML": {
+            "format_on_save": "on",
+            "formatter": {
+                "language_server": {
+                    "name": "tombi",
+                },
+            },
         },
     },
     "lsp": {
