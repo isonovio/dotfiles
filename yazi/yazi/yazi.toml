@@ -1,0 +1,17 @@
+[mgr]
+sort_by = "natural"
+sort_sensitive = true
+sort_reverse = true
+sort_translit = true
+linemode = "size"
+show_hidden = true
+
+[preview]
+wrap = "yes"
+tab_size = 4
+
+[opener]
+play = [{ run = "iina %s", orphan = true }]
+
+[open]
+prepend_rules = [{ url = "*.mp4", use = "play" }]
