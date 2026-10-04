@@ -1,3 +1,6 @@
+[bootstrap.user]
+login_shell = "/opt/homebrew/bin/fish"
+
 [bootstrap.packages]
 # bootstrap
 "brew:fish" = "latest"
@@ -6,7 +9,7 @@
 # cli apps
 "brew:filen-cli" = "latest"
 "brew:git" = "latest"
-"brew:lstr" = "latest" # list files
+"brew:lstr" = "latest"  # list files
 "brew:poppler" = "latest"
 "brew:rsync" = "latest"
 "brew:streamlink" = "latest"
@@ -15,6 +18,8 @@
 "brew-cask:1password" = "latest"
 "brew-cask:codex" = "latest"
 "brew-cask:filen" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:iina" = "latest"
 "brew-cask:languagetool-desktop" = "latest"
 "brew-cask:losslesscut" = "latest"
 "brew-cask:macpacker" = "latest"
@@ -33,6 +38,7 @@
 "brew-cask:steam" = "latest"
 "brew-cask:ticktick" = "latest"
 "brew-cask:whatsapp" = "latest"
+"brew-cask:yaak" = "latest"
 "brew-cask:zed" = "latest"
 # fonts
 "brew-cask:font-alegreya" = "latest"
@@ -59,47 +65,49 @@
 mas = "latest"
 uv = "latest"
 # cli utils
-bat = "latest" # cat
-difftastic = "latest" # diff
-dust = "latest" # du
-eza = "latest" # ls
-fd = "latest" # find
-git-lfs = "latest" # binary file store in git
-helix = "latest" # code editor
-hyperfine = "latest" # benchmarking
-imagemagick = "latest" # image editing
-just = "latest" # command runner
-ripgrep = "latest" # grep
-sd = "latest" # find and replace
-skim = "latest" # fuzzy find
-starship = "latest" # command-line prompt
-tealdeer = "latest" # command manual
-tokei = "latest" # count lines of code
-yazi = "latest" # file explorer
-zoxide = "latest" # multiplex terminal
+bat = "latest"  # cat
+difftastic = "latest"  # diff
+dust = "latest"  # du
+eza = "latest"  # ls
+fd = "latest"  # find
+git-lfs = "latest"  # binary file store in git
+helix = "latest"  # code editor
+hyperfine = "latest"  # benchmarking
+imagemagick = "latest"  # image editing
+just = "latest"  # command runner
+ripgrep = "latest"  # grep
+sd = "latest"  # find and replace
+skim = "latest"  # fuzzy find
+starship = "latest"  # command-line prompt
+tealdeer = "latest"  # command manual
+tokei = "latest"  # count lines of code
+yazi = "latest"  # file explorer
+zoxide = "latest"  # multiplex terminal
 # cli apps
-bottom = "latest" # system monitor
+bottom = "latest"  # system monitor
 ffmpeg = "latest"
 rclone = "latest"
 yt-dlp = "latest"
 "pipx:openai-whisper" = "latest"
 # programming languages
+cmake = "latest"
 # deno = "latest"
-rust = { version = "nightly"}
+rust = { version = "nightly", components = ["rust-src", "rust-analyzer"] }
 # taplo = "latest" # toml language server
+# tombi = "latest" # toml language server
 typst = "latest"
 
 [tasks.maintain]
 run = [
-    # update
-    "mise self-update --yes",
-    "mise bootstrap --update --yes",
-    "mise bootstrap packages upgrade --yes",
-    "mise upgrade",
-    "mise plugins update",
-    # clean
-    "mise prune --yes",
-    "mise cache prune",
-    "mise bootstrap packages prune --manager brew --dry-run",
-    "mise bootstrap packages prune --manager brew-cask --dry-run",
+  # update
+  "mise self-update --yes",
+  "mise bootstrap --update --yes",
+  "mise bootstrap packages upgrade --yes",
+  "mise upgrade",
+  "mise plugins update",
+  # clean
+  "mise prune --yes",
+  "mise cache prune",
+  "mise bootstrap packages prune --manager brew --dry-run",
+  "mise bootstrap packages prune --manager brew-cask --dry-run",
 ]
