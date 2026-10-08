@@ -1,7 +1,7 @@
 function pkgs-upgrade
     guard-binary mise; or return 1
-    guard-binary brew; or return 1
-    guard-binary rustup; or return 1
+    # guard-binary brew; or return 1
+    # guard-binary rustup; or return 1
     # guard-binary cargo; or return 1
     # guard-binary pip; or return 1
     # guard-binary pip-review; or return 1
@@ -10,8 +10,8 @@ function pkgs-upgrade
 
     set pkgs \
         mise "mise run maintain" \
-        homebrew "brew update; brew upgrade" \
-        rustup "rustup update" \
+        # homebrew "brew update; brew upgrade" \
+        # rustup "rustup update" \
         # cargo "cargo install-update -a" \
         # pip "pip-review --auto" \
         # uv "uv tool upgrade --all" \
