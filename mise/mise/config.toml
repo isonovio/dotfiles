@@ -125,3 +125,6 @@ run = [
   # other package managers
   "espanso package update all"
 ]
+
+[settings]
+minimum_release_age = "0s"
