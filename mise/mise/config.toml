@@ -1,6 +1,9 @@
 [bootstrap.user]
 login_shell = "/opt/homebrew/bin/fish"
 
+[bootstrap.brew]
+adopt = true
+
 [bootstrap.packages]
 # bootstrap
 "brew:fish" = "latest"
