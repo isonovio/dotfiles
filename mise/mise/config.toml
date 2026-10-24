@@ -23,6 +23,7 @@ adopt = true
 "brew-cask:alt-tab" = "latest"
 "brew-cask:anki" = "latest"
 "brew-cask:beeper" = "latest"
+"brew-cask:background-music" = "latest"
 "brew-cask:bilibili" = "latest"
 "brew-cask:brave-browser@beta" = "latest"
 "brew-cask:calibre" = "latest"
