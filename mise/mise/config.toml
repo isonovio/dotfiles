@@ -44,6 +44,7 @@ adopt = true
 "brew-cask:motrix" = "latest"
 "brew-cask:name-mangler" = "latest"
 "brew-cask:neteasemusic" = "latest"
+"brew-cask:obs" = "latest"
 "brew-cask:obsidian" = "latest"
 "brew-cask:proton-mail-bridge" = "latest"
 "brew-cask:qq" = "latest"
@@ -108,6 +109,7 @@ yt-dlp = "latest"
 # programming languages
 cmake = "latest"
 # deno = "latest"
+ruff = "latest"
 rust = { version = "nightly", components = ["rust-src", "rust-analyzer"] }
 # taplo = "latest" # toml language server
 # tombi = "latest" # toml language server
