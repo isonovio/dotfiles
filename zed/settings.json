@@ -177,12 +177,22 @@
         },
         "Python": {
             "language_servers": ["pyright", "ruff"],
+            "formatter": {
+                "language_server": {
+                    "name": "ruff",
+                },
+            },
         },
         "Rust": {
             "language_servers": [
                 "rust-analyzer",
                 "tailwindcss-language-server",
             ],
+            "formatter": {
+                "language_server": {
+                    "name": "rust-analyzer",
+                },
+            },
         },
         "Fish": {
             "formatter": {
@@ -270,7 +280,7 @@
         "ruff": {
             "initialization_options": {
                 "settings": {
-                    "lineLength": 80,
+                    "lineLength": 120,
                 },
             },
         },
