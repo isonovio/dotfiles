@@ -102,6 +102,7 @@ tokei = "latest"  # count lines of code
 yazi = "latest"  # file explorer
 zoxide = "latest"  # multiplex terminal
 # cli apps
+aws = "latest"
 bottom = "latest"  # system monitor
 ffmpeg = "latest"
 rclone = "latest"
