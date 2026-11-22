@@ -29,6 +29,7 @@ adopt = true
 "brew-cask:calibre" = "latest"
 "brew-cask:chatgpt" = "latest"
 "brew-cask:chatwise" = "latest"
+"brew-cask:claude" = "latest"
 "brew-cask:claude-code" = "latest"
 "brew-cask:codex" = "latest"
 "brew-cask:daisydisk" = "latest"
