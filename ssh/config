@@ -6,15 +6,8 @@ Host do
   User yn
   ForwardAgent yes
 
-Host do2
-  HostName REDACTED
-  ForwardAgent yes
-
 Host he
   HostName 178.156.248.229
   User yn
   ForwardAgent yes
 
-Host linux
-    HostName linux.cs.uchicago.edu
-    User REDACTED
