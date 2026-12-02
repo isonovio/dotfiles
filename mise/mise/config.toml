@@ -45,6 +45,7 @@ adopt = true
 "brew-cask:motrix" = "latest"
 "brew-cask:name-mangler" = "latest"
 "brew-cask:neteasemusic" = "latest"
+"brew-cask:nvidia-geforce-now" = "latest"
 "brew-cask:obs" = "latest"
 "brew-cask:obsidian" = "latest"
 "brew-cask:proton-mail-bridge" = "latest"
