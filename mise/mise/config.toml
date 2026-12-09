@@ -10,7 +10,6 @@ adopt = true
 # package managers
 "brew:pyenv" = "latest"
 # cli apps
-"brew:filen-cli" = "latest"
 "brew:git" = "latest"
 "brew:lstr" = "latest"  # list files
 "brew:poppler" = "latest"
@@ -24,7 +23,6 @@ adopt = true
 "brew-cask:anki" = "latest"
 "brew-cask:beeper" = "latest"
 "brew-cask:background-music" = "latest"
-"brew-cask:bilibili" = "latest"
 "brew-cask:brave-browser@beta" = "latest"
 "brew-cask:calibre" = "latest"
 "brew-cask:chatgpt" = "latest"
@@ -89,6 +87,7 @@ difftastic = "latest"  # diff
 dust = "latest"  # du
 eza = "latest"  # ls
 fd = "latest"  # find
+"github:FilenCloudDienste/filen-cli-releases" = "latest" # filen-cli
 flyctl = "latest"  # fly.io
 git-lfs = "latest"  # binary file store in git
 helix = "latest"  # code editor
