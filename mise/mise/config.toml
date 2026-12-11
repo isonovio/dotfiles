@@ -88,7 +88,7 @@ difftastic = "latest"  # diff
 dust = "latest"  # du
 eza = "latest"  # ls
 fd = "latest"  # find
-"github:FilenCloudDienste/filen-cli-releases" = "latest" # filen-cli
+"github:FilenCloudDienste/filen-cli-releases" = "latest"  # filen-cli
 flyctl = "latest"  # fly.io
 git-lfs = "latest"  # binary file store in git
 helix = "latest"  # code editor
@@ -131,8 +131,31 @@ run = [
   "mise bootstrap packages prune --manager brew --dry-run",
   "mise bootstrap packages prune --manager brew-cask --force --dry-run",
   # other package managers
-  "espanso package update all"
+  "espanso package update all",
+  # dotfiles
+  "mise dot status"
 ]
 
 [settings]
 minimum_release_age = "0s"
+
+[dotfiles]
+"~/.bash_profile" = "../../bash/.bash_profile"
+"~/.claude/CLAUDE.md" = "../../claude/CLAUDE.md"
+"~/.claude/settings.json" = "../../claude/settings.json"
+"~/.codex/AGENTS.md" = "../../codex/AGENTS.md"
+"~/Library/Application Support/espanso" = "../../espanso/espanso"
+"~/.config/fish" = "../../fish/fish"
+"~/Library/Application Support/com.mitchellh.ghostty/config" = "../../ghostty/config"
+"~/.gitconfig" = "../../git/.gitconfig"
+"~/.gitignore_global" = "../../git/.gitignore_global"
+"~/.config/helix" = "../../helix/helix"
+"~/.config/jj" = "../../jujutsu/jj"
+"~/.rustup/settings.toml" = "../../rustup/settings.toml"
+"~/.local/cargo" = "../../scripts/cargo"
+"~/.local/python" = "../../scripts/python"
+"~/.ssh/config" = "../../ssh/config"
+"~/.config/starship.toml" = "../../starship/starship.toml"
+"~/Library/Application Support/VSCodium/User/settings.json" = "../../vscodium/settings.json"
+"~/.config/yazi" = "../../yazi/yazi"
+"~/.config/zed/settings.json" = "../../zed/settings.json"
