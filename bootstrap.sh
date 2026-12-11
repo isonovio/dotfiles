@@ -1,4 +1,5 @@
 #!/bin/sh
+# usage: sh -c "$(curl -fsSL https://raw.githubusercontent.com/IsoNovio/dotfiles/main/bootstrap.sh)"
 set -eu
 
 REPO_URL="https://github.com/IsoNovio/dotfiles.git"
