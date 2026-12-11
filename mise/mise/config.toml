@@ -129,7 +129,7 @@ run = [
   "mise prune --yes",
   "mise cache prune",
   "mise bootstrap packages prune --manager brew --dry-run",
-  "mise bootstrap packages prune --manager brew-cask --dry-run",
+  "mise bootstrap packages prune --manager brew-cask --force --dry-run",
   # other package managers
   "espanso package update all"
 ]
