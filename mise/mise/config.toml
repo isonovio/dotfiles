@@ -55,6 +55,7 @@ adopt = true
 "brew-cask:steam" = "latest"
 "brew-cask:ticktick" = "latest"
 "brew-cask:whatsapp" = "latest"
+"brew-cask:winc" = "latest"
 "brew-cask:yaak" = "latest"
 "brew-cask:zed" = "latest"
 # fonts
