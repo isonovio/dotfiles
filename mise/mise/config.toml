@@ -88,8 +88,6 @@ difftastic = "latest"  # diff
 dust = "latest"  # du
 eza = "latest"  # ls
 fd = "latest"  # find
-"github:FilenCloudDienste/filen-cli-releases" = "latest"  # filen-cli
-flyctl = "latest"  # fly.io
 git-lfs = "latest"  # binary file store in git
 helix = "latest"  # code editor
 hyperfine = "latest"  # benchmarking
@@ -107,15 +105,15 @@ zoxide = "latest"  # multiplex terminal
 aws = "latest"
 bottom = "latest"  # system monitor
 ffmpeg = "latest"
+flyctl = "latest"  # fly.io
+gh = "latest"  # github
+"github:FilenCloudDienste/filen-cli-releases" = "latest"  # filen-cli
 rclone = "latest"
 yt-dlp = "latest"
 # programming languages
 cmake = "latest"
-# deno = "latest"
 ruff = "latest"
 rust = { version = "nightly", components = ["rust-src", "rust-analyzer"] }
-# taplo = "latest" # toml language server
-# tombi = "latest" # toml language server
 typst = "latest"
 
 [tasks.maintain]
