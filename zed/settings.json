@@ -280,6 +280,7 @@
         "ruff": {
             "initialization_options": {
                 "settings": {
+                    "configurationPreference": "filesystemFirst",
                     "lineLength": 120,
                 },
             },
