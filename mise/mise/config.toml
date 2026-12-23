@@ -107,11 +107,14 @@ bottom = "latest"  # system monitor
 ffmpeg = "latest"
 flyctl = "latest"  # fly.io
 gh = "latest"  # github
-"github:FilenCloudDienste/filen-cli-releases" = "latest"  # filen-cli
+"github:anthropics/anthropic-cli" = "latest" # anthropic
+"github:FilenCloudDienste/filen-cli-releases" = "latest"  # filen
+"github:lay295/TwitchDownloader[asset_pattern=TwitchDownloaderCLI-*-MacOSArm64.zip,bin=TwitchDownloaderCLI]" = "latest" # twitch-downloader
 rclone = "latest"
 yt-dlp = "latest"
 # programming languages
 cmake = "latest"
+deno = "latest"
 ruff = "latest"
 rust = { version = "nightly", components = ["rust-src", "rust-analyzer"] }
 typst = "latest"
