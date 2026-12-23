@@ -6,9 +6,9 @@ function aws-polly --argument-names voice text
 
     set ts (date "+%Y%m%d%H%M%S")
     aws polly synthesize-speech \
-      --engine standard \
-      --voice-id $voice \
-      --output-format mp3 \
-      --text $text \
-      "speech_$ts.mp3"
+        --engine standard \
+        --voice-id $voice \
+        --output-format mp3 \
+        --text $text \
+        "speech_$ts.mp3"
 end
