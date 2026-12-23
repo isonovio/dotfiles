@@ -1,8 +1,7 @@
 {
-  "autoMemoryEnabled": false,
   "modelSettings": {
     "claude-fable-5-2": {
-      "autoCompactWindow": 1000000
+      "autoCompactWindow": 300000
     },
     "claude-opus-5-5": {
       "autoCompactWindow": 1000000
@@ -13,5 +12,6 @@
     "claude-haiku-5-5": {
       "autoCompactWindow": 1000000
     }
-  }
+  },
+  "autoMemoryEnabled": false
 }
