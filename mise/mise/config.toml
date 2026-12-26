@@ -6,6 +6,7 @@ run = [
   # update
   "mise self-update --yes",
   "mise bootstrap --update --yes",
+  "mise bootstrap macos defaults apply --yes",
   "mise bootstrap packages upgrade --yes",
   "mise upgrade --global --bump --prune",
   # clean
