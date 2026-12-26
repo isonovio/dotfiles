@@ -17,5 +17,7 @@
 	required = true
 [init]
 	defaultBranch = main
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/
 [diff]
 	external = difft
