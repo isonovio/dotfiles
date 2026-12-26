@@ -4,7 +4,7 @@ abbr --add e '$VISUAL .'
 # directories
 abbr --add apps '/Applications'
 abbr --add dl 'cd ~/Downloads'
-abbr --add dotfiles '~/Files/apps/dotfiles'
+abbr --add dotfiles '~/dotfiles'
 abbr --add desk '~/Desktop'
 abbr --add files '~/Files'
 abbr --add inbox '~/Inbox'

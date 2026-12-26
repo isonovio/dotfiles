@@ -6,7 +6,7 @@ function dotfiles-link
     set GREEN (set_color green) # dest
     set NORMAL (set_color normal)
 
-    set DOTFILES_PATH "$HOME/Files/apps/dotfiles"
+    set DOTFILES_PATH "$HOME/dotfiles"
     test -d "$DOTFILES_PATH"; or begin
         echo $RED"[ERROR] dotfiles dir $NORMAL$DOTFILES_PATH$RED does not exist."$NORMAL
         exit 1

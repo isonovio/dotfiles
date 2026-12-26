@@ -3,7 +3,7 @@
 set -eu
 
 REPO_URL="https://github.com/IsoNovio/dotfiles.git"
-REPO_DIR="$HOME/Files/apps/dotfiles"
+REPO_DIR="$HOME/dotfiles"
 MISE_CONFIG_DIR_IN_REPO="mise/mise"
 
 curl -fsSL https://mise.run | sh
