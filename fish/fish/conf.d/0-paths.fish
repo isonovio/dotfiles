@@ -1,12 +1,13 @@
 # `0-` in the filename makes this file run first
 
-fish_add_path --prepend ~/.local/python
-fish_add_path --prepend ~/.local/cargo
-fish_add_path --prepend ~/.local/bin
-
-if test -d /opt/homebrew/bin
-    fish_add_path --prepend /opt/homebrew/bin
-end
+fish_add_path --global \
+    ~/.local/bin \
+    ~/.local/cargo \
+    ~/.local/python \
+    ~/.ghcup/bin \
+    /opt/homebrew/opt/llvm/bin \
+    /opt/homebrew/bin \
+    ~/.cargo/bin
 
 if command -q mise
     if status is-interactive
