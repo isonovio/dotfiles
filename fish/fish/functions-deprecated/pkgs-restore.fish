@@ -3,7 +3,7 @@ function pkgs-restore
     guard-binary cargo; or return 1
     guard-binary pip; or return 1
 
-    set BACKUP_PATH "$HOME/Files/apps/pkgs"
+    set BACKUP_PATH "$HOME/files/apps/pkgs"
     test -d "$BACKUP_PATH"; or begin
         echo (set_color red)"[ERROR] backup dir '$BACKUP_PATH' does not exist."(set_color normal) >&2
         return 1

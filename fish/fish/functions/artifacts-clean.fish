@@ -7,7 +7,7 @@ function artifacts-clean --description "List or delete build folders that sit ne
         return 1
     end
 
-    set WORKSPACE ~/Files/workspace
+    set WORKSPACE ~/files/workspace
 
     set dir $argv[1]
     test -n "$dir"; or set dir $WORKSPACE

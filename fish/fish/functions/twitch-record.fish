@@ -9,7 +9,7 @@ function twitch-record \
         return 1
     end
 
-    set TWITCH_DL_PATH "$HOME/Inbox/twitch-recordings"
+    set TWITCH_DL_PATH "$HOME/inbox/twitch-recordings"
     guard-dir "$TWITCH_DL_PATH"; or return 1
 
     while true

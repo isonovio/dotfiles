@@ -6,16 +6,16 @@ abbr --add apps '/Applications'
 abbr --add dl 'cd ~/Downloads'
 abbr --add dotfiles '~/dotfiles'
 abbr --add desk '~/Desktop'
-abbr --add files '~/Files'
-abbr --add inbox '~/Inbox'
+abbr --add files '~/files'
+abbr --add inbox '~/inbox'
 abbr --add twins "~/twins"
 abbr --add tr '~/.Trash'
 abbr --add tts-files '~/Library/Tabletop\ Simulator'
-abbr --add ws '~/Files/workspace'
+abbr --add ws '~/files/workspace'
 
 # files
-abbr --add ascii 'open ~/Files/apps/quicklinks/ascii.jpg'
-abbr --add ipa 'open ~/Files/apps/quicklinks/ipa.png'
+abbr --add ascii 'open ~/files/apps/quicklinks/ascii.jpg'
+abbr --add ipa 'open ~/files/apps/quicklinks/ipa.png'
 
 # websites
 abbr --add bgg 'open https://boardgamegeek.com'

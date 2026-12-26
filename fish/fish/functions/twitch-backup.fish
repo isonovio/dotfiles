@@ -15,7 +15,7 @@ function twitch-backup \
     set SERVER yn@do
     set READY_FOLDER /home/yn/apps/stream-recorder/data/ready
     set DOWNLOADS ~/Downloads
-    set RECORDINGS ~/Inbox/filen-upload
+    set RECORDINGS ~/inbox/filen-upload
     set CHATS ~/twins/twitch-stream-chats
     set TRANSCRIPTS ~/twins/twitch-stream-transcripts
     set ENGLISH_AND_DUTCH "Hey guys, hoe is het? Nou, dat was echt een mooie ronde. One more match, then I'm done. Wie heeft er nog geld? Nice try, maakt niet uit."
