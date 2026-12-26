@@ -1,0 +1,40 @@
+[tools]
+# package managers
+mas = "latest"
+uv = "latest"
+# cli utils
+bat = "latest"  # cat
+difftastic = "latest"  # diff
+dust = "latest"  # du
+eza = "latest"  # ls
+fd = "latest"  # find
+git-lfs = "latest"  # binary file store in git
+helix = "latest"  # code editor
+hyperfine = "latest"  # benchmarking
+imagemagick = "latest"  # image editing
+just = "latest"  # command runner
+ripgrep = "latest"  # grep
+sd = "latest"  # find and replace
+skim = "latest"  # fuzzy find
+starship = "latest"  # command-line prompt
+tealdeer = "latest"  # command manual
+tokei = "latest"  # count lines of code
+yazi = "latest"  # file explorer
+zoxide = "latest"  # multiplex terminal
+# cli apps
+aws = "latest"
+bottom = "latest"  # system monitor
+ffmpeg = "latest"
+flyctl = "latest"  # fly.io
+gh = "latest"  # github
+"github:anthropics/anthropic-cli" = "latest"  # anthropic
+"github:FilenCloudDienste/filen-cli-releases" = "latest"  # filen
+"github:lay295/TwitchDownloader[asset_pattern=TwitchDownloaderCLI-*-MacOSArm64.zip,bin=TwitchDownloaderCLI]" = "latest"  # twitch-downloader
+rclone = "latest"
+yt-dlp = "latest"
+# programming languages
+cmake = "latest"
+deno = "latest"
+ruff = "latest"
+rust = { version = "nightly", components = ["rust-src", "rust-analyzer"] }
+typst = "latest"

@@ -1,0 +1,87 @@
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.packages]
+# bootstrap
+"brew:fish" = "latest"
+# package managers
+"brew:pyenv" = "latest"
+# cli apps
+"brew:git" = "latest"
+"brew:lstr" = "latest"  # list files
+"brew:poppler" = "latest"
+"brew:rsync" = "latest"
+"brew:streamlink" = "latest"
+"brew:whisper.cpp" = "latest"
+# gui apps
+"brew-cask:1password-cli" = "latest"
+"brew-cask:1password" = "latest"
+"brew-cask:alt-tab" = "latest"
+"brew-cask:anki" = "latest"
+"brew-cask:beeper" = "latest"
+"brew-cask:background-music" = "latest"
+"brew-cask:brave-browser@beta" = "latest"
+"brew-cask:calibre" = "latest"
+"brew-cask:chatgpt" = "latest"
+"brew-cask:chatwise" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:claude-code" = "latest"
+"brew-cask:codex" = "latest"
+"brew-cask:daisydisk" = "latest"
+"brew-cask:discord" = "latest"
+"brew-cask:espanso" = "latest"
+"brew-cask:filen" = "latest"
+"brew-cask:ghostty" = "latest"
+"brew-cask:iina" = "latest"
+"brew-cask:languagetool-desktop" = "latest"
+"brew-cask:losslesscut" = "latest"
+"brew-cask:macpacker" = "latest"
+"brew-cask:markedit" = "latest"
+"brew-cask:megasync" = "latest"
+"brew-cask:motrix" = "latest"
+"brew-cask:name-mangler" = "latest"
+"brew-cask:neteasemusic" = "latest"
+"brew-cask:nvidia-geforce-now" = "latest"
+"brew-cask:obs" = "latest"
+"brew-cask:obsidian" = "latest"
+"brew-cask:proton-mail-bridge" = "latest"
+"brew-cask:qq" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:spotify" = "latest"
+"brew-cask:stats" = "latest"
+"brew-cask:steam" = "latest"
+"brew-cask:ticktick" = "latest"
+"brew-cask:wechat" = "latest"
+"brew-cask:whatsapp" = "latest"
+"brew-cask:winc" = "latest"
+"brew-cask:yaak" = "latest"
+"brew-cask:zed" = "latest"
+# fonts
+"brew-cask:font-alegreya" = "latest"
+"brew-cask:font-andika" = "latest"
+"brew-cask:font-ar-one-sans" = "latest"
+"brew-cask:font-baloo-2" = "latest"
+"brew-cask:font-caskaydia-cove-nerd-font" = "latest"
+"brew-cask:font-eb-garamond" = "latest"
+"brew-cask:font-fantasque-sans-mono-nerd-font" = "latest"
+"brew-cask:font-hack-nerd-font" = "latest"
+"brew-cask:font-libre-baskerville" = "latest"
+"brew-cask:font-maple-mono-nf-cn" = "latest"
+"brew-cask:font-overlock" = "latest"
+"brew-cask:font-overlock-sc" = "latest"
+"brew-cask:font-proza-libre" = "latest"
+"brew-cask:font-spectral" = "latest"
+"brew-cask:font-twilio-sans-mono" = "latest"
+"brew-cask:font-ubuntu-sans" = "latest"
+"brew-cask:font-vollkorn" = "latest"
+"brew-cask:font-vollkorn-sc" = "latest"
+# app store apps
+"mas:1444383602" = "latest"  # Goodnotes
+"mas:1474276998" = "latest"  # HP
+"mas:1039633667" = "latest"  # Irvue
+"mas:462058435" = "latest"  # Microsoft Excel
+"mas:462062816" = "latest"  # Microsoft PowerPoint
+"mas:462054704" = "latest"  # Microsoft Word
+"mas:1643649331" = "latest"  # OpenIn
+"mas:812014008" = "latest"  # SPQR Latin

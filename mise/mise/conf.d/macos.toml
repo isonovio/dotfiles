@@ -1,0 +1,105 @@
+[bootstrap.settings.macos.dock]
+autohide = true
+autohide_delay = 0.0
+autohide_time_modifier = 0.5
+orientation = "left"
+tilesize = 32
+magnification = true
+largesize = 44
+
+[bootstrap.settings.macos.finder]
+show_all_files = true
+show_pathbar = true
+show_extensions_warning = false
+preferred_view_style = "list"
+
+[bootstrap.settings.macos.keyboard]
+automatic_capitalization = false
+automatic_spelling_correction = false
+
+[bootstrap.settings.macos.login_items]
+apps = [
+  "/Applications/MEGAsync.app",
+  "/Applications/Raycast.app",
+  "/Applications/Stats.app",
+]
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleInterfaceStyleSwitchesAutomatically = true
+AppleShowAllExtensions = true
+"com.apple.swipescrolldirection" = false
+"com.apple.trackpad.scaling" = 1.0
+# language and region
+AppleICUDateFormatStrings = { "1" = "y-MM-dd" }
+AppleICUForce24HourTime = true
+AppleLanguages = ["en-US", "zh-Hans-US"]
+AppleMeasurementUnits = "Centimeters"
+AppleMetricUnits = true
+AppleTemperatureUnit = "Celsius"
+# text input
+NSAllowContinuousSpellChecking = false
+NSAutomaticDashSubstitutionEnabled = false
+NSAutomaticPeriodSubstitutionEnabled = false
+NSAutomaticQuoteSubstitutionEnabled = false
+WebAutomaticSpellingCorrectionEnabled = false
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+wvous-bl-corner = 4  # show desktop
+wvous-bl-modifier = 0
+
+[bootstrap.settings.macos.defaults."com.apple.finder"]
+FXDefaultSearchScope = "SCcf"  # current folder
+
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
+ShowDate = 1  # always
+ShowSeconds = true
+
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
+EnableTiledWindowMargins = false
+StageManagerHideWidgets = true
+StandardHideWidgets = true
+
+[bootstrap.settings.macos.defaults."com.apple.HIToolbox"]
+AppleEnabledInputSources = [
+  { InputSourceKind = "Keyboard Layout", "KeyboardLayout ID" = 0, "KeyboardLayout Name" = "U.S." },
+  { "Bundle ID" = "com.apple.CharacterPaletteIM", InputSourceKind = "Non Keyboard Input Method" },
+  { "Bundle ID" = "com.apple.inputmethod.SCIM", InputSourceKind = "Keyboard Input Method" },
+  { "Bundle ID" = "com.apple.inputmethod.SCIM", "Input Mode" = "com.apple.inputmethod.SCIM.ITABC", InputSourceKind = "Input Mode" },
+  { "Bundle ID" = "com.apple.PressAndHold", InputSourceKind = "Non Keyboard Input Method" },
+  { "Bundle ID" = "com.apple.inputmethod.ironwood", InputSourceKind = "Non Keyboard Input Method" },
+]
+
+# previous input source
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["60", "enabled"]
+value = false
+
+# next input source
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["61", "enabled"]
+value = false
+
+# spotlight search
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["64", "enabled"]
+value = false
+
+# spotlight finder window
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["65", "enabled"]
+value = false
+
+# switch to desktop 1
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.symbolichotkeys"
+key = "AppleSymbolicHotKeys"
+path = ["118"]
+value = { enabled = true, value = { parameters = [65535, 18, 262144], type = "standard" } }
