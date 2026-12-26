@@ -46,7 +46,6 @@ adopt = true
 "brew-cask:obs" = "latest"
 "brew-cask:obsidian" = "latest"
 "brew-cask:proton-mail-bridge" = "latest"
-"brew-cask:qq" = "latest"
 "brew-cask:raycast" = "latest"
 "brew-cask:slack" = "latest"
 "brew-cask:spotify" = "latest"
