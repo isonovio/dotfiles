@@ -103,3 +103,81 @@ domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["118"]
 value = { enabled = true, value = { parameters = [65535, 18, 262144], type = "standard" } }
+
+# finder toolbar
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "NSToolbar Configuration Browser"
+path = ["TB Item Identifiers"]
+value = [
+  "com.apple.finder.BACK",
+  "com.apple.finder.SWCH",
+  "com.apple.finder.ACTN",
+  "NSToolbarSpaceItem",
+  "com.apple.finder.PTGL",
+  "com.apple.finder.SRCH",
+]
+
+# finder toolbar: icons only
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "NSToolbar Configuration Browser"
+path = ["TB Display Mode"]
+value = 2
+
+# finder list view: folder sizes
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "StandardViewSettings"
+path = ["ExtendedListViewSettingsV2", "calculateAllSizes"]
+value = true
+
+# finder list view: exact dates
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "StandardViewSettings"
+path = ["ExtendedListViewSettingsV2", "useRelativeDates"]
+value = false
+
+# finder list view: columns
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "StandardViewSettings"
+path = ["ExtendedListViewSettingsV2", "columns"]
+value = [
+  { identifier = "name", visible = true, ascending = true, width = 438 },
+  { identifier = "ubiquity", visible = false, ascending = false, width = 35 },
+  { identifier = "dateModified", visible = true, ascending = false, width = 181 },
+  { identifier = "dateCreated", visible = false, ascending = false, width = 181 },
+  { identifier = "dateAdded", visible = false, ascending = false, width = 181 },
+  { identifier = "size", visible = true, ascending = false, width = 93 },
+  { identifier = "kind", visible = false, ascending = false, width = 115 },
+  { identifier = "label", visible = false, ascending = true, width = 100 },
+  { identifier = "version", visible = false, ascending = true, width = 75 },
+  { identifier = "comments", visible = false, ascending = true, width = 300 },
+  { identifier = "dateLastOpened", visible = false, ascending = false, width = 184 },
+  { identifier = "shareOwner", visible = false, ascending = false, width = 200 },
+  { identifier = "shareLastEditor", visible = false, ascending = false, width = 200 },
+  { identifier = "invitationStatus", visible = false, ascending = false, width = 210 },
+]
+
+# desktop icon size
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "DesktopViewSettings"
+path = ["IconViewSettings", "iconSize"]
+value = 96.0
+
+# desktop icon order
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.finder"
+key = "DesktopViewSettings"
+path = ["IconViewSettings", "arrangeBy"]
+value = "name"
+
+# battery percentage
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "BatteryShowPercentage"
+host = "current"
+value = true
