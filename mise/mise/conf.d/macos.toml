@@ -29,6 +29,7 @@ AppleInterfaceStyleSwitchesAutomatically = true
 AppleShowAllExtensions = true
 "com.apple.swipescrolldirection" = false
 "com.apple.trackpad.scaling" = 1.0
+NSTableViewDefaultSizeMode = 1  # small sidebar icons
 # language and region
 AppleICUDateFormatStrings = { "1" = "y-MM-dd" }
 AppleICUForce24HourTime = true
@@ -181,3 +182,17 @@ domain = "com.apple.controlcenter"
 key = "BatteryShowPercentage"
 host = "current"
 value = true
+
+# menu bar icon spacing
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "NSStatusItemSpacing"
+host = "current"
+value = 12
+
+# menu bar icon highlight width
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "NSGlobalDomain"
+key = "NSStatusItemSelectionPadding"
+host = "current"
+value = 10
