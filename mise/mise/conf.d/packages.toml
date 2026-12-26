@@ -12,6 +12,7 @@ adopt = true
 "brew:poppler" = "latest"
 "brew:rsync" = "latest"
 "brew:streamlink" = "latest"
+"brew:utiluti" = "latest"  # default apps
 "brew:whisper.cpp" = "latest"
 # gui apps
 "brew-cask:1password-cli" = "latest"
@@ -83,4 +84,3 @@ adopt = true
 "mas:462058435" = "latest"  # Microsoft Excel
 "mas:462062816" = "latest"  # Microsoft PowerPoint
 "mas:462054704" = "latest"  # Microsoft Word
-"mas:1643649331" = "latest"  # OpenIn
