@@ -6,7 +6,7 @@ function media-transcribe
     end
     set input $argv[1]
 
-    set model ~/Inbox/models/ggml-large-v3.bin
+    set model ~/Files/apps/whisper-cpp/models/ggml-large-v3.bin
     if not test -f "$model"
         echo "[ERROR] model $model does not exist" >&2
         return 1
