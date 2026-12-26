@@ -9,7 +9,7 @@
 [commit]
 	gpgsign = true
 [core]
-	excludesfile = /Users/wangyinong/.gitignore_global
+	excludesfile = ~/.gitignore_global
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
