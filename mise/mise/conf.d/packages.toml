@@ -16,6 +16,7 @@ adopt = true
 # gui apps
 "brew-cask:1password-cli" = "latest"
 "brew-cask:1password" = "latest"
+"brew-cask:adobe-creative-cloud" = "latest"
 "brew-cask:alt-tab" = "latest"
 "brew-cask:anki" = "latest"
 "brew-cask:beeper" = "latest"
