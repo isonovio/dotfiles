@@ -6,6 +6,7 @@ uv = "latest"
 bat = "latest"  # cat
 difftastic = "latest"  # diff
 dust = "latest"  # du
+exiftool = "latest"
 eza = "latest"  # ls
 fd = "latest"  # find
 git-lfs = "latest"  # binary file store in git
