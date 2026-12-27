@@ -78,7 +78,7 @@ function twitch-backup \
 end
 
 function __twitch_gone_from_server --argument-names server remote
-    ssh $server "test ! -e '$remote'"
+    command ssh $server "test ! -e '$remote'"
 end
 
 function __twitch_move_from_server --argument-names server remote file
@@ -92,7 +92,7 @@ function __twitch_move_from_server --argument-names server remote file
 
     echo "[INFO] downloading $server:$remote"
     mktemp | read checksum_file
-    ssh -n $server "sha256sum '$remote'" >$checksum_file &
+    command ssh -n $server "sha256sum '$remote'" >$checksum_file &
     set checksum_job $last_pid
     rsync -avP --append-verify "$server:$remote" "$partial"; or return 1
 
@@ -109,7 +109,7 @@ function __twitch_move_from_server --argument-names server remote file
     end
 
     mv "$partial" "$file"
-    and ssh $server "rm '$remote'"
+    and command ssh $server "rm '$remote'"
 end
 
 function __twitch_remux --argument-names input output
