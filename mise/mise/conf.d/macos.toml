@@ -55,9 +55,6 @@ FXDefaultSearchScope = "SCcf"  # current folder
 ShowDate = 1  # always
 ShowSeconds = true
 
-[bootstrap.settings.macos.defaults."com.apple.Siri"]
-StatusMenuVisible = false
-
 [bootstrap.settings.macos.defaults."com.apple.TextInputMenu"]
 visible = true
 
