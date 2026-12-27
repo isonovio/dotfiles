@@ -47,6 +47,8 @@ WebAutomaticSpellingCorrectionEnabled = false
 [bootstrap.settings.macos.defaults."com.apple.dock"]
 wvous-bl-corner = 4  # show desktop
 wvous-bl-modifier = 0
+wvous-br-corner = 14  # quick note
+wvous-br-modifier = 0
 
 [bootstrap.settings.macos.defaults."com.apple.finder"]
 FXDefaultSearchScope = "SCcf"  # current folder
