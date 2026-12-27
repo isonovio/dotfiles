@@ -55,6 +55,12 @@ FXDefaultSearchScope = "SCcf"  # current folder
 ShowDate = 1  # always
 ShowSeconds = true
 
+[bootstrap.settings.macos.defaults."com.apple.Siri"]
+StatusMenuVisible = false
+
+[bootstrap.settings.macos.defaults."com.apple.TextInputMenu"]
+visible = true
+
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
 EnableTiledWindowMargins = false
 StageManagerHideWidgets = true
@@ -182,6 +188,27 @@ domain = "com.apple.controlcenter"
 key = "BatteryShowPercentage"
 host = "current"
 value = true
+
+# spotlight icon: hidden
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.Spotlight"
+key = "MenuItemHidden"
+host = "current"
+value = 1
+
+# bluetooth icon: shown
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "Bluetooth"
+host = "current"
+value = 2
+
+# weather icon: shown
+[[bootstrap.settings.macos.defaults_entries]]
+domain = "com.apple.controlcenter"
+key = "Weather"
+host = "current"
+value = 2
 
 # menu bar icon spacing
 [[bootstrap.settings.macos.defaults_entries]]
