@@ -5,6 +5,7 @@
 "~/.codex/AGENTS.md" = "../../../codex/AGENTS.md"
 "~/Library/Application Support/espanso" = "../../../espanso/espanso"
 "~/.config/fish" = "../../../fish/fish"
+"~/Library/Fonts" = { source = "~/files/apps/fonts", mode = "copy", exclude = [".DS_Store"] }  # fonts that homebrew lacks
 "~/Library/Application Support/com.mitchellh.ghostty/config" = "../../../ghostty/config"
 "~/.gitconfig" = "../../../git/.gitconfig"
 "~/.gitignore_global" = "../../../git/.gitignore_global"
@@ -17,3 +18,6 @@
 "~/.config/starship.toml" = "../../../starship/starship.toml"
 "~/.config/yazi" = "../../../yazi/yazi"
 "~/.config/zed/settings.json" = "../../../zed/settings.json"
+
+[bootstrap.directories]
+"~/files/apps/fonts" = {}  # creates the directory if missing
