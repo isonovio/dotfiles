@@ -19,6 +19,7 @@ automatic_spelling_correction = false
 
 [bootstrap.settings.macos.login_items]
 apps = [
+  "/Applications/1Password.app",
   "/Applications/MEGAsync.app",
   "/Applications/Raycast.app",
   "/Applications/Stats.app",
