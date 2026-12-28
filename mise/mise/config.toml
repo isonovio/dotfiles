@@ -22,7 +22,10 @@ run = [
 ]
 
 [tasks.setup]
-run = ["sudo pmset -c sleep 0 displaysleep 0"]
+run = [
+  "sudo pmset -c sleep 0 displaysleep 0",
+  "~/dotfiles/scripts/swift/display-more-space.swift"
+]
 
 [settings]
 minimum_release_age = "0s"
