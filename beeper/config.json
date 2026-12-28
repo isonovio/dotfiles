@@ -1,0 +1,10 @@
+{
+  "keybindings": {
+    "SEND_MESSAGE_AND_ARCHIVE": "disabled",
+    "SEND_MESSAGE": {
+      "keys": [
+        "command+enter"
+      ]
+    }
+  }
+}

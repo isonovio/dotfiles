@@ -1,5 +1,6 @@
 [dotfiles]
 "~/.bash_profile" = "../../../bash/.bash_profile"
+"~/Library/Application Support/BeeperTexts/config.json/keybindings" = { source = "../../../beeper/config.json", merge = true }
 "~/.claude/CLAUDE.md" = "../../../claude/CLAUDE.md"
 "~/.claude/settings.json" = "../../../claude/settings.json"
 "~/.codex/AGENTS.md" = "../../../codex/AGENTS.md"
