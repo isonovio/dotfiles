@@ -11,6 +11,21 @@ showHiddenWindows = "1"  # hide
 showMinimizedWindows = "1"  # hide
 showWindowlessApps = "1"  # hide
 
+[bootstrap.settings.macos.defaults."com.colliderli.iina"]
+arrowBtnAction = 1  # previous and next in the playlist
+controlBarAutoHideTimeout = 0.5
+controlBarToolbarButtons = [2, 5, 1, 6, 0]  # picture in picture, subtitles, playlist, screenshot, settings
+horizontalScrollAction = 2  # none
+verticalScrollAction = 2  # none
+oscPosition = 2  # bottom
+quitWhenNoOpenedWindow = true
+recordPlaybackHistory = false
+recordRecentFiles = false
+screenShotFolder = "~/Desktop"
+showChapterPos = true
+themeMaterial = 4  # system
+timeDisplayPrecision = 3
+
 [bootstrap.settings.macos.defaults."eu.exelban.Stats"]
 setupProcess = true  # skip the welcome window
 update-interval = "At start"
