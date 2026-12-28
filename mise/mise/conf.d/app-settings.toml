@@ -1,0 +1,23 @@
+# apps read these when they start, so restart an app after a change
+
+[bootstrap.settings.macos.defaults."eu.exelban.Stats"]
+setupProcess = true  # skip the welcome window
+update-interval = "At start"
+# modules: cpu, disk and network
+Battery_state = false
+RAM_state = false
+# cpu
+CPU_lineChartHistory = 600
+CPU_mini_alignment = "right"
+# disk
+Disk_notifications_utilization_state = true
+Disk_notifications_utilization_value = 90
+SSD_mini_alignment = "right"
+# network
+Network_chartHistory = 600
+Network_processes = 15
+Network_publicIPRefreshInterval = "hour"
+Network_speed_downloadColor = "monochrome"
+Network_speed_icon = "arrows"
+Network_speed_iconAlignment = "right"
+Network_speed_uploadColor = "monochrome"
