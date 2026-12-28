@@ -1,5 +1,16 @@
 # apps read these when they start, so restart an app after a change
 
+[bootstrap.settings.macos.defaults."com.lwouis.alt-tab-macos"]
+# strings on purpose: AltTab stores every value as text
+settingsWindowShownOnFirstLaunch = "true"  # skip the settings window
+appearanceSize = "2"  # large
+menubarIconShown = "false"
+previewFocusedWindow = "true"
+shortcutCount = "1"  # mise run setup imports the shortcut itself
+showHiddenWindows = "1"  # hide
+showMinimizedWindows = "1"  # hide
+showWindowlessApps = "1"  # hide
+
 [bootstrap.settings.macos.defaults."eu.exelban.Stats"]
 setupProcess = true  # skip the welcome window
 update-interval = "At start"
