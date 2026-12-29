@@ -69,12 +69,12 @@ function twitch-backup \
         if test -e "$transcript_written"
             mv "$transcript_written" "$transcript_final"
         else
-            echo "[INFO] transcribing $audio_final"
+            __section "[INFO] transcribing $audio_final"
             media-transcribe --hint "$ENGLISH_AND_DUTCH" --output "$transcript_written" "$audio_final"
         end; or return 1
     end
 
-    echo "[INFO] $tgt is backed up"
+    __section "[INFO] $tgt is backed up"
 end
 
 function __twitch_gone_from_server --argument-names server remote
@@ -90,13 +90,13 @@ function __twitch_move_from_server --argument-names server remote file
         mv "$file" "$partial"; or return 1
     end
 
-    echo "[INFO] downloading $server:$remote"
+    __section "[INFO] downloading $server:$remote"
     mktemp | read checksum_file
     command ssh -n $server "sha256sum '$remote'" >$checksum_file &
     set checksum_job $last_pid
     rsync -avP --append-verify "$server:$remote" "$partial"; or return 1
 
-    echo "[INFO] comparing checksums"
+    __section "[INFO] comparing checksums"
     sha256sum "$partial" | string split --fields 1 ' ' | read actual
     wait $checksum_job
     string split --fields 1 ' ' <$checksum_file | read expected
@@ -115,7 +115,7 @@ end
 function __twitch_remux --argument-names input output
     set partial (path change-extension partial.mp4 "$output")
 
-    echo "[INFO] remuxing $input"
+    __section "[INFO] remuxing $input"
     ffmpeg -y -fflags +genpts+igndts -i "$input" \
         -map 0:v -map 0:a -c copy -movflags +faststart \
         "$partial"
@@ -126,7 +126,15 @@ end
 function __twitch_extract_audio --argument-names input output
     set partial (path change-extension partial.m4a "$output")
 
-    echo "[INFO] extracting the audio of $input"
+    __section "[INFO] extracting the audio of $input"
     ffmpeg -y -i "$input" -vn -c:a copy "$partial"
     and mv "$partial" "$output"
+end
+
+function __section --argument-names title
+    set_color blue
+    string repeat -n $COLUMNS _
+    echo "$title"
+    string repeat -n $COLUMNS ‾
+    set_color normal
 end
