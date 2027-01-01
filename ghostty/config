@@ -1,7 +1,7 @@
 command = /opt/homebrew/bin/fish --login
 
 background-opacity = 0.9
-theme = light:datum (light),dark:datum (dark)
+theme = dark:Flexoki Dark,light:Flexoki Light
 
 keybind = global:option+space=toggle_quick_terminal
 
